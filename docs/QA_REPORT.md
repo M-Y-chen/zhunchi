@@ -185,6 +185,8 @@ TEST-com.zhunchi.ruler.data.CalibrationReferenceTest.xml tests=6   failures=0  e
 最终 state 截图：`tools/qa/artifacts/round4/40-25-FINAL-state.png`（竖屏、cm、已校准、提示「边缘对齐 0 线，读取另一端」）；`40-23-save-inline-final.*` 为最后一次保存；`40-06-save-inline-immediate.png` 为内联保存反馈；`40-01-fresh-first-run.*` 为全新首启；`40-03*` 为小提示往返；`40-04*` 为横屏引导卡；`40-20*` 为重置保留 5 cm 参照；`40-24-about-final.xml` 为最终 About；`measure-final-*.json` 为像素测量。
 
 最终包复验证据目录：`tools/qa/artifacts/round4/`（含 `installed-release-base.apk`、保存内联提示、引导卡/小提示分支、About、最终状态截图与 XML、`measure-final-*.json`、logcat）。
+
+> 验收结束后已用 `qa.ps1 stop` 优雅关闭 headless 模拟器，以释放主机资源；AVD 与已安装的 App 保留，可用 `qa.ps1 start -Wait` 重新启动。上述最终状态为关闭前锁定状态。
 <!-- QA_FINAL_STATE_END -->
 
 精选截图位于 [`docs/screenshots/`](screenshots/)；QA 原始产物位于 `tools/qa/artifacts/`（未纳入 Git，保留在本地工作区）。

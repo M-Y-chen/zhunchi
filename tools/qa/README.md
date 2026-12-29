@@ -5,6 +5,8 @@
 
 ## 1. 当前模拟器状态（2026-12-29 22:46 +08:00，Round 4 最终交付态）
 
+> 测试全部完成并锁定证据后，Lead 已用 `qa.ps1 stop` 优雅关闭 headless 模拟器；下表是 Round 4 验收结束时的状态快照。需要再次验收时执行 `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\qa\qa.ps1 start -Wait` 重新启动即可（AVD 数据与 App 安装保留）。
+
 | 项目 | 值 |
 |---|---|
 | AVD | `lh_android`（未新建、未 wipe data、未恢复出厂） |

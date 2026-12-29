@@ -1,0 +1,110 @@
+package com.zhunchi.ruler.ui
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.zhunchi.ruler.RulerViewModel
+import com.zhunchi.ruler.data.readDisplayInfo
+import com.zhunchi.ruler.ui.theme.Zh
+import java.util.Locale
+import kotlinx.coroutines.delay
+
+private enum class AppScreen {
+    RULER,
+    CALIBRATION,
+}
+
+@Composable
+fun RulerApp(viewModel: RulerViewModel = viewModel()) {
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+    val configuration = LocalConfiguration.current
+    val displayInfo = remember(context, configuration) { readDisplayInfo(context) }
+
+    var screen by rememberSaveable { mutableStateOf(AppScreen.RULER) }
+    var showAbout by rememberSaveable { mutableStateOf(false) }
+    var setupDismissed by rememberSaveable { mutableStateOf(false) }
+    var savedNotice by remember { mutableStateOf<String?>(null) }
+
+    // A calibration belongs to the physical display it was made on. Rotating the
+    // phone keeps the signature, while switching panels or resolutions invalidates it.
+    val validCalibration = uiState.calibration?.takeIf { it.displaySignature == displayInfo.signature }
+    val pxPerMm = validCalibration?.pxPerMm ?: displayInfo.defaultPxPerMm
+
+    BackHandler(enabled = screen == AppScreen.CALIBRATION) {
+        screen = AppScreen.RULER
+    }
+
+    LaunchedEffect(savedNotice) {
+        if (savedNotice != null) {
+            delay(2600)
+            savedNotice = null
+        }
+    }
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Zh.Paper),
+    ) {
+        when (screen) {
+            AppScreen.RULER -> RulerScreen(
+                unit = uiState.unit,
+                pxPerMm = pxPerMm,
+                calibrated = validCalibration != null,
+                savedNotice = savedNotice,
+                setupDismissed = setupDismissed,
+                onDismissSetup = { setupDismissed = true },
+                onSelectUnit = viewModel::selectUnit,
+                onCalibrate = { screen = AppScreen.CALIBRATION },
+                onAbout = { showAbout = true },
+            )
+
+            AppScreen.CALIBRATION -> CalibrationScreen(
+                displayInfo = displayInfo,
+                initialCalibration = validCalibration,
+                onBack = { screen = AppScreen.RULER },
+                onSaved = { newScale, reference ->
+                    val saved = viewModel.saveCalibration(
+                        pxPerMm = newScale,
+                        referenceMm = reference.referenceMm.toFloat(),
+                        referenceLabel = "${reference.chipTitle} · ${reference.valueLabel}",
+                        displaySignature = displayInfo.signature,
+                    )
+                    if (saved) {
+                        screen = AppScreen.RULER
+                        savedNotice = "校准已保存 · ${formatScaleNotice(newScale)} px/mm"
+                    }
+                },
+            )
+        }
+
+        if (showAbout) {
+            AboutSheet(
+                calibrated = validCalibration != null,
+                calibration = validCalibration,
+                currentUnit = uiState.unit,
+                onDismiss = { showAbout = false },
+                onOpenCalibration = { screen = AppScreen.CALIBRATION },
+                onClearCalibration = { viewModel.clearCalibration() },
+            )
+        }
+
+    }
+}
+
+private fun formatScaleNotice(scale: Float): String = String.format(Locale.US, "%.3f", scale)

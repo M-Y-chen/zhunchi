@@ -1,0 +1,26 @@
+# Gradle
+.gradle/
+build/
+**/build/
+local.properties
+
+# Android Studio / IDE
+.idea/
+*.iml
+.kotlin/
+captures/
+.cxx/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local QA raw artifacts (curated screenshots and reports live in docs/;
+# the QA harness itself stays tracked in tools/qa/)
+tools/qa/artifacts/
+*.log
+
+# Signing material
+keystore.properties
+*.jks
+*.keystore

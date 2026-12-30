@@ -2,7 +2,7 @@
 
 - 更新日期：2026-12-30（Asia/Shanghai）
 - 当前发布：**v1.2.0**（versionCode 4，1,060,594 字节，SHA-256 `718B4C194E5DE70B4861AB6DDB7320BB3C16B7E451C93295CEDBA7CE336169D4`，个人正式发布密钥 `CN=cmy` 签名）
-- 当前版本专项记录：[`docs/QA_MARKERS.md`](QA_MARKERS.md)（隐私合规 50 项、A/B 标线 57 项、签名与权限）；[`docs/WEBSITE_QA.md`](WEBSITE_QA.md)（官网与隐私政策页）；[`store/xiaomi/`](../store/xiaomi/README.md)（商店素材与软著素材，尚未提交/获证）
+- 当前版本专项记录：[`docs/QA_MARKERS.md`](QA_MARKERS.md)（隐私合规 50 项、A/B 标线 57 项、签名与权限）；[`docs/WEBSITE_QA.md`](WEBSITE_QA.md)（官网与隐私政策页）；[`store/xiaomi/`](../store/xiaomi/README.md)（商店素材与个人软著底稿；**小米不接受个人开发者，当前个人版本不可提交，需企业主体，尚未提交/获证**）
 - 安装包与校验值：[README](../README.md#立即安装)；发布密钥备份：[`keystore/README.md`](../keystore/README.md)；小米提审清单：[`store/xiaomi/SUBMISSION_CHECKLIST.md`](../store/xiaomi/SUBMISSION_CHECKLIST.md)
 
 ## 当前版本 v1.2.0（2026-12-30）
@@ -18,11 +18,11 @@
 | 官网浏览器自动化 | **230 / 230** 通过；隐私政策页 320–1440 px 检查通过 |
 | axe-core | **14 个状态 0 violations**（含隐私页桌面/移动） |
 | GitHub Pages | run #6 成功，部署提交 `658b902`（v1.2.0 首次部署为 run #5 / `846e032`）；主页、隐私页与 APK 1,060,594 B/SHA-256 线上复核通过 |
-| 小米商店 | 图标、5 张 1080×1920 截图、文案、提审清单、软著素材已就绪；**未提交审核，尚无软著证书/备案号** |
+| 小米商店 | 图标、5 张 1080×1920 截图、文案、提审清单、软著底稿已备；**小米应用商店仅接受企业开发者，当前按个人 cmy 准备的版本不可提交；未上架，尚无软著证书/备案号** |
 
 **结论：通过（本地自动化与模拟器范围）。** v1.2.0 在正式签名 release 上完成了首启隐私同意、拒绝退出、同意持久化、App 内完整政策、About 开发者信息、A/B 标线回归与官网部署复核；无崩溃、无 ANR。
 
-> 本轮仍在**模拟器**（Android 16 / API 36）上验证，真实小米手机 + 实物的物理精度与安装体验未覆盖；商店提交、个人实名、软著与可能的备案需开发者本人完成。详见 [QA_MARKERS.md](QA_MARKERS.md) 与 [README 的已知限制](../README.md#已知限制与后续可做)。
+> 本轮仍在**模拟器**（Android 16 / API 36）上验证，真实小米手机 + 实物的物理精度与安装体验未覆盖；小米要求的**企业主体注册、企业开发者认证、以企业名义申请软著/备案与后台提交**需开发者本人完成，当前个人版本不能直接提交。详见 [QA_MARKERS.md](QA_MARKERS.md) 与 [README 的已知限制](../README.md#已知限制与后续可做)。
 
 ---
 

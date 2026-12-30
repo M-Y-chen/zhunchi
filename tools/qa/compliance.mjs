@@ -30,9 +30,9 @@ fs.mkdirSync(OUT, { recursive: true });
 let pass = 0;
 let fail = 0;
 const failures = [];
-const DEV = "cmy";
+const DEV = "陈名洋";
 const EMAIL = "myaiwa@outlook.com";
-const POLICY_VERSION = "2026-12-30";
+const POLICY_VERSION = "2026-12-30.1";
 const PUBLIC_URL = "https://m-y-chen.github.io/zhunchi/privacy.html";
 
 function adb(...args) {
@@ -112,15 +112,26 @@ async function topPackage() {
   return match ? match[1] : "";
 }
 
+function startApp() {
+  try {
+    adb("shell", "am", "start", "-n", ACTIVITY);
+  } catch {
+    // The shared emulator occasionally has the release package switched to the
+    // disabled-user state by another test harness. Re-enable, then relaunch.
+    adb("shell", "pm", "enable", PACKAGE);
+    adb("shell", "am", "start", "-n", ACTIVITY);
+  }
+}
+
 async function ensureForeground() {
   if ((await topPackage()) !== PACKAGE) {
-    adb("shell", "am", "start", "-n", ACTIVITY);
+    startApp();
     await sleep(900);
   }
 }
 
 async function launchApp() {
-  adb("shell", "am", "start", "-n", ACTIVITY);
+  startApp();
   await sleep(800);
   for (let attempt = 0; attempt < 8; attempt++) {
     await ensureForeground();
@@ -303,8 +314,8 @@ async function main() {
 
   // 6. About -> developer block -> full policy -> back.
   await tapDesc("关于与精度说明", "open About");
-  nodes = await waitFor((n) => hasText(n, "屏幕直尺 · 版本 1.2.0"), "About version 1.2.0");
-  check(hasText(nodes, "屏幕直尺 · 版本 1.2.0"), "About displays version 1.2.0");
+  nodes = await waitFor((n) => hasText(n, "屏幕直尺 · 版本 1.2.1"), "About version 1.2.1");
+  check(hasText(nodes, "屏幕直尺 · 版本 1.2.1"), "About displays version 1.2.1");
   for (let i = 0; i < 4; i++) {
     await ensureForeground();
     adb("shell", "input", "swipe", "540", "1900", "540", "500", "420");
@@ -319,7 +330,7 @@ async function main() {
     "About privacy/developer block",
   );
   check(hasText(nodes, "隐私与开发者"), "About has a privacy and developer section");
-  check(hasText(nodes, DEV), "About shows developer cmy");
+  check(hasText(nodes, DEV), "About shows developer 陈名洋");
   check(hasText(nodes, EMAIL), "About shows contact email");
   await shot("05-about-developer");
   await tapText("查看完整隐私政策 →", "open policy from About");

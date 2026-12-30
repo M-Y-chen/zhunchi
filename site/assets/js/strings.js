@@ -36,7 +36,7 @@ export const STRINGS = {
     "hero.metaAndroid": "Android 8.0+",
     "hero.metaSize": "约 1.06 MB",
     "hero.metaPrivacy": "离线 · 无网络权限",
-    "hero.versionNote": "当前版本 v1.2.0 · 校验值见下载区",
+    "hero.versionNote": "当前版本 v1.2.1 · 校验值见下载区",
     "hero.badgeCalibrated": "已校准 · 16.735 px/mm",
     "hero.badgeOfflineTitle": "离线运行",
     "hero.badgeOfflineText": "离线 · 无追踪脚本",
@@ -204,12 +204,12 @@ export const STRINGS = {
     "download.verifyTitle": "安装前请知悉",
     "download.signTitle": "当前包使用个人正式发布密钥签名",
     "download.signBody":
-      "由开发者 cmy 的正式发布密钥签名，后续升级将沿用同一签名；如手机已装过更早的调试签名版本，请先卸载旧版再安装。密钥由开发者在本地保管，不随仓库或安装包公开。",
+      "由开发者 陈名洋 的正式发布密钥签名，后续升级将沿用同一签名；如手机已装过更早的调试签名版本，请先卸载旧版再安装。密钥由开发者在本地保管，不随仓库或安装包公开。",
     "download.sideloadTitle": "需要允许安装未知来源",
     "download.sideloadBody":
       "从浏览器或文件管理器安装 APK 时，需要临时允许「安装未知应用」。页面上的 APK 来自本站，下载后请先核对校验值。",
     "download.verifyBody": "核对下载文件的 SHA-256 是否与上方一致。Windows 可运行：",
-    "download.verifyBodyMac": "macOS 使用 shasum -a 256 zhunchi-1.2.0.apk；Linux 使用 sha256sum zhunchi-1.2.0.apk。",
+    "download.verifyBodyMac": "macOS 使用 shasum -a 256 zhunchi-1.2.1.apk；Linux 使用 sha256sum zhunchi-1.2.1.apk。",
     "download.sourceNote":
       "源码与构建说明随仓库提供。本站与 App 都不含第三方追踪脚本。",
     "download.repoLink": "在 GitHub 查看源码",
@@ -235,7 +235,7 @@ export const STRINGS = {
     "privacy.footnote":
       "在 App 的右上角 ⓘ →「清除校准数据」可移除校准；清除本站的浏览器站点数据可移除网页版校准。",
     "privacy.policyTitle": "隐私政策全文",
-    "privacy.policyMeta": "版本 2026-12-30 · 生效日期与更新日期：2026-12-30 · 开发者 cmy",
+    "privacy.policyMeta": "版本 2026-12-30.1 · 生效日期与更新日期：2026-12-30 · 开发者 陈名洋",
     "privacy.policyLink": "阅读完整隐私政策",
     "faq.eyebrow": "07 — 常见问题",
     "faq.title": "你可能想知道的事。",
@@ -262,7 +262,7 @@ export const STRINGS = {
       "刻度规则和校准算法相同，但网页版依赖浏览器的 CSS 像素、页面缩放和系统 DPI 映射，只适合体验与粗略测量；缩放变化后还需重新校准。App 直接按屏幕物理像素绘制，支持横竖屏、零点翻转与 A/B 双标线读数。",
     "faq.q8": "怎么安装？为什么提示未知来源？",
     "faq.a8":
-      "下载 APK 后点击安装，按系统提示临时允许浏览器或文件管理器「安装未知应用」。当前 v1.2.0 使用开发者 cmy 的正式发布密钥签名；若之前装过调试签名版本，请先卸载旧版再安装。安装前请先核对 SHA-256。",
+      "下载 APK 后点击安装，按系统提示临时允许浏览器或文件管理器「安装未知应用」。当前 v1.2.1 使用开发者 陈名洋 的正式发布密钥签名；若之前装过调试签名版本，请先卸载旧版再安装。安装前请先核对 SHA-256。",
     "faq.q9": "如何清除校准和偏好？",
     "faq.a9":
       "App：右上角 ⓘ →「清除校准数据」。网页版：点击试尺区里的「清除校准」。清除浏览器的站点数据也会删除网页版校准；App 的偏好可以随卸载一起清除。",
@@ -296,7 +296,7 @@ export const STRINGS = {
     "footer.linkTop": "回到顶部",
     "footer.note": "这个网站没有分析、没有追踪、没有第三方脚本。",
     "footer.rights": "© 2026 准尺 · Zhunchi",
-    "footer.version": "v1.2.0 · 页面更新于 2026-12-30",
+    "footer.version": "v1.2.1 · 页面更新于 2026-12-30",
   },
 
   en: {
@@ -332,7 +332,7 @@ export const STRINGS = {
     "hero.metaAndroid": "Android 8.0+",
     "hero.metaSize": "About 1.06 MB",
     "hero.metaPrivacy": "Offline · No network permission",
-    "hero.versionNote": "Current version v1.2.0 · checksum in Downloads",
+    "hero.versionNote": "Current version v1.2.1 · checksum in Downloads",
     "hero.badgeCalibrated": "Calibrated · 16.735 px/mm",
     "hero.badgeOfflineTitle": "Runs offline",
     "hero.badgeOfflineText": "Offline · No tracking scripts",
@@ -514,14 +514,14 @@ export const STRINGS = {
     "download.verifyTitle": "Before you install",
     "download.signTitle": "Signed with the developer's release key",
     "download.signBody":
-      "This build is signed with developer cmy's release key, and future updates will use the same key. If you previously installed a debug-signed build, uninstall it before installing this one. The private key stays local and is never published in the repository or APK.",
+      "This build is signed with developer Chen Mingyang's release key, and future updates will use the same key. If you previously installed a debug-signed build, uninstall it before installing this one. The private key stays local and is never published in the repository or APK.",
     "download.sideloadTitle": "Allow installs from unknown sources",
     "download.sideloadBody":
       "Installing an APK from a browser or file manager requires allowing “install unknown apps” temporarily. This APK is served from this site; verify its checksum before installing.",
     "download.verifyBody":
       "Check that the downloaded file's SHA-256 matches the value above. On Windows, run:",
     "download.verifyBodyMac":
-      "On macOS use shasum -a 256 zhunchi-1.2.0.apk; on Linux use sha256sum zhunchi-1.2.0.apk.",
+      "On macOS use shasum -a 256 zhunchi-1.2.1.apk; on Linux use sha256sum zhunchi-1.2.1.apk.",
     "download.sourceNote":
       "Source and build instructions live in the repository. Neither this site nor the app includes third-party tracking scripts.",
     "download.repoLink": "View source on GitHub",
@@ -547,7 +547,7 @@ export const STRINGS = {
     "privacy.footnote":
       "Remove app calibration via ⓘ → “Clear calibration data”; clear this site's browser storage to remove the web demo's calibration.",
     "privacy.policyTitle": "Full privacy policy",
-    "privacy.policyMeta": "Version 2026-12-30 · Effective and last updated 2026-12-30 · Developer cmy",
+    "privacy.policyMeta": "Version 2026-12-30.1 · Effective and last updated 2026-12-30 · Developer Chen Mingyang",
     "privacy.policyLink": "Read the full privacy policy",
     "faq.eyebrow": "07 — FAQ",
     "faq.title": "Things you might want to know.",
@@ -574,7 +574,7 @@ export const STRINGS = {
       "The tick rules and calibration math are the same, but the web demo depends on browser CSS pixels, page zoom, and the OS DPI mapping, so it is for trying things out and rough measuring; it also needs recalibration after zoom changes. The app draws directly from physical screen pixels and adds portrait/landscape layouts, zero flip, and A/B marker readouts.",
     "faq.q8": "How do I install it? Why the unknown-source warning?",
     "faq.a8":
-      "Download the APK, tap it, and temporarily allow your browser or file manager to “install unknown apps”. v1.2.0 is signed with developer cmy's release key; if you previously installed a debug-signed build, uninstall it first. Verify the SHA-256 before installing.",
+      "Download the APK, tap it, and temporarily allow your browser or file manager to “install unknown apps”. v1.2.1 is signed with developer Chen Mingyang's release key; if you previously installed a debug-signed build, uninstall it first. Verify the SHA-256 before installing.",
     "faq.q9": "How do I clear calibration and preferences?",
     "faq.a9":
       "App: tap ⓘ → “Clear calibration data”. Web demo: use “Clear calibration” in the demo. Clearing this site's browser data removes web calibration too; uninstalling the app removes its preferences.",
@@ -609,7 +609,7 @@ export const STRINGS = {
     "footer.linkTop": "Back to top",
     "footer.note": "This site has no analytics, no tracking, and no third-party scripts.",
     "footer.rights": "© 2026 Zhunchi",
-    "footer.version": "v1.2.0 · Page updated 2026-12-30",
+    "footer.version": "v1.2.1 · Page updated 2026-12-30",
   },
 };
 

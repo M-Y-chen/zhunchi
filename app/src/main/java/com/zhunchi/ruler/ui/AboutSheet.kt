@@ -34,6 +34,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.zhunchi.ruler.core.RulerUnit
 import com.zhunchi.ruler.data.Calibration
+import com.zhunchi.ruler.data.PrivacyPolicy
 import com.zhunchi.ruler.ui.components.BrandMark
 import com.zhunchi.ruler.ui.components.Glyph
 import com.zhunchi.ruler.ui.components.IconAction
@@ -96,7 +97,7 @@ fun AboutSheet(
                         ),
                     )
                     Text(
-                        text = "屏幕直尺 · 版本 1.2.0",
+                        text = "屏幕直尺 · 版本 1.2.1",
                         color = Zh.InkSoft,
                         style = TextStyle(
                             fontFamily = Zh.Sans,
@@ -285,7 +286,7 @@ fun AboutSheet(
                             )
                             Spacer(Modifier.width(10.dp))
                             Text(
-                                text = "cmy",
+                                text = PrivacyPolicy.DEVELOPER_NAME,
                                 color = Zh.Ink,
                                 style = TextStyle(
                                     fontFamily = Zh.Sans,

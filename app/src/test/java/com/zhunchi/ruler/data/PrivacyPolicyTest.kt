@@ -9,7 +9,7 @@ class PrivacyPolicyTest {
 
     @Test
     fun developerIdentityMatchesTheConfirmedStoreProfile() {
-        assertEquals("cmy", PrivacyPolicy.DEVELOPER_NAME)
+        assertEquals("陈名洋", PrivacyPolicy.DEVELOPER_NAME)
         assertEquals("myaiwa@outlook.com", PrivacyPolicy.CONTACT_EMAIL)
         assertEquals("准尺", PrivacyPolicy.APP_NAME)
         assertEquals("com.zhunchi.ruler", PrivacyPolicy.PACKAGE_NAME)
@@ -36,7 +36,7 @@ class PrivacyPolicyTest {
             "清除校准数据",
             "未成年人",
             "政策更新",
-            "cmy",
+            "陈名洋",
             "myaiwa@outlook.com",
         )) {
             assertTrue("policy should mention $keyword", allText.contains(keyword))
@@ -46,7 +46,7 @@ class PrivacyPolicyTest {
 
     @Test
     fun consentVersionAndSummaryAreReadyForTheGate() {
-        assertTrue(PrivacyPolicy.VERSION.matches(Regex("\\d{4}-\\d{2}-\\d{2}")))
+        assertTrue(PrivacyPolicy.VERSION.matches(Regex("\\d{4}-\\d{2}-\\d{2}(\\.\\d+)?")))
         assertTrue(PrivacyPolicy.EFFECTIVE_DATE.contains("2026"))
         assertTrue(PrivacyPolicy.UPDATED_DATE.contains("2026"))
         assertTrue(PrivacyPolicy.summary.size >= 4)

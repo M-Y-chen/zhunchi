@@ -15,13 +15,13 @@ data class PolicySection(
  * on mismatch.
  */
 object PrivacyPolicy {
-    const val VERSION = "2026-12-30"
+    const val VERSION = "2026-12-30.1"
     const val EFFECTIVE_DATE = "2026年12月30日"
     const val UPDATED_DATE = "2026年12月30日"
 
     const val APP_NAME = "准尺"
     const val PACKAGE_NAME = "com.zhunchi.ruler"
-    const val DEVELOPER_NAME = "cmy"
+    const val DEVELOPER_NAME = "陈名洋"
     const val CONTACT_EMAIL = "myaiwa@outlook.com"
     const val PUBLIC_URL = "https://m-y-chen.github.io/zhunchi/privacy.html"
 
@@ -99,7 +99,7 @@ object PrivacyPolicy {
         PolicySection(
             title = "十、联系我们",
             paragraphs = listOf(
-                "开发者：cmy",
+                "开发者：陈名洋",
                 "联系邮箱：myaiwa@outlook.com",
                 "应用名称：准尺；包名：com.zhunchi.ruler",
                 "公开政策地址：https://m-y-chen.github.io/zhunchi/privacy.html",

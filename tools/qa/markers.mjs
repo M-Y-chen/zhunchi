@@ -151,15 +151,26 @@ async function topPackage() {
   return match ? match[1] : "";
 }
 
+function startApp() {
+  try {
+    adb("shell", "am", "start", "-n", ACTIVITY);
+  } catch {
+    // The shared emulator occasionally has the release package switched to the
+    // disabled-user state by another test harness. Re-enable, then relaunch.
+    adb("shell", "pm", "enable", PACKAGE);
+    adb("shell", "am", "start", "-n", ACTIVITY);
+  }
+}
+
 async function ensureForeground() {
   if ((await topPackage()) !== PACKAGE) {
-    adb("shell", "am", "start", "-n", ACTIVITY);
+    startApp();
     await sleep(700);
   }
 }
 
 async function launchApp() {
-  adb("shell", "am", "start", "-n", ACTIVITY);
+  startApp();
   await sleep(600);
   for (let attempt = 0; attempt < 6; attempt++) {
     await ensureForeground();
@@ -643,10 +654,10 @@ async function main() {
   // --- 11. About copy / version ---------------------------------------------
   nodes = await tapAndWait(
     (n) => n.find((x) => x.desc === "关于与精度说明"),
-    (n) => hasText(n, "屏幕直尺 · 版本 1.2.0"),
+    (n) => hasText(n, "屏幕直尺 · 版本 1.2.1"),
     "open About",
   );
-  check(hasText(nodes, "屏幕直尺 · 版本 1.2.0"), "About displays version 1.2.0");
+  check(hasText(nodes, "屏幕直尺 · 版本 1.2.1"), "About displays version 1.2.1");
   let aboutText = allText(nodes);
   check(aboutText.includes("量程内任意两点都能测"), "About explains the movable A/B markers");
   check(aboutText.includes("添加并拖动 B"), "About includes the new how-to step");

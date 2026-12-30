@@ -1,4 +1,4 @@
-"""Build the software-copyright PDFs (source code + user manual) for 准尺 V1.2.0.
+"""Build the software-copyright PDFs (source code + user manual) for 准尺 V1.2.1.
 
 Run with the bundled Python (reportlab is installed there):
     python tools/make_copyright_pack.py
@@ -37,8 +37,8 @@ ROOT = Path(r"F:\ruler_app")
 OUT = ROOT / "store" / "xiaomi" / "copyright"
 OUT.mkdir(parents=True, exist_ok=True)
 APP_NAME = "准尺"
-VERSION = "V1.2.0"
-DEVELOPER = "cmy"
+VERSION = "V1.2.1"
+DEVELOPER = "陈名洋"
 DATE_CN = "2026年12月30日"
 SCREENSHOTS = ROOT / "store" / "xiaomi" / "screenshots"
 DOC_SHOTS = ROOT / "docs" / "screenshots"
@@ -211,11 +211,11 @@ story.append(Spacer(1, 8 * mm))
 story.append(Paragraph(f"{APP_NAME} · 可校准的离线 Android 屏幕直尺", cover_sub))
 story.append(Spacer(1, 22 * mm))
 story.append(Paragraph("软件名称：准尺", ParagraphStyle("cover_meta", fontName="SimHei", fontSize=13, leading=26, alignment=TA_CENTER, textColor=INK)))
-story.append(Paragraph("版本号：V1.2.0", ParagraphStyle("cover_meta2", fontName="SimHei", fontSize=13, leading=26, alignment=TA_CENTER, textColor=INK)))
-story.append(Paragraph("开发者：cmy（个人开发者）", ParagraphStyle("cover_meta3", fontName="SimHei", fontSize=13, leading=26, alignment=TA_CENTER, textColor=INK)))
+story.append(Paragraph("版本号：V1.2.1", ParagraphStyle("cover_meta2", fontName="SimHei", fontSize=13, leading=26, alignment=TA_CENTER, textColor=INK)))
+story.append(Paragraph("开发者：陈名洋（个人开发者）", ParagraphStyle("cover_meta3", fontName="SimHei", fontSize=13, leading=26, alignment=TA_CENTER, textColor=INK)))
 story.append(Paragraph("完成日期：2026年12月30日", ParagraphStyle("cover_meta4", fontName="SimHei", fontSize=13, leading=26, alignment=TA_CENTER, textColor=INK)))
 story.append(Spacer(1, 18 * mm))
-story.append(Paragraph("本说明书用于软件著作权登记及应用商店资料说明，介绍准尺 V1.2.0 的功能、运行环境、操作流程、技术特点与隐私设计。", body_small))
+story.append(Paragraph("本说明书用于软件著作权登记及应用商店资料说明，介绍准尺 V1.2.1 的功能、运行环境、操作流程、技术特点与隐私设计。", body_small))
 story.append(PageBreak())
 
 # 1 Overview
@@ -225,7 +225,7 @@ story.append(Paragraph(
     body,
 ))
 story.append(Paragraph(
-    "V1.2.0 在直尺基础上提供两条可拖动的测量标线：橙色 A 起点可移动，底部按钮可添加/删除深色 B 终点，A/B 之间的距离按当前单位自动读出，翻转刻度时两条标线一起镜像、读数不变。应用不声明网络权限或任何用户权限，校准、单位偏好与隐私同意版本只保存在本机应用私有目录。",
+    "V1.2.1 在直尺基础上提供两条可拖动的测量标线：橙色 A 起点可移动，底部按钮可添加/删除深色 B 终点，A/B 之间的距离按当前单位自动读出，翻转刻度时两条标线一起镜像、读数不变。应用不声明网络权限或任何用户权限，校准、单位偏好与隐私同意版本只保存在本机应用私有目录。",
     body,
 ))
 story.append(Paragraph("主要功能", h2))
@@ -235,7 +235,7 @@ for line in [
     "• 五种单位：cm、mm、in（1/16 分度）、ft（十进制）、mil（10 mil 分度）。",
     "• A/B 双标线测距：添加/删除 B、拖动 A/B 实时读数、A ≤ B 钳制、标签错开、翻转镜像、1 mm 无障碍微调。",
     "• 横竖屏自适应：竖屏沿左侧纵向、横屏沿顶部横向显示；旋转自动切换。",
-    "• 隐私同意与政策：首次启动先展示隐私同意说明；App 内可查看完整隐私政策；About 中展示开发者 cmy 与联系邮箱。",
+    "• 隐私同意与政策：首次启动先展示隐私同意说明；App 内可查看完整隐私政策；About 中展示开发者 陈名洋 与联系邮箱。",
 ]:
     story.append(Paragraph(line, body))
 
@@ -250,7 +250,7 @@ story.append(Paragraph(
     body,
 ))
 story.append(Paragraph(
-    "安装包：单一 APK（约 1.01 MiB），包名 com.zhunchi.ruler，版本 1.2.0（versionCode 4），使用开发者 cmy 的正式发布密钥签名。",
+    "安装包：单一 APK（约 1.01 MiB），包名 com.zhunchi.ruler，版本 1.2.1（versionCode 5），使用开发者 陈名洋 的正式发布密钥签名。",
     body,
 ))
 
@@ -261,11 +261,11 @@ story.append(Paragraph(
     body,
 ))
 story.append(Paragraph(
-    "用户必须主动勾选「我已阅读并同意《准尺隐私政策》」，再点击「同意并继续」，才能进入直尺；未勾选时按钮不可用。点击「不同意并退出」或按系统返回键将退出应用且不记录同意。同意结果仅在本地保存政策版本号（2026-12-30），下次启动不再重复询问；政策发生需要重新同意的变更时会再次展示。",
+    "用户必须主动勾选「我已阅读并同意《准尺隐私政策》」，再点击「同意并继续」，才能进入直尺；未勾选时按钮不可用。点击「不同意并退出」或按系统返回键将退出应用且不记录同意。同意结果仅在本地保存政策版本号（2026-12-30.1），下次启动不再重复询问；政策发生需要重新同意的变更时会再次展示。",
     body,
 ))
 story.append(Paragraph(
-    "同意页同时提供「查看完整隐私政策」入口，展示开发者 cmy、联系邮箱 myaiwa@outlook.com、公开政策地址及十个条款。",
+    "同意页同时提供「查看完整隐私政策」入口，展示开发者 陈名洋、联系邮箱 myaiwa@outlook.com、公开政策地址及十个条款。",
     body,
 ))
 story.append(PageBreak())
@@ -328,7 +328,7 @@ story.append(Paragraph(
     body,
 ))
 story.append(Paragraph(
-    "「关于」页提供版本、单位说明、校准与精度、A/B 使用步骤以及「隐私与开发者」区段，显示开发者 cmy、联系邮箱 myaiwa@outlook.com，并可进入完整隐私政策；用户也可在此清除校准数据。",
+    "「关于」页提供版本、单位说明、校准与精度、A/B 使用步骤以及「隐私与开发者」区段，显示开发者 陈名洋、联系邮箱 myaiwa@outlook.com，并可进入完整隐私政策；用户也可在此清除校准数据。",
     body,
 ))
 story.append(make_table_of_images([
@@ -354,7 +354,8 @@ for line in [
     "• V1.0.0（2026-12-29）：实物校准、物理像素刻度、五种单位、横竖屏与零点翻转。",
     "• V1.1.0（2026-12-30）：新增可拖动 A 起点、添加/删除 B 终点、A→B 自动读数、无障碍微调与配套官网演示。",
     "• V1.1.1（2026-12-30）：文案整理，移除「无广告」标签与宣传。",
-    "• V1.2.0（2026-12-30）：首启隐私同意、App 内与公网隐私政策、开发者 cmy 信息、正式发布签名；网站隐私页与商店物料同步。",
+    "• V1.2.0（2026-12-30）：首启隐私同意、App 内与公网隐私政策、开发者信息、正式发布签名；网站隐私页与商店物料同步。",
+    "• V1.2.1（2026-12-30）：开发者名称改为实名「陈名洋」，同步 App 内 About/隐私政策、官网隐私页与商店资料；隐私政策版本 2026-12-30.1；版本号 5。",
 ]:
     story.append(Paragraph(line, body))
 
@@ -371,9 +372,9 @@ for line in [
 
 # 11 Contact
 story.append(Paragraph("11. 联系方式", h1))
-story.append(Paragraph("开发者：cmy（个人开发者）", body))
+story.append(Paragraph("开发者：陈名洋（个人开发者）", body))
 story.append(Paragraph("联系邮箱：myaiwa@outlook.com", body))
-story.append(Paragraph("应用名称：准尺；包名：com.zhunchi.ruler；版本：V1.2.0", body))
+story.append(Paragraph("应用名称：准尺；包名：com.zhunchi.ruler；版本：V1.2.1", body))
 story.append(Paragraph("公开隐私政策：https://m-y-chen.github.io/zhunchi/privacy.html", body))
 story.append(Paragraph("官网：https://m-y-chen.github.io/zhunchi/", body))
 

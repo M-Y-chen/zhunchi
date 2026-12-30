@@ -33,10 +33,11 @@ const text = privacy
 
 const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
-const VERSION = "2026-12-30";
+const VERSION = "2026-12-30.1";
 const EFFECTIVE_ZH = "2026年12月30日";
 const EFFECTIVE_EN = "December 30, 2026";
-const DEVELOPER = "cmy";
+const DEVELOPER = "陈名洋";
+const DEVELOPER_EN = "Chen Mingyang";
 const EMAIL = "myaiwa@outlook.com";
 const APP_NAME = "准尺";
 const PACKAGE = "com.zhunchi.ruler";
@@ -159,7 +160,7 @@ const EN_DISCLOSURES = [
   "within 15 business days",
   "2026-12-30",
   EFFECTIVE_EN,
-  DEVELOPER,
+  DEVELOPER_EN,
   EMAIL,
   PACKAGE,
   PERMISSION,
@@ -185,7 +186,8 @@ test("the page identifies the app, developer, version, dates, email and public U
   assert.ok(text.includes("Zhunchi Privacy Policy"), "missing English policy title");
   assert.ok(text.includes(APP_NAME), "missing app name");
   assert.ok(text.includes(PACKAGE), "missing package name");
-  assert.ok(text.includes(DEVELOPER), "missing developer cmy");
+  assert.ok(text.includes(DEVELOPER), "missing Chinese developer name");
+  assert.ok(text.includes(DEVELOPER_EN), "missing English developer name");
   assert.ok(text.includes(EMAIL), "missing contact email");
   assert.ok(text.includes(PUBLIC_URL), "missing public policy URL");
 
@@ -196,7 +198,7 @@ test("the page identifies the app, developer, version, dates, email and public U
   for (const label of ["版本", "生效日期", "更新日期", "Version", "Effective date", "Last updated"]) {
     assert.ok(text.includes(label), `missing date label: ${label}`);
   }
-  assert.ok(privacy.includes(`<time datetime="${VERSION}">`), "dates should use machine-readable <time> elements");
+  assert.ok(privacy.includes('<time datetime="2026-12-30">'), "dates should use machine-readable <time> elements");
 
   // Full email as selectable link text plus a mailto: link.
   assert.ok(
@@ -388,7 +390,7 @@ test("index.html exposes the full policy while keeping the #privacy anchor and i
     indexHtml.includes('<a href="privacy.html" data-i18n="footer.linkPolicy">隐私政策</a>'),
     "footer needs a visible link to the full privacy policy",
   );
-  assert.ok(indexHtml.includes('href="download/zhunchi-1.2.0.apk"'), "download link must stay untouched");
+  assert.ok(indexHtml.includes('href="download/zhunchi-1.2.1.apk"'), "download link must stay untouched");
 
   const newKeys = ["privacy.policyTitle", "privacy.policyMeta", "privacy.policyLink", "footer.linkPolicy"];
   for (const lang of ["zh", "en"]) {

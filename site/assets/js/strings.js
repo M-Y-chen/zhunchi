@@ -4,14 +4,14 @@
  */
 export const STRINGS = {
   zh: {
-    "meta.title": "准尺 — 可校准的离线 Android 屏幕直尺",
+    "meta.title": "准尺 — 可校准、可测距的离线 Android 屏幕直尺",
     "meta.description":
-      "准尺是一把离线、无广告的 Android 屏幕直尺：用银行卡或真实直尺校准，按物理像素绘制，可切换厘米、毫米、英寸、英尺、密尔。",
+      "准尺是一把离线、可校准的 Android 屏幕直尺：用银行卡或真实直尺校准，按物理像素绘制，支持 A/B 双标线自动读数与厘米、毫米、英寸、英尺、密尔五种单位。",
     "meta.ogImageAlt": "准尺产品主页：每一格，都算数。",
     "a11y.skip": "跳到主要内容",
     "a11y.primaryNav": "主导航",
     "a11y.footerNav": "页脚导航",
-    "brand.badge": "离线 · 无广告",
+    "brand.badge": "离线 · 本地存储",
     "brand.homeAria": "准尺首页",
     "nav.features": "功能",
     "nav.demo": "在线试尺",
@@ -29,28 +29,28 @@ export const STRINGS = {
     "hero.titleAccent": "算数",
     "hero.titlePunct": "。",
     "hero.lead":
-      "准尺是一把真正可校准的屏幕直尺。用银行卡或真实直尺，约 20 秒得到这台设备专属的 px/mm；拖动 A 起点、添加 B 终点，两点距离自动读出。离线、无广告、不追踪，打开就能测。",
+      "准尺是一把真正可校准的屏幕直尺。用银行卡或真实直尺，约 20 秒得到这台设备专属的 px/mm；拖动 A 起点、添加 B 终点，两点距离自动读出。离线、不追踪，打开就能测。",
     "hero.ctaDownload": "下载 Android APK",
     "hero.ctaDemo": "在线试尺",
     "hero.ctaGallery": "查看真实界面",
     "hero.metaAndroid": "Android 8.0+",
     "hero.metaSize": "约 1.04 MB",
-    "hero.metaPrivacy": "无广告 · 无网络权限",
-    "hero.versionNote": "当前版本 v1.1.0 · 校验值见下载区",
+    "hero.metaPrivacy": "离线 · 无网络权限",
+    "hero.versionNote": "当前版本 v1.1.1 · 校验值见下载区",
     "hero.badgeCalibrated": "已校准 · 16.735 px/mm",
     "hero.badgeOfflineTitle": "离线运行",
-    "hero.badgeOfflineText": "无广告 · 无追踪脚本",
+    "hero.badgeOfflineText": "离线 · 无追踪脚本",
     "hero.visualCaption": "真实界面实拍 · 厘米直尺 A/B 双标线，已校准 16.735 px/mm",
     "hero.phoneAltRuler": "已校准的准尺 App 厘米直尺界面，A/B 双标线显示 3.00 cm 测距读数",
     "hero.phoneAltCal": "准尺 App 的实物校准界面",
     "stats.aria": "准尺关键数据",
     "stats.unitsLabel": "种单位，从厘米到密尔",
     "stats.testsLabel": "个单元测试，全部通过",
-    "stats.adsLabel": "广告、统计或追踪脚本",
+    "stats.markersLabel": "条可拖动标线，自动读出距离",
     "stats.netLabel": "网络权限：App 与本站都没有",
     "features.eyebrow": "01 — 功能一览",
     "features.title": "一把尺，先把「准」做好。",
-    "features.lead": "没有广告位、没有账号、没有推荐流。准尺把所有注意力，都留给刻度本身。",
+    "features.lead": "没有账号，没有推荐流。准尺把所有注意力，都留给刻度本身。",
     "feat.accuracy.tag": "实物校准",
     "feat.accuracy.title": "实物校准，而不是相信系统 DPI",
     "feat.accuracy.body":
@@ -79,9 +79,9 @@ export const STRINGS = {
     "feat.flip.title": "加一条标线，距离自动读出来",
     "feat.flip.body":
       "拖动橙色 A 起点对齐物体一端，点「添加 B」再加一条终点标线并拖到另一端，底部实时显示 A→B 距离；读完点「删除 B」。翻转刻度时 A/B 一起镜像，读数不变。",
-    "feat.privacy.title": "离线、无广告、无追踪",
+    "feat.privacy.title": "离线、本地存储、不追踪",
     "feat.privacy.body":
-      "不申请用户权限，不声明网络权限；没有广告 SDK、统计 SDK 或账号系统。校准与偏好只留在本机。",
+      "不申请用户权限，不声明网络权限；没有统计、崩溃上报或推送 SDK，也没有账号系统。校准与偏好只留在本机。",
     "steps.eyebrow": "02 — 三步校准",
     "steps.title": "20 秒，让屏幕成为你的尺。",
     "steps.lead": "不需要说明书。第一次打开跟着引导，之后随时可以重新校准。",
@@ -192,7 +192,7 @@ export const STRINGS = {
     "download.versionLabel": "版本",
     "download.fileLabel": "文件名",
     "download.sizeLabel": "大小",
-    "download.size": "约 1.04 MB（1,044,210 字节）",
+    "download.size": "约 1.04 MB（1,044,206 字节）",
     "download.requiresLabel": "系统要求",
     "download.requires": "Android 8.0+（minSdk 26）",
     "download.abiLabel": "架构",
@@ -209,7 +209,7 @@ export const STRINGS = {
     "download.sideloadBody":
       "从浏览器或文件管理器安装 APK 时，需要临时允许「安装未知应用」。页面上的 APK 来自本站，下载后请先核对校验值。",
     "download.verifyBody": "核对下载文件的 SHA-256 是否与上方一致。Windows 可运行：",
-    "download.verifyBodyMac": "macOS 使用 shasum -a 256 zhunchi-1.1.0.apk；Linux 使用 sha256sum zhunchi-1.1.0.apk。",
+    "download.verifyBodyMac": "macOS 使用 shasum -a 256 zhunchi-1.1.1.apk；Linux 使用 sha256sum zhunchi-1.1.1.apk。",
     "download.sourceNote":
       "源码、68 个 Android 单元测试、32 个站点测试、QA 报告与构建说明随仓库提供。本站与 App 都不含第三方追踪脚本。",
     "download.repoLink": "在 GitHub 查看源码",
@@ -219,10 +219,10 @@ export const STRINGS = {
     "privacy.eyebrow": "06 — 隐私",
     "privacy.title": "不靠承诺，靠没有东西可收集。",
     "privacy.lead":
-      "准尺没有账号系统、没有广告位、没有埋点。这个网页同样不加载分析、广告或第三方资源。",
-    "privacy.adsTitle": "0 广告，0 追踪",
-    "privacy.adsBody":
-      "App 不包含广告、统计或崩溃上报 SDK；本站不加载第三方字体、分析脚本或追踪像素。",
+      "准尺没有账号系统，没有埋点，也不依赖第三方服务。这个网页同样不加载分析脚本或第三方资源。",
+    "privacy.trackTitle": "0 追踪，0 账号",
+    "privacy.trackBody":
+      "App 不包含统计、崩溃上报或推送 SDK，也没有账号系统；本站不加载第三方字体、分析脚本或追踪像素。",
     "privacy.netTitle": "无网络权限",
     "privacy.netBody":
       "App 的 Manifest 未声明 INTERNET，也没有任何用户权限；它不能、也不需要把数据发出去。网页只加载本站的 HTML、CSS、JS、图片和 APK。",
@@ -248,9 +248,9 @@ export const STRINGS = {
     "faq.q4": "支持哪些单位？为什么英尺是十进制？",
     "faq.a4":
       "支持厘米、毫米、英寸、英尺、密尔。英寸使用 1/16 分度；密尔是千分之一英寸（0.0254 mm），使用 10 mil 小格。英尺刻意做成十进制（0.1 ft 标注），并与英寸分开，避免把英尺读成 x' y\"；想要英制分数细分，请直接用英寸。",
-    "faq.q5": "离线能用吗？有广告吗？",
+    "faq.q5": "离线能用吗？需要联网或登录吗？",
     "faq.a5":
-      "完全离线。没有广告、弹窗、推荐或账号登录，也不申请任何用户权限或网络权限。",
+      "完全离线。没有账号、弹窗或推荐，也不申请任何用户权限或网络权限。",
     "faq.q6": "校准数据存在哪里？换手机或换屏会怎样？",
     "faq.a6":
       "只保存在当前设备的应用私有目录，不参与系统备份。校准与屏幕签名绑定：把应用移到内屏/外屏、改变分辨率或显示大小后，旧校准会自动失效并提示重新校准，不会悄悄沿用。",
@@ -269,7 +269,7 @@ export const STRINGS = {
     "faq.updated": "最后更新：2026-12-30",
     "cta.eyebrow": "现在，把屏幕变成尺",
     "cta.title": "下一次测量，不用再翻抽屉。",
-    "cta.body": "下载准尺，或者先在线试一格。约 1 MB，离线、无广告。",
+    "cta.body": "下载准尺，或者先在线试一格。约 1 MB，离线、本地存储。",
     "cta.download": "下载 Android APK",
     "cta.demo": "在线试尺",
     "footer.tagline": "把手机屏幕，变成一把准确、克制的直尺。",
@@ -292,18 +292,18 @@ export const STRINGS = {
     "footer.linkTop": "回到顶部",
     "footer.note": "这个网站没有分析、没有追踪、没有第三方脚本。",
     "footer.rights": "© 2026 准尺 · Zhunchi",
-    "footer.version": "v1.1.0 · 页面更新于 2026-12-30",
+    "footer.version": "v1.1.1 · 页面更新于 2026-12-30",
   },
 
   en: {
-    "meta.title": "Zhunchi — a calibratable, offline screen ruler for Android",
+    "meta.title": "Zhunchi — a calibratable, offline Android screen ruler with A/B markers",
     "meta.description":
-      "Zhunchi is an offline, ad-free screen ruler for Android. Calibrate with a bank card or a real ruler, draw every graduation from physical pixels, and switch between centimetres, millimetres, inches, feet, and mils.",
+      "Zhunchi is an offline, calibratable Android screen ruler. Calibrate against a bank card or a real ruler, draw graduations from physical pixels, add draggable A/B markers for a live distance readout, and switch between centimetres, millimetres, inches, feet, and mils.",
     "meta.ogImageAlt": "Zhunchi product site: Every mark counts.",
     "a11y.skip": "Skip to main content",
     "a11y.primaryNav": "Main navigation",
     "a11y.footerNav": "Footer navigation",
-    "brand.badge": "Offline · Ad-free",
+    "brand.badge": "Offline · On-device",
     "brand.homeAria": "Zhunchi home",
     "nav.features": "Features",
     "nav.demo": "Try the ruler",
@@ -321,29 +321,29 @@ export const STRINGS = {
     "hero.titleAccent": "counts",
     "hero.titlePunct": ".",
     "hero.lead":
-      "Zhunchi is a screen ruler you can actually calibrate. Hold a bank card or a real ruler against the screen to get this device's own px/mm in about 20 seconds. Drag the orange start marker A, add end marker B, and read the distance between them automatically. Offline, ad-free, and built to stay out of your way.",
+      "Zhunchi is a screen ruler you can actually calibrate. Hold a bank card or a real ruler against the screen to get this device's own px/mm in about 20 seconds. Drag the orange start marker A, add end marker B, and read the distance between them automatically. Offline, tracker-free, and built to stay out of your way.",
     "hero.ctaDownload": "Download for Android",
     "hero.ctaDemo": "Try the browser ruler",
     "hero.ctaGallery": "See the app",
     "hero.metaAndroid": "Android 8.0+",
     "hero.metaSize": "About 1.04 MB",
-    "hero.metaPrivacy": "No ads · No network permission",
-    "hero.versionNote": "Current version v1.1.0 · checksum in Downloads",
+    "hero.metaPrivacy": "Offline · No network permission",
+    "hero.versionNote": "Current version v1.1.1 · checksum in Downloads",
     "hero.badgeCalibrated": "Calibrated · 16.735 px/mm",
     "hero.badgeOfflineTitle": "Runs offline",
-    "hero.badgeOfflineText": "No ads · No tracking scripts",
+    "hero.badgeOfflineText": "Offline · No tracking scripts",
     "hero.visualCaption": "Actual app capture · centimetre ruler with A/B markers, calibrated at 16.735 px/mm",
     "hero.phoneAltRuler": "Zhunchi app showing a calibrated centimetre ruler with A/B markers reading 3.00 cm",
     "hero.phoneAltCal": "Zhunchi app's real-object calibration screen",
     "stats.aria": "Zhunchi at a glance",
     "stats.unitsLabel": "units, from centimetres to mils",
     "stats.testsLabel": "unit tests, all passing",
-    "stats.adsLabel": "ads, analytics, or tracking scripts",
+    "stats.markersLabel": "draggable markers with a live distance",
     "stats.netLabel": "network permissions — app and site",
     "features.eyebrow": "01 — What it does",
     "features.title": "A ruler that gets the “accurate” part right.",
     "features.lead":
-      "No ad slots, no accounts, no feed. Zhunchi gives every bit of attention to the graduations.",
+      "No accounts, no feed. Zhunchi gives every bit of attention to the graduations.",
     "feat.accuracy.tag": "Real-world calibration",
     "feat.accuracy.title": "Calibrate against an object, not a DPI guess",
     "feat.accuracy.body":
@@ -374,9 +374,9 @@ export const STRINGS = {
     "feat.flip.title": "Add a second mark. Read the distance.",
     "feat.flip.body":
       "Drag the orange start marker A to one end of the object, tap “Add B” to drop an end marker and drag it to the other end, then read the live A→B distance. Tap “Remove B” when done. Flip the scale and both markers mirror with it while the reading stays the same.",
-    "feat.privacy.title": "Offline, ad-free, tracker-free",
+    "feat.privacy.title": "Offline, on-device, tracker-free",
     "feat.privacy.body":
-      "No user permissions, no network permission, no ad or analytics SDK, no account. Calibration and preferences stay on your device.",
+      "No user permissions, no network permission, no analytics, crash-reporting, or push SDK, and no account system. Calibration and preferences stay on your device.",
     "steps.eyebrow": "02 — Calibrate in three steps",
     "steps.title": "Twenty seconds to make your screen a ruler.",
     "steps.lead":
@@ -492,13 +492,13 @@ export const STRINGS = {
     "gallery.next": "Next",
     "download.eyebrow": "05 — Download",
     "download.title": "One APK. Every graduation.",
-    "download.lead": "About 1 MB, no account, and nothing pushing notifications or ads at you.",
+    "download.lead": "About 1 MB, no account, and nothing clamouring for your attention.",
     "download.cardLabel": "Android APK",
     "download.appName": "Zhunchi · Screen Ruler",
     "download.versionLabel": "Version",
     "download.fileLabel": "File",
     "download.sizeLabel": "Size",
-    "download.size": "About 1.04 MB (1,044,210 bytes)",
+    "download.size": "About 1.04 MB (1,044,206 bytes)",
     "download.requiresLabel": "Requires",
     "download.requires": "Android 8.0+ (minSdk 26)",
     "download.abiLabel": "ABIs",
@@ -517,7 +517,7 @@ export const STRINGS = {
     "download.verifyBody":
       "Check that the downloaded file's SHA-256 matches the value above. On Windows, run:",
     "download.verifyBodyMac":
-      "On macOS use shasum -a 256 zhunchi-1.1.0.apk; on Linux use sha256sum zhunchi-1.1.0.apk.",
+      "On macOS use shasum -a 256 zhunchi-1.1.1.apk; on Linux use sha256sum zhunchi-1.1.1.apk.",
     "download.sourceNote":
       "Source, 68 Android unit tests, 32 site tests, the QA report, and build instructions live in the repository. Neither this site nor the app includes third-party tracking scripts.",
     "download.repoLink": "View source on GitHub",
@@ -527,10 +527,10 @@ export const STRINGS = {
     "privacy.eyebrow": "06 — Privacy",
     "privacy.title": "Not a promise — there is simply nothing to collect.",
     "privacy.lead":
-      "Zhunchi has no account system, no ad slots, and no telemetry. This site loads no analytics, ads, or third-party resources either.",
-    "privacy.adsTitle": "Zero ads, zero tracking",
-    "privacy.adsBody":
-      "The app bundles no ad, analytics, or crash-reporting SDK. This site loads no third-party fonts, analytics scripts, or tracking pixels.",
+      "Zhunchi has no accounts, no telemetry, and no third-party services. This site loads no analytics scripts or third-party resources either.",
+    "privacy.trackTitle": "Zero tracking, zero accounts",
+    "privacy.trackBody":
+      "The app bundles no analytics, crash-reporting, or push SDK, and has no account system. This site loads no third-party fonts, analytics scripts, or tracking pixels.",
     "privacy.netTitle": "No network permission",
     "privacy.netBody":
       "The app manifest declares no INTERNET permission and no user permissions; it cannot send data out and does not need to. This site only loads its own HTML, CSS, JS, images, and APK.",
@@ -556,9 +556,9 @@ export const STRINGS = {
     "faq.q4": "Which units are supported? Why are feet decimal?",
     "faq.a4":
       "Centimetres, millimetres, inches, feet, and mils. Inches use 1/16 steps; a mil is one thousandth of an inch (0.0254 mm) and uses 10 mil minor ticks. Feet are deliberately decimal (labelled every 0.1 ft) and kept separate from inches so nobody misreads them as x' y\". For fractional imperial readings, use Inches.",
-    "faq.q5": "Does it work offline? Are there ads?",
+    "faq.q5": "Does it work offline? Do I need an internet connection or an account?",
     "faq.a5":
-      "Fully offline. No ads, pop-ups, recommendations, or sign-in; no user permissions and no network permission.",
+      "Fully offline. No accounts, pop-ups, or recommendations; no user permissions and no network permission.",
     "faq.q6": "Where is calibration stored? What happens with a new phone or screen?",
     "faq.a6":
       "Only in the current device's private app storage, excluded from system backups. Calibration is bound to a display signature: switching inner/outer panels, resolution, or display size invalidates the old calibration and prompts you to recalibrate rather than silently reusing it.",
@@ -578,7 +578,7 @@ export const STRINGS = {
     "cta.eyebrow": "Turn your screen into a ruler",
     "cta.title": "Next time, skip the drawer.",
     "cta.body":
-      "Download Zhunchi, or try one mark in your browser first. About 1 MB; offline and ad-free.",
+      "Download Zhunchi, or try one mark in your browser first. About 1 MB; offline and on-device.",
     "cta.download": "Download for Android",
     "cta.demo": "Try the browser ruler",
     "footer.tagline": "Turn your phone screen into an accurate, restrained ruler.",
@@ -601,7 +601,7 @@ export const STRINGS = {
     "footer.linkTop": "Back to top",
     "footer.note": "This site has no analytics, no tracking, and no third-party scripts.",
     "footer.rights": "© 2026 Zhunchi",
-    "footer.version": "v1.1.0 · Page updated 2026-12-30",
+    "footer.version": "v1.1.1 · Page updated 2026-12-30",
   },
 };
 

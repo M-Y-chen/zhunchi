@@ -266,7 +266,7 @@ private fun RulerTopBar(
                 maxLines = 1,
             )
             Text(
-                text = "屏幕直尺 · 无广告",
+                text = "屏幕直尺",
                 color = Zh.InkSoft,
                 style = TextStyle(
                     fontFamily = Zh.Sans,

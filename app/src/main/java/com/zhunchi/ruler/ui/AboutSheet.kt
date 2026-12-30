@@ -95,7 +95,7 @@ fun AboutSheet(
                         ),
                     )
                     Text(
-                        text = "屏幕直尺 · 版本 1.1.0",
+                        text = "屏幕直尺 · 版本 1.1.1",
                         color = Zh.InkSoft,
                         style = TextStyle(
                             fontFamily = Zh.Sans,
@@ -254,13 +254,13 @@ fun AboutSheet(
             Spacer(Modifier.height(18.dp))
             AboutSection(number = "05", title = "隐私") {
                 Text(
-                    text = "无广告、无统计、无账号，不申请任何用户权限，也不声明联网权限。应用不收集、不上传任何数据；校准与单位偏好只保存在本机应用私有目录。",
+                    text = "不申请任何用户权限，也不声明联网权限；没有统计、崩溃上报或推送 SDK，也没有账号系统。应用不收集、不上传任何数据；校准与单位偏好只保存在本机应用私有目录。",
                     color = Zh.InkSoft,
                     style = bodyStyle(),
                 )
                 Spacer(Modifier.height(6.dp))
                 Text(
-                    text = "准尺的每一行代码都属于你手里的这台手机，而不是某个广告网络。",
+                    text = "准尺的每一行代码都属于你手里的这台手机，而不是某个远程服务。",
                     color = Zh.InkSoft,
                     style = bodyStyle(),
                 )

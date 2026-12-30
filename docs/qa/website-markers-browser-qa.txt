@@ -83,7 +83,7 @@ PASS  calibration mode opens and hides the normal marker panel :: {"normalHidden
 PASS  saving calibration returns to the ruler calibrated :: calibrated | 已校准 · 3.785 px/mm
 PASS  calibrated readout drops the estimate suffix and keeps the 30 mm distance :: A → B 距离 | 3.00 cm ≈ 30.0 mm
 PASS  markers survive the calibration trip and stay interactive :: 厘米直尺，零点在左侧，已校准。 标记 A 到 B 距离 3.00 cm（已校准）。按左右方向键微调 B 标线，按住 Shift 再按方向键微调 A 标线。
-PASS  calibration storage schema is unchanged and contains no marker data :: {"scale":3.7850467289719627,"refId":"card-long","dpr":1,"zoom":1,"savedAt":1798603661797}
+PASS  calibration storage schema is unchanged and contains no marker data :: {"scale":3.7850467289719627,"refId":"card-long","dpr":1,"zoom":1,"savedAt":1798606085363}
 PASS  saved calibration announcement still fires :: 校准已保存
 PASS  after calibration, drag math uses the saved px/mm (20px = 20/savedScale mm) :: 3.53 cm ≈ 35.3 mm vs 3.53 cm ≈ 35.3 mm
 PASS  dragging while calibrated keeps the calibrated readout state :: A → B 距离 | 厘米直尺，零点在左侧，已校准。 标记 A 到 B 距离 3.53 cm（已校准）。按左右方向键微调 B 标线，按住 Shift 再按方向键微调 A 标线。
@@ -123,7 +123,7 @@ PASS  leaving the marker line restores the default cursor :: default
 PASS  reload with saved calibration: markers reset (A only, B absent, idle copy) :: 标线测距 | 点 ＋ 添加终点 B | 添加 B
 PASS  reload with saved calibration: readout is already calibrated with no estimate suffix :: calibrated | 已校准 · 3.785 px/mm
 PASS  reload with saved calibration: canvas aria says calibrated and explains markers :: 厘米直尺，零点在左侧，已校准。 可拖动 A 标线定位起点，添加 B 标线后自动读出距离。按左右方向键微调 A 标线。
-PASS  reload with saved calibration: storage is calibration-only :: {"scale":3.7850467289719627,"refId":"card-long","dpr":1,"zoom":1,"savedAt":1798603687460}
+PASS  reload with saved calibration: storage is calibration-only :: {"scale":3.7850467289719627,"refId":"card-long","dpr":1,"zoom":1,"savedAt":1798606109587}
 PASS  adding B after a calibrated reload: calibrated readout, 3.00 cm :: A → B 距离 | 3.00 cm | 厘米直尺，零点在左侧，已校准。 标记 A 到 B 距离 3.00 cm（已校准）。按左右方向键微调 B 标线，按住 Shift 再按方向键微调 A 标线。
 
 === axe desktop zh calibrated with A+B: 0 violations ===
@@ -145,24 +145,24 @@ PASS  no console or page errors from synthetic pointer events
 SUMMARY: 6/6 passed; failures=0
 
 ===== mobile.mjs — touch, 320/360/390 px, long labels, axe =====
-390 canvas {"x":21,"y":329.609375,"w":348,"h":166,"right":369,"bottom":495.609375} maxMm 83.07916666666665 measure {"x":36,"y":620.609375,"w":318,"h":102.4375,"right":354,"bottom":723.046875,"scrollWidth":316,"clientWidth":316}
-PASS  mobile 390: idle copy and controls fit without horizontal overflow :: {"x":0,"y":4666,"innerWidth":390}
+390 canvas {"x":21,"y":329.375,"w":348,"h":166,"right":369,"bottom":495.375} maxMm 83.07916666666665 measure {"x":36,"y":620.375,"w":318,"h":102.4375,"right":354,"bottom":722.8125,"scrollWidth":316,"clientWidth":316}
+PASS  mobile 390: idle copy and controls fit without horizontal overflow :: {"x":0,"y":4689,"innerWidth":390}
 PASS  mobile 390: readout row does not overflow its own box :: 316/316
-PASS  mobile 390: toggle is inside the card and on-screen :: {"toggle":{"x":259.984375,"y":674.046875,"w":83.015625,"h":38,"right":343,"bottom":712.046875},"card":{"x":20,"right":370,"w":350}}
-PASS  mobile 390: readout lives below the canvas, not over it :: 620.609375 >= 495.609375
+PASS  mobile 390: toggle is inside the card and on-screen :: {"toggle":{"x":259.984375,"y":673.8125,"w":83.015625,"h":38,"right":343,"bottom":711.8125},"card":{"x":20,"right":370,"w":350}}
+PASS  mobile 390: readout lives below the canvas, not over it :: 620.375 >= 495.375
 PASS  mobile 390: canvas aria explains markers on the narrow canvas :: 厘米直尺，零点在左侧，尚未校准。 可拖动 A 标线定位起点，添加 B 标线后自动读出距离。按左右方向键微调 A 标线。
 PASS  mobile 390: the add button hit-tests as the button itself
 PASS  mobile 390: tapping add B shows 3.00 cm and the mm equivalent :: 3.00 cm ≈ 30.0 mm
 PASS  mobile 390: readout still fits after B is added :: 316/316
 PASS  touch: dragging B updates the readout before lift-off :: 3.79 cm ≈ 37.9 mm vs 3.79 cm ≈ 37.9 mm
 PASS  touch: releasing B commits the new distance and announces it :: 3.79 cm ≈ 37.9 mm | 起点 A 位于 0.0 mm，终点 B 位于 37.9 mm，间距 3.79 cm（系统估算）。
-PASS  touch: a horizontal marker drag does not scroll the page :: 4666 -> 4666
+PASS  touch: a horizontal marker drag does not scroll the page :: 4689 -> 4689
 PASS  touch: canvas touch-action is pan-y outside calibration :: pan-y
 PASS  touch: dragging A changes the start and readout immediately :: 3.26 cm ≈ 32.6 mm vs 3.26 cm ≈ 32.6 mm
 PASS  touch: dragging B by its pill handle works and yields a 30 mm span :: 3.00 cm ≈ 30.0 mm
 PASS  mobile 390 mil: readout fits and converts (≈ 30.0 mm) :: 1181 mil ≈ 30.0 mm | 316/316
 PASS  mobile 390 ft: readout fits (0.098 ft) :: 0.098 ft ≈ 30.0 mm
-PASS  touch: a vertical swipe on empty canvas still scrolls the page :: 4666 -> 4721
+PASS  touch: a vertical swipe on empty canvas still scrolls the page :: 4689 -> 4744
 PASS  touch: that scroll gesture did not move the markers :: 3.00 cm
 
 === axe mobile 390 zh with A+B: 0 violations ===
@@ -176,11 +176,11 @@ PASS  320 zh with B: toggle and hint remain inside the readout box :: {"hint":{"
 PASS  320 zh mil: longest readout still fits :: 1181 mil ≈ 30.0 mm | 246/246
 PASS  320 en: idle copy, hint and add label are English :: Marker distance · system estimate | Tap ＋ to add end B | Drag A to set the start | Add B
 PASS  320 en: no horizontal overflow :: {"sw":320,"iw":320}
-PASS  320 en: idle readout and controls fit inside the card :: {"measure":{"x":36,"y":737.828125,"w":248,"h":102.4375,"right":284,"bottom":840.265625,"scrollWidth":246,"clientWidth":246},"toggle":{"x":190.6875,"y":791.265625,"w":82.3125,"h":38,"right":273,"bottom":829.265625},"hint":{"x":47,"y":802.015625,"w":131.6875,"h":16.5,"right":178.6875}}
-320 en with B {"label":"A → B distance · system estimate","value":"3.00 cm","alt":"≈ 30.0 mm","hint":"Drag markers A/B to measure","button":"Remove B","measure":{"x":36,"y":728.828125,"w":248,"h":108.375,"right":284,"bottom":837.203125,"scrollWidth":246,"clientWidth":246},"toggle":{"x":168.75,"y":788.203125,"w":104.25,"h":38,"right":273,"bottom":826.203125},"hintRect":{"x":47,"y":790.703125,"w":109.75,"h":33,"right":156.75}}
+PASS  320 en: idle readout and controls fit inside the card :: {"measure":{"x":36,"y":737.703125,"w":248,"h":102.4375,"right":284,"bottom":840.140625,"scrollWidth":246,"clientWidth":246},"toggle":{"x":190.6875,"y":791.140625,"w":82.3125,"h":38,"right":273,"bottom":829.140625},"hint":{"x":47,"y":801.890625,"w":131.6875,"h":16.5,"right":178.6875}}
+320 en with B {"label":"A → B distance · system estimate","value":"3.00 cm","alt":"≈ 30.0 mm","hint":"Drag markers A/B to measure","button":"Remove B","measure":{"x":36,"y":728.703125,"w":248,"h":108.375,"right":284,"bottom":837.078125,"scrollWidth":246,"clientWidth":246},"toggle":{"x":168.75,"y":788.078125,"w":104.25,"h":38,"right":273,"bottom":826.078125},"hintRect":{"x":47,"y":790.578125,"w":109.75,"h":33,"right":156.75}}
 PASS  320 en with B: labels are English and values correct :: A → B distance · system estimate | 3.00 cm | Remove B
 PASS  320 en with B: no horizontal overflow :: {"sw":320,"iw":320}
-PASS  320 en with B: readout and controls stay inside their boxes :: {"measure":{"x":36,"y":728.828125,"w":248,"h":108.375,"right":284,"bottom":837.203125,"scrollWidth":246,"clientWidth":246},"toggle":{"x":168.75,"y":788.203125,"w":104.25,"h":38,"right":273,"bottom":826.203125},"hint":{"x":47,"y":790.703125,"w":109.75,"h":33,"right":156.75}}
+PASS  320 en with B: readout and controls stay inside their boxes :: {"measure":{"x":36,"y":728.703125,"w":248,"h":108.375,"right":284,"bottom":837.078125,"scrollWidth":246,"clientWidth":246},"toggle":{"x":168.75,"y":788.078125,"w":104.25,"h":38,"right":273,"bottom":826.078125},"hint":{"x":47,"y":790.578125,"w":109.75,"h":33,"right":156.75}}
 PASS  320 en with B: the remove button is visible and hit-testable
 
 === axe mobile 320 en with A+B: 0 violations ===

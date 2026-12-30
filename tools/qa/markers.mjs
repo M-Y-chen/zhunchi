@@ -623,10 +623,10 @@ async function main() {
   // --- 11. About copy / version ---------------------------------------------
   nodes = await tapAndWait(
     (n) => n.find((x) => x.desc === "关于与精度说明"),
-    (n) => hasText(n, "屏幕直尺 · 版本 1.1.0"),
+    (n) => hasText(n, "屏幕直尺 · 版本 1.1.1"),
     "open About",
   );
-  check(hasText(nodes, "屏幕直尺 · 版本 1.1.0"), "About displays version 1.1.0");
+  check(hasText(nodes, "屏幕直尺 · 版本 1.1.1"), "About displays version 1.1.1");
   let aboutText = allText(nodes);
   check(aboutText.includes("量程内任意两点都能测"), "About explains the movable A/B markers");
   check(aboutText.includes("添加并拖动 B"), "About includes the new how-to step");

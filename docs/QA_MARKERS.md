@@ -1,12 +1,14 @@
-# 准尺 v1.1.0 · A/B 标线测距验证记录
+# 准尺 v1.1.1 · A/B 标线测距验证记录
 
 - 验证日期：2026-12-30（Asia/Shanghai）
-- 目标构建：release v1.1.0（`versionCode 2`，1,044,210 字节，SHA-256 `62BC07F0…D1D157`）
+- 目标构建：release v1.1.1（`versionCode 3`，1,044,206 字节，SHA-256 `5E6F9F7B…1186A1`）
 - 设备：Android 16 / API 36 模拟器（AVD `lh_android`，1080×2400，420 dpi，x86_64）
 - 包名：`com.zhunchi.ruler`（release）；`com.zhunchi.ruler.debug`（debug，包名后缀 `.debug`）
 - 自动化脚本：[`tools/qa/markers.mjs`](../tools/qa/markers.mjs)（Node 24 + adb + uiautomator dump）
 - 原始输出：[`docs/qa/android-markers-release.txt`](qa/android-markers-release.txt)、[`docs/qa/android-markers-debug.txt`](qa/android-markers-debug.txt)
 - 新截图：[`markers-portrait.png`](screenshots/markers-portrait.png)、[`markers-landscape.png`](screenshots/markers-landscape.png)、[`android-markers-fanned-tags.png`](screenshots/android-markers-fanned-tags.png)、[`android-markers-flipped.png`](screenshots/android-markers-flipped.png)
+
+> v1.1.1 在 v1.1.0 的 A/B 功能之上只做文案整理：顶栏副标题「屏幕直尺 · 无广告」改为「屏幕直尺」，About 隐私段和官网不再以「无广告」为卖点；A/B 标线交互、测试断言与状态逻辑未变。本记录（含截图与日志）已按 v1.1.1 重新生成。
 
 ## 结论
 
@@ -52,7 +54,7 @@
 | 翻转 | 读数保持 `3.00 cm`；零点语义变「底部」；在翻转态向上拖 B 后为 `3.58 cm / ≈ 35.8 mm`；翻回仍为 `3.58 cm` |
 | 旋转 | 横屏后仍为 `3.58 cm`，显示 A→B 行与「删除 B」；横屏拖动后 `4.14 cm / ≈ 41.4 mm`；转回竖屏保持 `4.14 cm` |
 | 带标线进入校准 | 选「直尺 5 cm」并 +1 px：`16.535 → 16.555 px/mm`；保存后状态「已校准」、读数标题去掉「系统估算」，跨度仍为 `4.14 cm`，A/B 位置保留 |
-| About | 「屏幕直尺 · 版本 1.1.0」；包含 A/B 使用说明与新的「怎么读」步骤 |
+| About | 「屏幕直尺 · 版本 1.1.1」；包含 A/B 使用说明与新的「怎么读」步骤；隐私段不再出现「无广告」字样 |
 | 冷启动 | 仍「已校准」；计数回到空态，A 可重新拖动；无残留 A→B 距离 |
 
 ## 3. 自动化脚本说明
@@ -61,7 +63,7 @@
 # debug 构建（需先安装 app/build/outputs/apk/debug/app-debug.apk）
 node tools/qa/markers.mjs
 
-# release 构建（需先安装 dist/zhunchi-1.1.0.apk）
+# release 构建（需先安装 dist/zhunchi-1.1.1.apk）
 $env:QA_PACKAGE = 'com.zhunchi.ruler'
 node tools/qa/markers.mjs
 ```

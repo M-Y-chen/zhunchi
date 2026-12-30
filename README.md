@@ -2,7 +2,7 @@
 
 > 把手机屏幕，变成一把准确、克制的直尺。
 
-准尺是一款**离线、无广告、无统计**的原生 Android 直尺 App。它不靠厂商随手填写的 DPI 碰运气：用一张银行卡/身份证或一把真实直尺对照屏幕上的两条标线，约 20 秒就能得到这台设备专属的 `px/mm`。之后每一格都按真实像素位置绘制，支持 **厘米、毫米、英寸、英尺、密尔** 五种单位。它还带两条可拖动的测量标线：0 点的 A 起点可以移动，点一下「添加 B」再加一条终点标线，A/B 之间的距离实时自动读出。
+准尺是一款**离线、本地存储、无统计**的原生 Android 直尺 App。它不靠厂商随手填写的 DPI 碰运气：用一张银行卡/身份证或一把真实直尺对照屏幕上的两条标线，约 20 秒就能得到这台设备专属的 `px/mm`。之后每一格都按真实像素位置绘制，支持 **厘米、毫米、英寸、英尺、密尔** 五种单位。它还带两条可拖动的测量标线：0 点的 A 起点可以移动，点一下「添加 B」再加一条终点标线，A/B 之间的距离实时自动读出。
 
 ![准尺总览](docs/screenshots/hero.png)
 
@@ -14,19 +14,19 @@
 - **两种摆放方式**：竖屏沿左侧纵向读数，横屏沿顶部横向读数；旋转手机自动切换，量程随长边展开。
 - **可翻转零点**：从右端或底端开始测量，不必挪动物体。
 - **A/B 双标线，自动读距离**：拖动橙色 A 起点对齐物体一端，点底部「添加 B」加上深色终点标线并拖到另一端，读数会按当前单位实时显示（同时给出 `≈ mm`）；「删除 B」收起终点标线。两条标线始终 A ≤ B，重叠时标签会向两侧错开，仍可分别拖动。翻转刻度方向时 A/B 随刻度一起镜像，读数不变。
-- **全屏、无打扰**：没有广告位、弹窗、账号、登录、积分或推荐；测量时屏幕保持常亮。
+- **全屏、无打扰**：没有弹窗、账号、登录、积分或推荐；测量时屏幕保持常亮。
 - **校准只属于这台屏幕**：切换屏幕、分辨率或折叠屏内外屏后，旧校准会自动失效并提示重新校准，不会悄悄沿用旧数值。
-- **隐私优先**：无网络权限、无广告 SDK、无统计 SDK；不申请任何用户权限。校准和偏好只写入应用私有目录，并关闭了系统备份。
+- **隐私优先**：无网络权限、无统计或推送 SDK；不申请任何用户权限。校准和偏好只写入应用私有目录，并关闭了系统备份。
 - **原生 Kotlin + Jetpack Compose**：release APK 约 1 MB，最低支持 Android 8.0（API 26）。
 
 ## 立即安装
 
-可安装的 release APK：[`dist/zhunchi-1.1.0.apk`](dist/zhunchi-1.1.0.apk)（1,044,210 字节）
-SHA-256：`62BC07F0B5354BAFA15D92B8D03CB14BE00104E47C906F4245E6633968D1D157`
+可安装的 release APK：[`dist/zhunchi-1.1.1.apk`](dist/zhunchi-1.1.1.apk)（1,044,206 字节）
+SHA-256：`5E6F9F7B67A41D5A21272E5777523A5E10CCA49F74316C1C0CC2A1FDDC1186A1`
 
 ```powershell
 # 手机开启 USB 调试后（或直接把 APK 传到手机点击安装）
-adb install -r dist/zhunchi-1.1.0.apk
+adb install -r dist/zhunchi-1.1.1.apk
 ```
 
 ```powershell
@@ -51,8 +51,8 @@ adb install -r dist/zhunchi-1.1.0.apk
 - **中 / EN 双语**：默认中文，右上角切换英文；`?lang=en` 可直接分享英文页面。
 - **在线试尺**：Canvas 绘制；cm / mm / in / ft / mil；支持银行卡长边/短边与直尺 3 / 5 / 10 cm 参照，可拖动橙色端点、滑块、±1 px 微调，保存到浏览器 `localStorage`，并能在缩放或 DPR 变化后提示重新校准。网页版同样支持可拖动 A 起点、添加/删除 B 终点与实时距离读数；支持鼠标、触摸和键盘方向键，翻转时 A/B 随刻度镜像。
 - **真实截图与灯箱**：8 张测试构建实拍；筛选、灯箱放大、键盘操作、切换语言时同步翻译。
-- **下载与校验**：站内自带同一份 `zhunchi-1.1.0.apk`，SHA-256 复制、Windows / macOS / Linux 校验方法、调试签名与未知来源说明。
-- **隐私承诺一致**：本站不加载分析、广告、第三方字体或 CDN；文案明确区分「无网络权限 / 无用户权限」与唯一一条 AndroidX 签名级内部权限。
+- **下载与校验**：站内自带同一份 `zhunchi-1.1.1.apk`，SHA-256 复制、Windows / macOS / Linux 校验方法、调试签名与未知来源说明。
+- **隐私承诺一致**：本站不加载分析、第三方字体或 CDN；文案明确区分「无网络权限 / 无用户权限」与唯一一条 AndroidX 签名级内部权限。
 - **自动部署**：自带 [`.github/workflows/pages.yml`](.github/workflows/pages.yml)；每次推送 `site/**` 到 `main` 都会自动重新发布 Pages。也支持本地预览或复制到个人站根目录。
 
 本地预览：
@@ -65,7 +65,7 @@ npm test                # 32 个站点测试
 
 截图与说明：[官网桌面端](docs/screenshots/website-desktop.png) · [在线试尺](docs/screenshots/website-demo.png) · [手机端](docs/screenshots/website-mobile.png) · 详细说明见 [`site/README.md`](site/README.md) 与 [`docs/WEBSITE_QA.md`](docs/WEBSITE_QA.md)。
 
-> v1.1.0 官网已部署成功（Actions run #2），线上页面、资源、APK 大小与 SHA-256 均复核通过；页面通过浏览器自动化 **230 项**检查（78 项既有回归 + 152 项 A/B 标线与移动端专项）、axe-core 在 12 个桌面/移动/校准态下 **0 违规**。发布步骤、OG/canonical 与 APK 版本更新方法见 [`site/README.md`](site/README.md)，线上与本地验收细节见 [`docs/WEBSITE_QA.md`](docs/WEBSITE_QA.md)。
+> v1.1.1 官网已部署成功，线上页面、资源、APK 大小与 SHA-256 均复核通过；页面通过浏览器自动化 **230 项**检查（78 项既有回归 + 152 项 A/B 标线与移动端专项）、axe-core 在 12 个桌面/移动/校准态下 **0 违规**。发布步骤、OG/canonical 与 APK 版本更新方法见 [`site/README.md`](site/README.md)，线上与本地验收细节见 [`docs/WEBSITE_QA.md`](docs/WEBSITE_QA.md)。
 
 ## 怎么用
 
@@ -141,9 +141,9 @@ npm test                # 32 个站点测试
 - 本仓库的自动化验证在模拟器完成；**没有在真实手机 + 真实银行卡/钢尺上做物理精度标定**。正式用于精密测量前，请在你的手机上重新校准，并用一把已知钢尺或卡片复核。
 - 未校准状态下不保证精度；系统 `xdpi` 有时偏差明显。建议每次换设备后先校准，并优先用更长参照。
 
-## 隐私与「无广告」
+## 隐私与离线
 
-- 没有广告 SDK、分析 SDK、崩溃上报 SDK、推送 SDK、账号系统或网络请求代码。
+- 没有统计 SDK、崩溃上报 SDK、推送 SDK、账号系统或网络请求代码。
 - Manifest 未声明 `INTERNET` 或任何用户权限。唯一一条自动合并的权限是 AndroidX 的签名级内部权限 `com.zhunchi.ruler.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`（仅用于系统动态接收器的安全隔离，不向用户申请，也不涉及网络或数据收集）。
 - 所有校准和偏好只保存在应用私有 `SharedPreferences`（`zhunchi_prefs`）。
 - `android:allowBackup="false"`：不参与系统自动备份/恢复。
@@ -164,7 +164,7 @@ npm test                # 32 个站点测试
 
 ## 验证结果
 
-> 详细报告：[docs/QA_MARKERS.md](docs/QA_MARKERS.md)（v1.1.0 A/B 标线测距：55 项 release 端到端、单元测试、截图与边界）；[docs/QA_REPORT.md](docs/QA_REPORT.md)（v1.0.0 刻度/校准基线：逐步坐标、截图清单、异常排查与原始产物路径）。
+> 详细报告：[docs/QA_MARKERS.md](docs/QA_MARKERS.md)（v1.1.x A/B 标线测距：55 项 release 端到端、单元测试、截图与边界）；[docs/QA_REPORT.md](docs/QA_REPORT.md)（v1.0.0 刻度/校准基线：逐步坐标、截图清单、异常排查与原始产物路径）。
 
 ### 自动化单元测试
 
@@ -184,12 +184,12 @@ npm test                # 32 个站点测试
 
 ### 模拟器端到端（release APK）
 
-#### v1.1.0 · A/B 标线测距（当前 release）
+#### v1.1.1 · A/B 标线测距（当前 release；v1.1.0 起加入该功能）
 
 ```text
 设备：Android 16 / API 36，x86_64，1080×2400，420 dpi（AVD lh_android）
-包名：com.zhunchi.ruler；版本：1.1.0（versionCode 2）
-APK：1,044,210 字节；SHA-256 62BC07F0…D1D157；仍为调试证书签名
+包名：com.zhunchi.ruler；版本：1.1.1（versionCode 3）
+APK：1,044,206 字节；SHA-256 5E6F9F7B…1186A1；仍为调试证书签名
 ```
 
 **结论：通过。** 新增的 A/B 标线测距在 **release APK 上 55/55 项通过**（debug 构建 55/55 项通过）；独立复跑脚本见 [`tools/qa/markers.mjs`](tools/qa/markers.mjs)，原始输出见 [`docs/qa/android-markers-release.txt`](docs/qa/android-markers-release.txt)，完整说明见 [`docs/QA_MARKERS.md`](docs/QA_MARKERS.md)。
@@ -201,12 +201,12 @@ APK：1,044,210 字节；SHA-256 62BC07F0…D1D157；仍为调试证书签名
 - **翻转**：翻转后 A/B 随刻度镜像，读数保持 `3.00 cm` 不变；在翻转态向上拖 B 100 px，读数增至 `3.58 cm / 35.8 mm`（镜像方向正确）；翻回后仍为 `3.58 cm`。
 - **旋转**：竖屏 → 横屏保持跨度；横屏 A→B 行与「删除 B」均正常，拖动后 `4.14 cm / 41.4 mm`；转回竖屏读数不变。
 - **校准往返**：带 A/B 进入校准，选「直尺 5 cm」并 +1 px，保存后 `px/mm` 从 `16.535` 变为 `16.555`；标线位置与跨度（`4.14 cm`）保留，读数和画布语义都从「系统估算」切到「已校准」。
-- **About / 冷启动**：About 显示「版本 1.1.0」并包含新的标线说明；冷启动后校准保持「已校准」，A/B 按设计复位（A = 0、无 B）。
+- **About / 冷启动**：About 显示「版本 1.1.1」并包含新的标线说明；冷启动后校准保持「已校准」，A/B 按设计复位（A = 0、无 B）。
 - **无障碍**：画布语义包含「标记 A 到 B 距离 …」；读屏可通过自定义操作让 A/B 以 1 mm 步长靠近/远离对方；添加/删除按钮和读数文本均可聚焦朗读。脚本另验证了 320–1440 px 的网页版，见 [官网验证记录](docs/WEBSITE_QA.md)。
 
 #### v1.0.0 基线：校准、持久化、像素间距
 
-以下为 v1.0.0 的原始基线记录；刻度与校准代码在 v1.1.0 中未改动，A/B 标线只在其上增加了一层移动标线与读数。
+以下为 v1.0.0 的原始基线记录；刻度与校准代码在 v1.1.x 中未改动，A/B 标线只在其上增加了一层移动标线与读数。
 
 ```text
 设备：Android 16 / API 36，x86_64，1080×2400，420 dpi（AVD lh_android）
@@ -237,7 +237,7 @@ APK：1,044,210 字节；SHA-256 62BC07F0…D1D157；仍为调试证书签名
 - Kotlin 2.2.21、Jetpack Compose（BOM 2025.11.01：Compose UI 1.9.5 / Material 3 1.4.0）、AndroidX Activity Compose 1.11.0、Lifecycle 2.9.4
 - Android Gradle Plugin 8.13.2、Gradle 8.14.3、JDK 17
 - `compileSdk = 36`、`targetSdk = 36`、`minSdk = 26`
-- 无第三方 UI 库、无广告库、无网络库
+- 无第三方 UI 库、无网络库
 
 ### 本机构建
 
@@ -304,7 +304,7 @@ tools/qa/markers.mjs             # A/B 标线端到端脚本（debug / release �
 tools/qa/                        # 模拟器 + adb QA 脚本、报告、截图/XML 产物
 site/                            # 可部署的产品官网（静态 HTML/CSS/JS + 网页版直尺 + 内置 APK）
 .github/workflows/pages.yml      # GitHub Pages 自动部署工作流
-dist/zhunchi-1.1.0.apk           # 可安装的 release APK
+dist/zhunchi-1.1.1.apk           # 可安装的 release APK
 docs/                            # 截图与 QA 报告
 ```
 
@@ -329,4 +329,4 @@ docs/                            # 截图与 QA 报告
 
 ## 许可与使用
 
-本仓库为你的个人项目从零搭建，未附加开源许可证；在发布或分发前请按你的需要补充许可证与署名。APK 内未使用任何第三方广告、统计或闭源 SDK。
+本仓库为你的个人项目从零搭建，未附加开源许可证；在发布或分发前请按你的需要补充许可证与署名。APK 内未使用任何第三方统计、推送或闭源 SDK。

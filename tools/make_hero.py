@@ -46,7 +46,7 @@ d.ellipse((bx + bs * 0.73, by + bs * 0.23, bx + bs * 0.80, by + bs * 0.30), fill
 
 # title block
 d.text((230, 118), "准尺", font=font("", 112, True), fill=INK)
-d.text((236, 260), "屏幕直尺 · 无广告", font=font("", 27), fill=INK_SOFT)
+d.text((236, 260), "屏幕直尺", font=font("", 27), fill=INK_SOFT)
 
 # tagline
 d.text((112, 356), "把手机屏幕，", font=font("", 64, True), fill=INK)
@@ -58,7 +58,7 @@ d.text((112, 596), "用银行卡或真实直尺校准，", font=font("", 28), fi
 d.text((112, 638), "刻度按物理像素绘制，A/B 距离自动读。", font=font("", 28), fill=INK_SOFT)
 
 # feature pills
-pills = ["实物校准", "5 种单位", "A/B 测距", "离线无广告"]
+pills = ["实物校准", "5 种单位", "A/B 测距", "离线本地存储"]
 px = 112
 py = 730
 for label in pills:

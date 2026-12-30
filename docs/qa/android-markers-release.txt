@@ -15,13 +15,13 @@ PASS  readout includes the millimetre equivalent :: ≈ 30.0 mm
 PASS  uncalibrated readout is labelled as an estimate
 PASS  canvas semantics carries the live distance :: 厘米直尺，刻度零点在顶部，当前使用系统估算，尚未校准，标记 A 到 B 距离 3.00 cm
 portrait canvas=1080x1609 maxSpan=92.55 mm
-PASS  dragging B updates the readout live :: 4.78 cm / ≈ 47.8 mm (expected ≈ 4.81 cm)
-PASS  primary and millimetre readouts agree :: 4.78 cm vs ≈ 47.8 mm
-PASS  primary cm readout matches the measured span :: 4.78 cm
-PASS  dragging A updates the readout live :: 3.79 cm / ≈ 37.9 mm (expected ≈ 3.57 cm)
-PASS  A drag keeps both readout lines consistent :: 3.79 cm vs ≈ 37.9 mm
+PASS  dragging B updates the readout live :: 4.80 cm / ≈ 48.0 mm (expected ≈ 4.81 cm)
+PASS  primary and millimetre readouts agree :: 4.80 cm vs ≈ 48.0 mm
+PASS  primary cm readout matches the measured span :: 4.80 cm
+PASS  dragging A updates the readout live :: 3.62 cm / ≈ 36.2 mm (expected ≈ 3.59 cm)
+PASS  A drag keeps both readout lines consistent :: 3.62 cm vs ≈ 36.2 mm
 PASS  A cannot cross B; the span bottoms out at zero
-PASS  the fanned A tag is still individually draggable :: 0.29 cm / ≈ 2.9 mm (expected ≈ 0.30 cm)
+PASS  the fanned A tag is still individually draggable :: 0.30 cm / ≈ 3.0 mm (expected ≈ 0.30 cm)
 PASS  deleting B returns to the idle readout
 PASS  canvas semantics drops the distance after deletion
 PASS  re-adding B restores the default 3.00 cm span
@@ -35,12 +35,12 @@ PASS  unit ft keeps the mm equivalent :: 30.0 mm
 PASS  unit cm readout uses 3.00 cm :: 3.00 cm
 PASS  unit cm keeps the mm equivalent :: 30.0 mm
 PASS  flip keeps the readout unchanged :: 厘米直尺，刻度零点在底部，当前使用系统估算，尚未校准，标记 A 到 B 距离 3.00 cm
-PASS  dragging B under flip moves in the mirrored direction :: 3.58 cm / ≈ 35.8 mm (expected ≈ 3.60 cm)
-PASS  unflipping preserves the span :: 3.58 cm
-PASS  rotating to landscape preserves the span :: 3.58 cm
+PASS  dragging B under flip moves in the mirrored direction :: 3.55 cm / ≈ 35.5 mm (expected ≈ 3.60 cm)
+PASS  unflipping preserves the span :: 3.55 cm
+PASS  rotating to landscape preserves the span :: 3.55 cm
 PASS  landscape uses the compact A→B readout label
 PASS  landscape keeps the delete-B control
-PASS  dragging B horizontally in landscape updates the readout :: 4.14 cm / ≈ 41.4 mm (expected ≈ 4.18 cm)
+PASS  dragging B horizontally in landscape updates the readout :: 4.14 cm / ≈ 41.4 mm (expected ≈ 4.15 cm)
 PASS  rotating back to portrait preserves the span :: 4.14 cm -> 4.14 cm
 PASS  nudging +1 px changes the calibration scale :: 16.535 px/mm -> 16.555 px/mm
 PASS  calibration is saved
@@ -49,7 +49,7 @@ PASS  calibrated readout uses the clean A→B label
 PASS  canvas semantics reports calibrated
 PASS  markers and span survive the calibration round-trip :: 4.14 cm
 PASS  calibration status row is updated after the saved notice clears
-PASS  About displays version 1.1.0
+PASS  About displays version 1.1.1
 PASS  About explains the movable A/B markers
 PASS  About includes the new how-to step
 PASS  cold start keeps the saved calibration

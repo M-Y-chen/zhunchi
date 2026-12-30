@@ -1,4 +1,4 @@
-﻿from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
 from pathlib import Path
 W, H = 1200, 630
 BG=(10,11,9); TEXT=(244,239,227); SOFT=(214,209,196); MUTED=(163,158,146); ACCENT=(255,107,69); PAPER=(242,236,221)
@@ -37,7 +37,7 @@ def draw_mark(x, y, s):
 # brand row
 draw_mark(64, 52, 58)
 d.text((138, 44), "准尺", font=font(38), fill=TEXT)
-d.text((140, 92), "屏幕直尺 · 离线 · 无广告", font=font(17, False), fill=MUTED)
+d.text((140, 92), "屏幕直尺 · 离线 · 本地存储", font=font(17, False), fill=MUTED)
 
 # headline
 d.text((62, 146), "每一格，", font=font(86), fill=TEXT)
@@ -50,8 +50,8 @@ d.rounded_rectangle((64, 372, 156, 379), radius=4, fill=ACCENT)
 
 # lead
 d.text((64, 404), "用银行卡或真实直尺校准，", font=font(26, False), fill=SOFT)
-d.text((64, 445), "每一格都按屏幕物理像素绘制。", font=font(26, False), fill=SOFT)
-d.text((64, 520), "Android 8.0+   ·   约 1.03 MB   ·   无广告 · 无网络权限", font=font(19, False), fill=MUTED)
+d.text((64, 445), "刻度按物理像素绘制，A/B 距离自动读。", font=font(26, False), fill=SOFT)
+d.text((64, 520), "Android 8.0+   ·   约 1.04 MB   ·   离线 · 无网络权限", font=font(19, False), fill=MUTED)
 
 # phone images
 def phone(path, x, y, h, radius, angle=0, shadow=True):

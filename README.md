@@ -44,7 +44,7 @@ adb install -r dist/zhunchi-1.2.1.apk
 面向个人开发者陈名洋的华为版物料已整理在 [`store/huawei/`](store/huawei/README.md)。**华为个人开发者账号已注册并实名（开发者名称：陈名洋）；应用已提交审核，当前审核中（开发者反馈，2026-12-30）；尚无审核结果**。  
 路线是**华为应用市场的 Android 应用区**，不需要为鸿蒙移植而改代码；v1.2.1 已将 App 内 About、隐私政策、官网、截图和软著统一为实名「陈名洋」，覆盖仍兼容安卓的华为设备（鸿蒙 4.x / 4.3 及以下、EMUI 等）。**不覆盖纯血鸿蒙 5 及以上（HarmonyOS NEXT）**——后者需要另行开发鸿蒙原生应用。
 
-多商店顺序与个人软著办理建议见 [`store/README.md`](store/README.md)：华为之后首选 **vivo**，但 vivo/荣耀/OPPO 都需要个人自有软著或认可电子版权；建议立即以陈名洋名义办理个人软著。
+多商店顺序与个人软著办理建议见 [`store/README.md`](store/README.md)：华为之后首选 **vivo**，但 vivo/荣耀/OPPO 都需要个人自有软著或认可电子版权；建议立即以陈名洋名义办理个人软著。**怎么申请**：操作步骤见[个人软著申请操作指南](store/xiaomi/copyright/申请操作指南.md)（中国版权保护中心官网注册、实名、逐字段填写、签章页、领证），申请信息对照表见[软著申请信息](store/xiaomi/copyright/01-软著申请信息.md)。
 
 | 材料 | 位置 |
 |---|---|
@@ -72,7 +72,7 @@ adb install -r dist/zhunchi-1.2.1.apk
 | 5 张 1080×1920 商店截图（cm、mil、校准、翻转、隐私与开发者） | [`store/xiaomi/screenshots/`](store/xiaomi/screenshots/) |
 | 应用名称、一句话简介、534 字介绍、8 个关键词、更新说明 | [`store/xiaomi/LISTING.md`](store/xiaomi/LISTING.md) |
 | 提审步骤、资质说明、后台填写与常见驳回 | [`store/xiaomi/SUBMISSION_CHECKLIST.md`](store/xiaomi/SUBMISSION_CHECKLIST.md) |
-| 软著申请素材：申请信息草稿、60 页源代码 PDF、10 页说明书 PDF、截图 | [`store/xiaomi/copyright/`](store/xiaomi/copyright/README.md) |
+| 个人软著申请：操作指南、申请信息草稿、60 页源代码 PDF（每页 50 行）、4 页纯文字说明书 PDF（每页≥30 行）、备用截图 | [`store/xiaomi/copyright/`](store/xiaomi/copyright/README.md) |
 | 公网隐私政策（当前为个人陈名洋版本，2026-12-30.1；企业主体需同步改版） | <https://m-y-chen.github.io/zhunchi/privacy.html> |
 
 **若要走小米，只能由你本人完成的前置事项**：确定并注册企业主体、完成企业开发者认证；以该企业为著作权人申请软著（或小米认可的电子版权认证）；按后台要求准备 ICP/APP 备案材料（本应用纯离线、无网络权限，按[备案指引](https://dev.mi.com/xiaomihyperos/documentation/detail?pId=1739)可能符合纯单机无需备案情形，但须经后台/客服确认，且不得填写虚假备案号）；最后以企业账号提交。个人身份无法提交小米应用商店；不打算注册企业主体的，可继续使用官网直装，或走已准备的[华为个人开发者路线](store/huawei/README.md)及其他对个人开放的渠道。

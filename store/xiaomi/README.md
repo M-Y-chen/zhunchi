@@ -13,7 +13,7 @@
 | 5 张 1080×1920 截图 | [`screenshots/`](screenshots/)（第 5 张 About 显示陈名洋） |
 | 上架文案（介绍/一句话/关键词/更新说明） | [`LISTING.md`](LISTING.md) |
 | 提审清单与常见驳回（企业主体路径参考） | [`SUBMISSION_CHECKLIST.md`](SUBMISSION_CHECKLIST.md) |
-| 软著素材包（个人 陈名洋 / V1.2.1） | [`copyright/`](copyright/README.md)（源代码 60 页 PDF、说明书 10 页 PDF、申请信息、截图） |
+| 个人软著申请（陈名洋 / V1.2.1） | [`copyright/`](copyright/README.md)（[操作指南](copyright/申请操作指南.md)、申请信息、60 页源代码 PDF、4 页纯文字说明书 PDF、备用截图） |
 | 发布密钥备份说明 | [`../../keystore/README.md`](../../keystore/README.md)（密钥不在仓库；证书主题 CN=cmy 为历史密钥标识） |
 | 合规与标线 QA 记录 | [`../../docs/QA_MARKERS.md`](../../docs/QA_MARKERS.md)；复跑脚本 `tools/qa/compliance.mjs`、`tools/qa/markers.mjs` |
 

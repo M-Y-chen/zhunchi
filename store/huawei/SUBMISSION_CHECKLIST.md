@@ -31,7 +31,7 @@
 | 应用图标 | [`icon-216.png`](icon-216.png)（主上传，全方形无圆角）；[`icon-1024.png`](icon-1024.png)（备用） |
 | 应用截图 | [`screenshots/`](screenshots/) 5 张 450×800 PNG（第 5 张 About 显示陈名洋）；[`screenshots-hires/`](screenshots-hires/) 为 1080×1920 备用 |
 | 文案 | [`LISTING.md`](LISTING.md)（17 字简介、534 字介绍、关键词、更新说明、单机说明、隐私填写参考） |
-| 软著 | 尚未取得；按华为客服公开答复，普通应用当前非必须；建议后补。个人软著素材已更新为陈名洋 / V1.2.1，见 [`../xiaomi/copyright/`](../xiaomi/copyright/README.md) |
+| 软著 | 尚未取得；按华为客服公开答复，普通应用当前非必须；建议后补。个人软著素材已更新为陈名洋 / V1.2.1，见 [`../xiaomi/copyright/`](../xiaomi/copyright/README.md)；申请步骤见[申请操作指南](../xiaomi/copyright/申请操作指南.md) |
 | 测试账号 | 不需要（无账号、无登录） |
 | 华为账号 | 已由开发者本人注册并实名，开发者名称陈名洋；应用未提交 |
 

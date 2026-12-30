@@ -17,7 +17,7 @@ v1.2.0 的 App/隐私政策/官网曾使用 `cmy`；v1.2.1 已统一改为 **陈
 
 - App 内 About 的开发者、同意页/完整政策中的开发者、App 版本号（1.2.1 / versionCode 5）；
 - 官网 `privacy.html` 中英文、首页隐私卡片与签名/FAQ 文案；
-- 华为版图标、文案与第 5 张 About 截图；软著申请素材（PDF 与申请信息）；
+- 华为版图标、文案与第 5 张 About 截图；个人软著申请（操作指南、PDF 与申请信息）；
 - 隐私政策版本递增为 **2026-12-30.1**（生效与更新日期仍为 2026-12-30），因此老用户升级后需要重新确认一次隐私政策。
 
 **发布签名证书**：仍沿用 v1.2.0 起的同一把正式发布密钥（证书主题 `CN=cmy`、SHA-256 `8DEFCDDA…D7D118`）。这是历史密钥标识，**不能更换**（否则已安装 v1.2.0 的设备无法覆盖升级）；商店展示和 App 内展示的开发者名称是陈名洋，以账号实名、隐私政策和商店资料为准。Android 应用使用自签名 APK 即可，不需要像 HarmonyOS 应用那样在 AGC 重新生成华为签名证书。
@@ -35,7 +35,7 @@ v1.2.0 的 App/隐私政策/官网曾使用 `cmy`；v1.2.1 已统一改为 **陈
 | 上架文案 | [`LISTING.md`](LISTING.md) | 17 字一句话简介、534 字介绍、关键词、更新说明、5 张截图顺序、可复制的单机说明与隐私填写参考 |
 | 提审清单与常见驳回 | [`SUBMISSION_CHECKLIST.md`](SUBMISSION_CHECKLIST.md) | 华为个人账号、AGC 创建 Android 应用、单机 APP 选择、逐项填写与驳回应对 |
 | 生成脚本 | [`../../tools/make_huawei_store_assets.py`](../../tools/make_huawei_store_assets.py) | 从当前图标设计/截图生成华为 Android 版图标与截图；可复跑 |
-| 个人软著素材 | [`../xiaomi/copyright/`](../xiaomi/copyright/README.md) | 已更新为陈名洋、V1.2.1；华为普通工具应用当前非强制，但建议办理，也便于以后投 vivo/荣耀 |
+| 个人软著申请 | [`../xiaomi/copyright/`](../xiaomi/copyright/README.md) | 已更新为陈名洋、V1.2.1；含[申请操作指南](../xiaomi/copyright/申请操作指南.md)。华为普通工具应用当前非强制，但建议办理，也便于以后投 vivo/荣耀 |
 
 ## 上架华为 Android 应用 ≠ 移植鸿蒙
 

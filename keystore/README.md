@@ -12,13 +12,13 @@
 
 ## 证书信息（公开信息，可写入商店/软著材料）
 
-- 主题（DN）：`CN=cmy, OU=Zhunchi, O=cmy, C=CN`
+- 主题（DN）：`CN=cmy, OU=Zhunchi, O=cmy, C=CN`（v1.2.0 起沿用的历史密钥标识；应用开发者在 v1.2.1 起为实名陈名洋。证书主题不随商店开发者显示名改变，**不要为此重新生成密钥**）
 - 证书 SHA-256：`8DEFCDDACF465BF36462157AA3C4179BA4B24006106E17285100F1562DD7D118`
 - 证书 SHA-1：`C21A5EC4B19BF4B73662FAE3F9F26D0AF512FFC6`
 - 证书 MD5：`614C99F7C89F8CD15001C36DF6553CA4`
-- 首次用于：准尺 v1.2.0（versionCode 4，2026-12-30）
+- 首次用于：准尺 v1.2.0（versionCode 4，2026-12-30）；当前用于 v1.2.1（versionCode 5，2026-12-30）
 
-> 以上指纹可用 `apksigner verify --print-certs dist/zhunchi-1.2.0.apk` 复核。
+> 以上指纹可用 `apksigner verify --print-certs dist/zhunchi-1.2.1.apk` 复核。
 
 ## 必须做的备份
 
@@ -35,7 +35,7 @@
   .\gradlew.bat testDebugUnitTest lintDebug assembleRelease
   apksigner verify --print-certs app\build\outputs\apk\release\app-release.apk
   ```
-- v1.1.1 及更早的 APK 是调试证书签名，与 v1.2.0 不兼容升级；旧安装需先卸载。
+- v1.1.1 及更早的 APK 是调试证书签名，与 v1.2.x 不兼容升级；旧安装需先卸载。v1.2.0 与 v1.2.1 使用同一正式密钥，可覆盖升级。
 
 ## 重新生成（仅当灾难恢复且确认要换新密钥时）
 

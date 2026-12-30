@@ -1,5 +1,5 @@
 === 准尺 · 隐私同意与开发者信息 QA ===
-device=emulator-5554 package=com.zhunchi.ruler
+device=emulator-5556 package=com.zhunchi.ruler
 PASS  emulator is online
 PASS  first launch shows the privacy gate before the ruler
 PASS  gate shows developer and contact email
@@ -11,10 +11,10 @@ tap disabled agree button @ 541,1660
 PASS  agree button does nothing until the checkbox is ticked
 tap open full policy from gate @ 389,1500
 shot 02-policy-from-gate
-PASS  policy from gate: policy contains 个人开发者 cmy
+PASS  policy from gate: policy contains 个人开发者 陈名洋
 PASS  policy from gate: policy contains myaiwa@outlook.com
 PASS  policy from gate: policy contains https://m-y-chen.github.io/zhunchi/privacy.html
-PASS  policy from gate: policy contains 2026-12-30
+PASS  policy from gate: policy contains 2026-12-30.1
 PASS  policy from gate: policy contains 一、我们收集哪些信息
 PASS  policy from gate: policy contains 二、仅在设备本地保存的数据
 PASS  policy from gate: policy contains 三、权限说明
@@ -36,17 +36,17 @@ shot 03-after-consent-ruler
 PASS  cold start after consent skips the gate
 shot 04-relaunch-ruler
 tap open About @ 996,202
-PASS  About displays version 1.2.0
+PASS  About displays version 1.2.1
 PASS  About has a privacy and developer section
-PASS  About shows developer cmy
+PASS  About shows developer 陈名洋
 PASS  About shows contact email
 shot 05-about-developer
 tap open policy from About @ 271,2028
 shot 05b-policy-from-about
-PASS  policy from About: policy contains 个人开发者 cmy
+PASS  policy from About: policy contains 个人开发者 陈名洋
 PASS  policy from About: policy contains myaiwa@outlook.com
 PASS  policy from About: policy contains https://m-y-chen.github.io/zhunchi/privacy.html
-PASS  policy from About: policy contains 2026-12-30
+PASS  policy from About: policy contains 2026-12-30.1
 PASS  policy from About: policy contains 一、我们收集哪些信息
 PASS  policy from About: policy contains 二、仅在设备本地保存的数据
 PASS  policy from About: policy contains 三、权限说明

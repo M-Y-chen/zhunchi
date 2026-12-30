@@ -179,7 +179,7 @@
     <section class="stats" aria-label="准尺关键数据" data-i18n-aria-label="stats.aria">
       <div class="container stats__grid">
         <div class="stat"><strong>5</strong><span data-i18n="stats.unitsLabel">种单位，从厘米到密尔</span></div>
-        <div class="stat"><strong>68</strong><span data-i18n="stats.testsLabel">个单元测试，全部通过</span></div>
+        <div class="stat"><strong>4</strong><span data-i18n="stats.refsLabel">种校准参照，银行卡与直尺</span></div>
         <div class="stat"><strong>2</strong><span data-i18n="stats.markersLabel">条可拖动标线，自动读出距离</span></div>
         <div class="stat"><strong>0</strong><span data-i18n="stats.netLabel">网络权限：App 与本站都没有</span></div>
       </div>
@@ -411,7 +411,7 @@
           <div>
             <p class="eyebrow"><span class="eyebrow__dot"></span><span data-i18n="gallery.eyebrow">04 — 界面预览</span></p>
             <h2 id="gallery-title" data-i18n="gallery.title">真实界面，不是概念图。</h2>
-            <p class="section-lead" data-i18n="gallery.lead">全部来自测试构建的实拍截图。浅色纸面、深色墨线、单一橙色信号，是准尺的全部装饰。</p>
+            <p class="section-lead" data-i18n="gallery.lead">全部来自真实 App 的实拍截图。浅色纸面、深色墨线、单一橙色信号，是准尺的全部装饰。</p>
           </div>
           <div class="filters" role="group" aria-label="筛选截图" data-i18n-aria-label="gallery.filterAria">
             <button type="button" class="filter is-active" data-filter="all" aria-pressed="true" data-i18n="gallery.filterAll">全部</button>
@@ -557,7 +557,7 @@
             <p data-i18n="download.readyBody">第一次打开会引导你用银行卡或直尺校准。进入直尺后，拖动 A 起点、点「添加 B」添加终点标线，距离自动显示；旋转手机可切换横竖屏，右上角 ⓘ 可随时清除校准数据。</p>
           </div>
           <div class="download-source-wrap">
-            <p class="download-source" data-i18n="download.sourceNote">源码、68 个 Android 单元测试、32 个站点测试、QA 报告与构建说明随仓库提供。本站与 App 都不含第三方追踪脚本。</p>
+            <p class="download-source" data-i18n="download.sourceNote">源码与构建说明随仓库提供。本站与 App 都不含第三方追踪脚本。</p>
             <a class="textlink textlink--small" href="https://github.com/M-Y-chen/zhunchi" target="_blank" rel="noopener noreferrer"><span data-i18n="download.repoLink">在 GitHub 查看源码</span><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
           </div>
         </div>
@@ -611,7 +611,7 @@
         <div class="faq__list">
           <details class="faq__item" open>
             <summary><span data-i18n="faq.q1">它真的准吗？</span><span class="faq__plus" aria-hidden="true"></span></summary>
-            <div class="faq__answer"><p data-i18n="faq.a1">校准后的刻度按物理像素绘制；在模拟器里做像素级校验，所有检查点的最大偏差是 0.42 px。但它仍是一把屏幕直尺：真实精度取决于参照物是否准确、手指对位、玻璃厚度与视差。正式用于精密测量前，请先校准，再用已知钢尺或卡片复核。</p></div>
+            <div class="faq__answer"><p data-i18n="faq.a1">校准后的刻度按物理像素绘制。但它仍是一把屏幕直尺：真实精度取决于参照物是否准确、手指对位、玻璃厚度与视差。正式用于精密测量前，请先校准，再用已知钢尺或卡片复核。</p></div>
           </details>
           <details class="faq__item">
             <summary><span data-i18n="faq.q2">为什么要校准？系统 DPI 不准吗？</span><span class="faq__plus" aria-hidden="true"></span></summary>
@@ -635,7 +635,7 @@
           </details>
           <details class="faq__item">
             <summary><span data-i18n="faq.q7">网页版和 App 有什么区别？</span><span class="faq__plus" aria-hidden="true"></span></summary>
-            <div class="faq__answer"><p data-i18n="faq.a7">刻度规则和校准算法相同，但网页版依赖浏览器的 CSS 像素、页面缩放和系统 DPI 映射，只适合体验与粗略测量；缩放变化后还需重新校准。App 直接按屏幕物理像素绘制，支持横竖屏、零点翻转，并经过模拟器端的完整流程测试。</p></div>
+            <div class="faq__answer"><p data-i18n="faq.a7">刻度规则和校准算法相同，但网页版依赖浏览器的 CSS 像素、页面缩放和系统 DPI 映射，只适合体验与粗略测量；缩放变化后还需重新校准。App 直接按屏幕物理像素绘制，支持横竖屏、零点翻转与 A/B 双标线读数。</p></div>
           </details>
           <details class="faq__item">
             <summary><span data-i18n="faq.q8">怎么安装？为什么提示未知来源？</span><span class="faq__plus" aria-hidden="true"></span></summary>

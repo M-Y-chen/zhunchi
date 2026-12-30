@@ -45,7 +45,7 @@ export const STRINGS = {
     "hero.phoneAltCal": "准尺 App 的实物校准界面",
     "stats.aria": "准尺关键数据",
     "stats.unitsLabel": "种单位，从厘米到密尔",
-    "stats.testsLabel": "个单元测试，全部通过",
+    "stats.refsLabel": "种校准参照，银行卡与直尺",
     "stats.markersLabel": "条可拖动标线，自动读出距离",
     "stats.netLabel": "网络权限：App 与本站都没有",
     "features.eyebrow": "01 — 功能一览",
@@ -165,7 +165,7 @@ export const STRINGS = {
     "gallery.eyebrow": "04 — 界面预览",
     "gallery.title": "真实界面，不是概念图。",
     "gallery.lead":
-      "全部来自测试构建的实拍截图。浅色纸面、深色墨线、单一橙色信号，是准尺的全部装饰。",
+      "全部来自真实 App 的实拍截图。浅色纸面、深色墨线、单一橙色信号，是准尺的全部装饰。",
     "gallery.filterAll": "全部",
     "gallery.filterRuler": "直尺",
     "gallery.filterCalibration": "校准",
@@ -211,7 +211,7 @@ export const STRINGS = {
     "download.verifyBody": "核对下载文件的 SHA-256 是否与上方一致。Windows 可运行：",
     "download.verifyBodyMac": "macOS 使用 shasum -a 256 zhunchi-1.1.1.apk；Linux 使用 sha256sum zhunchi-1.1.1.apk。",
     "download.sourceNote":
-      "源码、68 个 Android 单元测试、32 个站点测试、QA 报告与构建说明随仓库提供。本站与 App 都不含第三方追踪脚本。",
+      "源码与构建说明随仓库提供。本站与 App 都不含第三方追踪脚本。",
     "download.repoLink": "在 GitHub 查看源码",
     "download.readyTitle": "装好之后",
     "download.readyBody":
@@ -238,7 +238,7 @@ export const STRINGS = {
     "faq.title": "你可能想知道的事。",
     "faq.q1": "它真的准吗？",
     "faq.a1":
-      "校准后的刻度按物理像素绘制；在模拟器里做像素级校验，所有检查点的最大偏差是 0.42 px。但它仍是一把屏幕直尺：真实精度取决于参照物是否准确、手指对位、玻璃厚度与视差。正式用于精密测量前，请先校准，再用已知钢尺或卡片复核。",
+      "校准后的刻度按物理像素绘制。但它仍是一把屏幕直尺：真实精度取决于参照物是否准确、手指对位、玻璃厚度与视差。正式用于精密测量前，请先校准，再用已知钢尺或卡片复核。",
     "faq.q2": "为什么要校准？系统 DPI 不准吗？",
     "faq.a2":
       "很多手机上报的 DPI 只是厂商估算，有时就直接等于密度档位。准尺把它当作起点而非答案：没有用实物校准之前，界面会一直标记「系统估算」。校准后才显示「已校准」。",
@@ -256,7 +256,7 @@ export const STRINGS = {
       "只保存在当前设备的应用私有目录，不参与系统备份。校准与屏幕签名绑定：把应用移到内屏/外屏、改变分辨率或显示大小后，旧校准会自动失效并提示重新校准，不会悄悄沿用。",
     "faq.q7": "网页版和 App 有什么区别？",
     "faq.a7":
-      "刻度规则和校准算法相同，但网页版依赖浏览器的 CSS 像素、页面缩放和系统 DPI 映射，只适合体验与粗略测量；缩放变化后还需重新校准。App 直接按屏幕物理像素绘制，支持横竖屏、零点翻转，并经过模拟器端的完整流程测试。",
+      "刻度规则和校准算法相同，但网页版依赖浏览器的 CSS 像素、页面缩放和系统 DPI 映射，只适合体验与粗略测量；缩放变化后还需重新校准。App 直接按屏幕物理像素绘制，支持横竖屏、零点翻转与 A/B 双标线读数。",
     "faq.q8": "怎么安装？为什么提示未知来源？",
     "faq.a8":
       "下载 APK 后点击安装，按系统提示临时允许浏览器或文件管理器「安装未知应用」。当前包使用 Android 调试证书签名，所以可能还会提示未知开发者；请先核对 SHA-256。它适合侧载自用，不适合直接上架。",
@@ -337,7 +337,7 @@ export const STRINGS = {
     "hero.phoneAltCal": "Zhunchi app's real-object calibration screen",
     "stats.aria": "Zhunchi at a glance",
     "stats.unitsLabel": "units, from centimetres to mils",
-    "stats.testsLabel": "unit tests, all passing",
+    "stats.refsLabel": "calibration references — card and ruler",
     "stats.markersLabel": "draggable markers with a live distance",
     "stats.netLabel": "network permissions — app and site",
     "features.eyebrow": "01 — What it does",
@@ -471,7 +471,7 @@ export const STRINGS = {
     "gallery.eyebrow": "04 — Screens",
     "gallery.title": "Real screens, not mockups.",
     "gallery.lead":
-      "Every image below is a capture from the test build. Warm paper, ink-dark marks, and a single vermilion signal are the whole visual language.",
+      "Every image below is a real capture from the app. Warm paper, ink-dark marks, and a single vermilion signal are the whole visual language.",
     "gallery.filterAll": "All",
     "gallery.filterRuler": "Ruler",
     "gallery.filterCalibration": "Calibration",
@@ -519,7 +519,7 @@ export const STRINGS = {
     "download.verifyBodyMac":
       "On macOS use shasum -a 256 zhunchi-1.1.1.apk; on Linux use sha256sum zhunchi-1.1.1.apk.",
     "download.sourceNote":
-      "Source, 68 Android unit tests, 32 site tests, the QA report, and build instructions live in the repository. Neither this site nor the app includes third-party tracking scripts.",
+      "Source and build instructions live in the repository. Neither this site nor the app includes third-party tracking scripts.",
     "download.repoLink": "View source on GitHub",
     "download.readyTitle": "Once it's installed",
     "download.readyBody":
@@ -546,7 +546,7 @@ export const STRINGS = {
     "faq.title": "Things you might want to know.",
     "faq.q1": "Is it really accurate?",
     "faq.a1":
-      "After calibration, graduations are drawn from physical pixels. In emulator pixel checks the largest deviation was 0.42 px. It is still a screen ruler, though: real-world accuracy depends on your reference object, how precisely you align it, glass thickness, and parallax. For precision work, calibrate first and cross-check with a known steel ruler or card.",
+      "After calibration, graduations are drawn from physical pixels. It is still a screen ruler, though: real-world accuracy depends on your reference object, how precisely you align it, glass thickness, and parallax. For precision work, calibrate first and cross-check with a known steel ruler or card.",
     "faq.q2": "Why calibrate? Is the system DPI wrong?",
     "faq.a2":
       "Many phones report a DPI that is only a manufacturer's estimate — sometimes just the density bucket. Zhunchi treats it as a starting point, not an answer: until you calibrate against an object, the app keeps saying “estimated”. Only after calibration does it show “calibrated”.",
@@ -564,7 +564,7 @@ export const STRINGS = {
       "Only in the current device's private app storage, excluded from system backups. Calibration is bound to a display signature: switching inner/outer panels, resolution, or display size invalidates the old calibration and prompts you to recalibrate rather than silently reusing it.",
     "faq.q7": "How is the web version different from the app?",
     "faq.a7":
-      "The tick rules and calibration math are the same, but the web demo depends on browser CSS pixels, page zoom, and the OS DPI mapping, so it is for trying things out and rough measuring; it also needs recalibration after zoom changes. The app draws directly from physical screen pixels, adds portrait/landscape layouts and zero flip, and went through full end-to-end testing on an emulator.",
+      "The tick rules and calibration math are the same, but the web demo depends on browser CSS pixels, page zoom, and the OS DPI mapping, so it is for trying things out and rough measuring; it also needs recalibration after zoom changes. The app draws directly from physical screen pixels and adds portrait/landscape layouts, zero flip, and A/B marker readouts.",
     "faq.q8": "How do I install it? Why the unknown-source warning?",
     "faq.a8":
       "Download the APK, tap it, and temporarily allow your browser or file manager to “install unknown apps”. This build is signed with an Android debug certificate, so an unknown-developer warning is expected; verify the SHA-256 first. It is meant for sideloading and personal use, not for direct store publishing.",

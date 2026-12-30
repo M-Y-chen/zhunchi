@@ -44,7 +44,7 @@ adb install -r dist/zhunchi-1.2.1.apk
 面向个人开发者陈名洋的华为版物料已整理在 [`store/huawei/`](store/huawei/README.md)。**华为个人开发者账号已注册并实名（开发者名称：陈名洋）；应用已提交审核，当前审核中（开发者反馈，2026-12-30）；尚无审核结果**。  
 路线是**华为应用市场的 Android 应用区**，不需要为鸿蒙移植而改代码；v1.2.1 已将 App 内 About、隐私政策、官网、截图和软著统一为实名「陈名洋」，覆盖仍兼容安卓的华为设备（鸿蒙 4.x / 4.3 及以下、EMUI 等）。**不覆盖纯血鸿蒙 5 及以上（HarmonyOS NEXT）**——后者需要另行开发鸿蒙原生应用。
 
-多商店顺序与个人软著办理建议见 [`store/README.md`](store/README.md)：华为之后首选 **vivo**，但 vivo/荣耀/OPPO 都需要个人自有软著或认可电子版权；建议立即以陈名洋名义办理个人软著。**怎么申请**：操作步骤见[个人软著申请操作指南](store/xiaomi/copyright/申请操作指南.md)（中国版权保护中心官网注册、实名、逐字段填写、签章页、领证），申请信息对照表见[软著申请信息](store/xiaomi/copyright/01-软著申请信息.md)。
+多商店顺序与个人软著办理建议见 [`store/README.md`](store/README.md)：华为审核期间，**先上酷安**（普通工具类通常不要求软著，以后台为准）；个人软著实名认证正在审核中，拿到证书后 **vivo 是首选下一站**（vivo/荣耀/OPPO/联想通常需要个人自有软著或认可电子版权）。**怎么申请软著**：操作步骤见[个人软著申请操作指南](store/xiaomi/copyright/申请操作指南.md)（中国版权保护中心官网注册、实名、逐字段填写、签章页、领证），申请信息对照表见[软著申请信息](store/xiaomi/copyright/01-软著申请信息.md)。
 
 | 材料 | 位置 |
 |---|---|
@@ -56,6 +56,20 @@ adb install -r dist/zhunchi-1.2.1.apk
 | 物料生成脚本 | [`tools/make_huawei_store_assets.py`](tools/make_huawei_store_assets.py) |
 
 华为 Android 要求与小米侧不同：图标应为 [全方形、无圆角、无透明的 216×216](store/huawei/icon-216.png)，截图主上传为 450×800、3–5 张；不能直接沿用小米的圆角 512 图标和 1080×1920 截图，因此已单独重做，并保留 1024 图标与 1080×1920 截图备用。单机应用提审可选择“单机 APP”，按华为审核 Checklist 无需 APP 备案；普通工具类应用软著当前非强制，仍建议后补。软著素材已更新为陈名洋 / V1.2.1。
+
+## 酷安上架材料（个人开发者 · 软著审核期间先行）
+
+面向个人开发者陈名洋的酷安版准备包在 [`store/coolapk/`](store/coolapk/README.md)。**当前状态：素材已备，待本人登录酷安、完成个人开发者认证并提交；尚未创建酷安应用、尚未提交审核**。酷安对普通工具类应用通常不强制软著（特殊类目/最终以 Coolapk 后台与审核为准），因此可在软著实名认证审核期间先推进；若后台硬性要求软著或备案，按实际要求处理，不编造证书号或备案号。
+
+| 材料 | 位置 |
+|---|---|
+| 正式签名 APK v1.2.1（1,060,594 B；SHA-256 `C3908109…121E8A`） | [`dist/zhunchi-1.2.1.apk`](dist/zhunchi-1.2.1.apk) |
+| 512×512 PNG 图标 | [`store/coolapk/icon-512.png`](store/coolapk/icon-512.png) |
+| 5 张 1080×1920 截图（第 5 张显示开发者陈名洋） | [`store/coolapk/screenshots/`](store/coolapk/screenshots/) |
+| 酷安版简介、完整介绍、标签、更新说明、单机与隐私说明 | [`store/coolapk/LISTING.md`](store/coolapk/LISTING.md) |
+| 个人认证、创建应用、逐项填写与常见问题 | [`store/coolapk/SUBMISSION_CHECKLIST.md`](store/coolapk/SUBMISSION_CHECKLIST.md) |
+
+具体流程：你本人打开 [酷安开发者中心](https://developer.coolapk.com/) 用手机验证码/账号登录 → 完成个人开发者认证 → 创建应用并填写 **准尺**、包名 `com.zhunchi.ruler`、版本 `1.2.1` → 上传 APK、图标和截图 → 填隐私政策 URL → 提交审核。不会的页面发我脱敏截图，我按实际界面带你填。
 
 ## 小米应用商店上架材料（个人通道当前不可用）
 
@@ -373,6 +387,7 @@ tools/make_store_icon.py         # 生成 512×512 小米商店图标
 tools/make_huawei_store_assets.py # 生成华为 Android 版 216/1024 图标与 450×800 截图
 site/                            # 可部署的产品官网（含 privacy.html、网页版直尺、内置 APK 与测试）
 store/huawei/                    # 华为 Android 上架包：全方形图标、450×800 截图、17 字简介、提审清单
+store/coolapk/                   # 酷安上架包：512 图标、1080×1920 截图、文案、个人认证与提审清单
 store/xiaomi/                    # 小米上架包：图标、5 张 1080×1920 截图、文案、提审清单、软著素材
 store/README.md                  # 个人开发者多商店路线图、软著前置与建议顺序
 keystore/README.md               # 发布密钥证书信息、备份与构建说明（私钥不在仓库）

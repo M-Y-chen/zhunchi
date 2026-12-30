@@ -65,7 +65,7 @@ npm test                # 32 个站点测试
 
 截图与说明：[官网桌面端](docs/screenshots/website-desktop.png) · [在线试尺](docs/screenshots/website-demo.png) · [手机端](docs/screenshots/website-mobile.png) · 详细说明见 [`site/README.md`](site/README.md) 与 [`docs/WEBSITE_QA.md`](docs/WEBSITE_QA.md)。
 
-> 官网页面已通过浏览器自动化 **230 项**检查（78 项既有回归 + 152 项 A/B 标线与移动端专项）、axe-core 在 12 个桌面/移动/校准态下 **0 违规**；发布步骤、OG/canonical 与 APK 版本更新方法见 [`site/README.md`](site/README.md)。线上地址已配置 canonical、OG 图片与 GitHub 仓库入口，部署后做 HTTP 与下载校验（见 [`docs/WEBSITE_QA.md`](docs/WEBSITE_QA.md)）。
+> v1.1.0 官网已部署成功（Actions run #2），线上页面、资源、APK 大小与 SHA-256 均复核通过；页面通过浏览器自动化 **230 项**检查（78 项既有回归 + 152 项 A/B 标线与移动端专项）、axe-core 在 12 个桌面/移动/校准态下 **0 违规**。发布步骤、OG/canonical 与 APK 版本更新方法见 [`site/README.md`](site/README.md)，线上与本地验收细节见 [`docs/WEBSITE_QA.md`](docs/WEBSITE_QA.md)。
 
 ## 怎么用
 
@@ -164,7 +164,7 @@ npm test                # 32 个站点测试
 
 ## 验证结果
 
-> 详细报告：[docs/QA_REPORT.md](docs/QA_REPORT.md)（含每一步坐标、截图清单、异常排查与原始产物路径）。
+> 详细报告：[docs/QA_MARKERS.md](docs/QA_MARKERS.md)（v1.1.0 A/B 标线测距：55 项 release 端到端、单元测试、截图与边界）；[docs/QA_REPORT.md](docs/QA_REPORT.md)（v1.0.0 刻度/校准基线：逐步坐标、截图清单、异常排查与原始产物路径）。
 
 ### 自动化单元测试
 

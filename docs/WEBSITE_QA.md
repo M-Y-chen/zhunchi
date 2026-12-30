@@ -6,7 +6,11 @@
 - 本地服务器：`node site/serve.mjs` → `http://127.0.0.1:4173/`
 - 浏览器：Google Chrome 158（headless，桌面 1440×1000 / 1280 / 1024 / 820 / 768；移动 390 / 360 / 320，DPR 2）
 - 自动化：Puppeteer Core 24、`@axe-core/puppeteer`、Node 24；另含站点自带的 Node 单元/内容测试
-- 原始输出：[`docs/qa/website-browser-qa.txt`](qa/website-browser-qa.txt)、[`docs/qa/website-axe.txt`](qa/website-axe.txt)
+- 原始输出：
+  - [`docs/qa/website-browser-qa.txt`](qa/website-browser-qa.txt)（既有 78 项回归）
+  - [`docs/qa/website-markers-browser-qa.txt`](qa/website-markers-browser-qa.txt)（A/B 标线与移动端 152 项）
+  - [`docs/qa/website-axe.txt`](qa/website-axe.txt)（12 个状态的 axe 结果）
+- 本次发布：v1.1.0 · APK 1,044,210 字节 · SHA-256 `62BC07F0B5354BAFA15D92B8D03CB14BE00104E47C906F4245E6633968D1D157`
 
 ## 结论
 
@@ -14,76 +18,72 @@
 
 | 检查 | 结果 |
 |---|---|
-| `cd site && npm test` | **20 / 20** 通过 |
-| 浏览器端到端脚本（`tools/webqa/qa.mjs`） | **78 / 78** 通过，0 console error / pageerror / requestfailed |
-| axe-core（WCAG 2 A/AA + 2.1 A/AA + best-practice；桌面中文、英文、校准态、移动中文） | **0 violations** |
+| `cd site && npm test` | **32 / 32** 通过（ruler-core 19 + site-content 13） |
+| 既有浏览器回归（`existing-qa.mjs`） | **78 / 78** 通过，0 console / page / request error |
+| A/B 标线与移动端专项（5 个套件） | **152 / 152** 通过（desktop 66、flow 29、extra 17、synthetic 6、mobile 34） |
+| 浏览器端到端合计 | **230 / 230** 通过，0 console error / pageerror / requestfailed |
+| axe-core（WCAG 2 A/AA + 2.1 A/AA + best-practice） | **12 个状态均为 0 violations**（含 320 px 英文移动端） |
 | 页面横向溢出（320–1440 px，中英文） | 无 |
-| APK 下载文件完整性 | HTTP 200；1,027,826 字节；SHA-256 与页面展示一致 |
-| GitHub Pages 自动部署 | Actions run #1 全部步骤成功（`deploy` job success） |
+| APK 下载文件完整性（本地 + 线上） | 1,044,210 字节；ZIP；MIME 正确；SHA-256 与页面展示一致 |
+| GitHub Pages 自动部署 | run #2 全部步骤成功（`deploy` job success），部署提交 `0697421` |
 | 线上地址 HTTPS 访问 | 200；HTTP 自动 301 跳转 HTTPS；页面、CSS/JS/WebP/OG 图与 APK 全部 200 |
 
-> 浏览器 QA 脚本依赖本机 Chrome 与 `puppeteer-core`，放在 `tools/webqa/`（本地工具目录，不随仓库发布；`site/tests/` 中的 20 个测试无需浏览器和第三方依赖，可随时运行）。
+> 浏览器 QA 依赖本机 Chrome 与 `puppeteer-core`，脚本放在 `tools/webqa/`（本地工具目录，不随仓库发布；`site/tests/` 中的 32 个测试无需浏览器和第三方依赖，可随时运行）。
 
-## 1. 站点自带测试（20）
+## 1. 站点自带测试（32）
 
 ```text
 cd site
 npm test
 ```
 
-- `ruler-core.test.mjs`（10）：五种单位刻度规则、标签格式、边界与长量程、校准互逆、钳制、参照物偏好与适配。
-- `site-content.test.mjs`（10）：中英字典键完全一致；英文无空值；HTML 与 JS 中引用的所有 `data-i18n` 键都存在；全部本地资源路径存在；无内联脚本、无远程第三方资源、无内联事件；绝对 URL 仅允许本站与 GitHub 仓库；canonical / OG / Twitter 图片指向线上 HTTPS 地址；所有图片有 `alt`；ID 唯一；校准参照与单位按钮齐全。
+- `ruler-core.test.mjs`（19）：五种单位的刻度规则、标签、边界与长量程、校准互逆/钳制、参照物适配；A/B 标线默认值、可见范围换算、拖动钳制（0 ≤ A ≤ B ≤ 可见范围）、添加 B 的 30 mm / 右边缘规则、移除 B、翻转镜像与拖动反算；cm / mm / in / ft / mil 距离格式与单小数 mm 换算。
+- `site-content.test.mjs`（13）：中英字典键集一致；英文无空值；HTML 与 JS 中引用的全部 `data-i18n` 键存在；全部本地资源路径存在；无内联脚本、无远程第三方资源、无内联事件；绝对 URL 仅允许本站与 GitHub 仓库；canonical / OG / Twitter 图片指向线上 HTTPS 地址；图片均有 `alt`；ID 唯一；参照物与单位按钮齐全；标线读数、添加/删除按钮与 aria 结构齐全；标线不进入校准存储；标线播报复用既有 polite live region。
 
-## 2. 浏览器端到端（78）
+## 2. 浏览器端到端（230）
 
-覆盖内容：
+### 2.1 既有 78 项回归（全部通过）
 
-**文档、语言与可访问性基础**
+覆盖：默认中文与语言切换、标题/元信息/唯一 `<h1>`、按钮可访问名称；Canvas 尺寸与 aria；五种单位切换；翻转；校准面板（参照切换、滑块、±1 px、拖动端点、保存、刷新持久化、清除）；DPR 变化（1 → 2 → 1）使校准失效并恢复；画廊 8 张筛选、灯箱、键盘操作和翻译；复制 SHA；APK 下载 200/MIME/大小/哈希/ZIP；320–1440 px 无横向溢出；移动菜单。
 
-- 默认中文（`zh-CN`）、标题、唯一 `<h1>`、所有按钮/链接具备可访问名称、无未翻译的字典键。
-- 切换 EN：标题、`html lang`、Hero 文案、导航、元信息更新；切回中文恢复。
-- 所有图片解码成功；无控制台错误、页面异常或请求失败。
+### 2.2 A/B 标线专项 152 项（全部通过）
 
-**在线试尺（网页版）**
+| 套件 | 通过 | 覆盖 |
+|---|---|---|
+| `desktop.mjs` | 66 / 66 | 初始 A-only、添加/删除 B、鼠标拖动 A/B、读数、五种单位、翻转镜像、窗口缩放钳制、中英切换、axe |
+| `flow.mjs` | 29 / 29 | 校准保存/清除、DPR 失效（A/B 不丢）、键盘微调（A / B、翻转方向）、无 B 时键盘移动 A 后再添加 B |
+| `extra.mjs` | 17 / 17 | 标签优先命中、重叠错开、拖出画布、校准后刷新、已校准状态的 A/B 与中英文案、axe |
+| `synthetic.mjs` | 6 / 6 | 不冒泡的 `pointerup` / `pointercancel` 仍正确落位并播报 |
+| `mobile.mjs` | 34 / 34 | 触摸拖动、点按不位移、390/360/320 px 中英文布局、最长读数 `1181 mil`、按钮不被遮挡、axe |
 
-- 初始状态为未校准；Canvas 实际像素尺寸与 CSS 尺寸正确；`aria-label` 描述单位、零点方向与状态。
-- cm / mm / in / ft / mil 切换（测试覆盖 mil 与 cm 的 aria、选中态；其余由核心测试覆盖刻度规则）。
-- 翻转零点：Canvas aria、按钮 aria 与状态同步；再次点击恢复。
-- 校准面板：只选中一个参照；滑块 min/max 合理；说明文案对应参照；Canvas aria 提及拖动端点。
-- 「+1 px」5 次使参照跨度精确 +5 px，读数按 `span / refMm` 更新。
-- 鼠标拖动橙色端点 −30 px → 跨度减少约 30 px（允许 ±2 px 取整误差）。
-- 保存：返回直尺、状态「已校准」、`localStorage` 中 scale 与 `span / refMm` 一致、记录 `refId/dpr/zoom`、出现「重新校准」与「清除校准」、aria 反映已校准。
-- 刷新后校准持久化；切换 EN 后状态、按钮、清除链接、Canvas aria 同步翻译。
-- 清除校准：状态回「系统估算，尚未校准」，`localStorage` 清空，按钮与标签恢复。
-- DPR 变化（模拟浏览器缩放 / 换到不同 DPI 显示器）：DPR 从 1 变 2 后显示「显示缩放已变化，请重新校准」，状态不再是已校准；DPR 恢复为 1 后又自动恢复原校准。实现上用 `matchMedia("(resolution: …dppx)")` 监听 + 轻量环境轮询，兼容不触发 resize 的浏览器。
-- 移动端窄屏：自动选择放得下的参照（实测选「银行卡短边」，禁用「银行卡长边」与「直尺 10 cm」并显示「放不下」）；触摸拖动把手有效；保存后状态与本地存储正确。
+A/B 行为要点：
 
-**画廊与灯箱**
-
-- 8 张截图默认全部可见；「单位」筛选后剩 3 张。
-- 打开灯箱：标题/计数/图片/alt 正确；「下一张」只在筛选后的集合内移动。
-- 灯箱打开时切换语言：标题与关闭按钮 aria 同步翻译。
-- Esc、关闭按钮均可关闭；「全部」筛选恢复 8 张。
-
-**下载、复制与响应式**
-
-- 复制按钮反馈「已复制」，剪贴板内容与页面 SHA-256 一致（大小写不敏感比对）。
-- APK 链接返回 200、MIME 为 Android 安装包类型；文件为 ZIP；大小 1,027,826 字节；SHA-256 与页面一致（`0fd3504c…4ea675`）。
-- 1440 / 1280 / 1024 / 820 / 768 / 390 / 360 / 320 px 均无横向溢出（中英文）。
-- 移动菜单：可打开；含语言切换与下载 CTA；语言切换生效；点击链接或再次点击按钮后关闭，`aria-expanded` 更新。
+- A 起点初始在刻度零点；B 默认在 A 后 30 mm（或量程末端），右边缘不足 1 mm 时把 A 左移保证可用跨度；始终 A ≤ B。
+- 鼠标/触摸/键盘（方向键调 B，Shift + 方向键调 A）都能调整；指针按下不移动标线，拖动相对抓取点计算。
+- 读数为主单位 + 非 mm 时的 `≈ mm`；未校准标注「系统估算」，已校准由下方状态行显示「已校准」；A/B 不写入 `localStorage`，刷新回到 A = 0、无 B；刷新后校准仍保留。
+- 翻转时 A/B 随刻度镜像、读数不变；拖动方向随之取反。
+- 320 px 下读数条、标签、提示、按钮全部留在卡片内；无横向溢出。
 
 ## 3. axe-core 无障碍
 
-在以下 4 个状态运行 `wcag2a / wcag2aa / wcag21a / wcag21aa / best-practice`：
+在以下 12 个状态运行 `wcag2a / wcag2aa / wcag21a / wcag21aa / best-practice`，全部 **0 violations**：
 
 ```text
 desktop zh: 0 violations
 desktop en: 0 violations
 desktop zh (calibration mode): 0 violations
 mobile zh: 0 violations
+axe desktop zh idle (A only): 0 violations
+axe desktop zh with A+B: 0 violations
+axe desktop en with A+B: 0 violations
+axe desktop zh calibration mode: 0 violations
+axe desktop zh calibrated with A+B: 0 violations
+axe desktop en calibrated with A+B: 0 violations
+axe mobile 390 zh with A+B: 0 violations
+axe mobile 320 en with A+B: 0 violations
 ```
 
-首轮扫描发现并修复的项（均复测为 0）：
+首轮（v1.0.0）扫描发现并修复的项（均复测为 0）：
 
 | 问题 | 修复 |
 |---|---|
@@ -92,43 +92,55 @@ mobile zh: 0 violations
 | 画廊按钮内图片 `alt` 与下方 caption 文本重复 | 缩略图改为 `alt=""`，按钮的可访问名称由 caption 提供；灯箱图片打开时动态使用当前 caption 作为 alt |
 | 顶栏/页脚品牌链接 `aria-label="准尺首页"` 未包含可见文字，label in name 不匹配 | 移除覆盖式 `aria-label`，直接用可见品牌文字作为链接名 |
 
-其余检查（颜色对比、按钮/链接名称、表单控件标签、对话框名称、区域标签、语言属性、目标尺寸等）无违规。
+本轮新增修复：
 
-## 4. 验证过程中发现并修复的问题
+| 问题 | 修复 |
+|---|---|
+| 320 px 下 `.formula__code` 与 `.cmd` 可横向滚动但不可聚焦（`scrollable-region-focusable`） | 为两处代码块加 `tabindex="0"`，键盘可聚焦并横向滚动；320 px 中文/英文移动端复测 0 violations |
 
-- **移动菜单里语言切换不见**：最初在 ≤980 px 隐藏了 `.site-header .lang-switch`，连菜单内的那份也隐藏了。改为只隐藏 `.site-header__actions .lang-switch`，菜单内语言切换正常显示。
-- **移动菜单只占半屏**：给移动菜单设置 `height: calc(100dvh - var(--header-h))` 与内部滚动，打开后占满剩余视口。
-- **已校准后「清除校准」呈系统灰色按钮**：`<button>` 继承浏览器默认按钮底色；为 `button.textlink` 重置边框/背景，现为透明文字按钮。
-- **小字对比度、标题层级、画廊 alt 重复、品牌链接 label 不匹配**：见上一节；修复后 axe 全绿。
+## 4. 本轮（v1.1.0）新增与修复
+
+- 在线试尺新增 A/B 双标线、读数条、添加/删除按钮、键盘操作与 ARIA 播报；详见 [`site/README.md`](../site/README.md)。
+- 新增 `i-markers` 图标与功能卡，Hero 文案、FAQ（新增「A/B 标线怎么用」）、下载说明、统计（68 个 Android 单元测试）已同步。
+- 新增 v1.1.0 APK、大小、SHA-256、文件名与所有下载/校验命令更新。
+- 替换 Hero 与横屏步骤实拍为带 A/B 标线的新截图（`ruler-calibrated.webp`、`ruler-landscape.webp`）。
+- 修复 320 px 下代码块键盘不可聚焦的既有 axe 问题（见上）。
+- 新增 `tabindex="0"` 不改变视觉样式；axe 复测 0。
 
 ## 5. 截图
 
 | 文件 | 内容 |
 |---|---|
-| [`website-desktop.png`](screenshots/website-desktop.png) | 桌面端 1440×1000 首屏（中文） |
-| [`website-demo.png`](screenshots/website-demo.png) | 在线试尺，已校准态（`3.785 px/mm`） |
+| [`website-desktop.png`](screenshots/website-desktop.png) | 桌面端 1440×1000 首屏（中文，v1.1.0，A/B 实拍） |
+| [`website-demo.png`](screenshots/website-demo.png) | 在线试尺，已校准 + A/B 双标线，`3.00 cm / ≈ 30.0 mm` |
 | [`website-mobile.png`](screenshots/website-mobile.png) | 移动端 390 CSS px 首屏（DPR 2） |
-| [`website-mobile-demo.png`](screenshots/website-mobile-demo.png) | 移动端在线试尺，已校准态 |
+| [`website-mobile-demo.png`](screenshots/website-mobile-demo.png) | 移动端在线试尺，已校准 + A/B 双标线 |
+| [`markers-portrait.png`](screenshots/markers-portrait.png) / [`markers-landscape.png`](screenshots/markers-landscape.png) | App v1.1.0 的 A/B 标线实拍（竖屏 / 横屏） |
 
-## 6. 线上部署验收（GitHub Pages）
+## 6. 线上部署验收（v1.1.0）
 
-- **仓库**：`M-Y-chen/zhunchi`（公开，默认分支 `main`），主页字段设为 `https://m-y-chen.github.io/zhunchi/`，Topics 已设置。
-- **部署工作流**：<https://github.com/M-Y-chen/zhunchi/actions/runs/52668703826>（run #1；`Checkout`、`Configure Pages`、`Assemble the static site`、`Upload Pages artifact`、`Deploy to GitHub Pages` 全部成功）。
-- **部署提交**：`78c9c3e5c7eee6115d1e248499d8c2a9d3b30d51`；Pages 构建类型 `workflow`，`https_enforced=true`。
-- **页面**：`https://m-y-chen.github.io/zhunchi/` → HTTP 200（52,951 字节 HTML，`text/html; charset=utf-8`）；`http://` 自动 `301` 跳转 HTTPS。HTML 中包含「每一格」、canonical、绝对 `og:image`、GitHub 仓库链接与 APK 文件名。
+- **仓库**：`M-Y-chen/zhunchi`（公开，默认分支 `main`），主页字段 `https://m-y-chen.github.io/zhunchi/`。
+- **部署提交**：`0697421`（`feat: add draggable A/B markers with live distance readout`）。
+- **部署工作流**：<https://github.com/M-Y-chen/zhunchi/actions/runs/52678091899>（run #2；`Set up job`、`Checkout`、`Configure Pages`、`Assemble the static site`、`Upload Pages artifact`、`Deploy to GitHub Pages` 全部 success）。Pages 构建类型 `workflow`，`https_enforced=true`。
+- **页面**：`https://m-y-chen.github.io/zhunchi/` → HTTP 200，`text/html; charset=utf-8`，**55,497 字节**，`Last-Modified: Wed, 30 Dec 2026 04:20:34 GMT`；`http://` 自动 `301` 跳转 HTTPS。HTML 包含「每一格」「A/B 双标线」「当前版本 v1.1.0」「A/B 标线怎么用」、canonical、绝对 OG 图、GitHub 链接、`zhunchi-1.1.0.apk` 与完整 SHA-256。
 - **资源**：
 
   | 资源 | 状态 | 类型 / 大小 |
   |---|---|---|
-  | `assets/css/styles.css` | 200 | `text/css` / 58,077 B |
+  | `assets/css/styles.css` | 200 | `text/css` / 61,354 B |
   | `assets/js/app.js` | 200 | `application/javascript` / 7,028 B |
-  | `assets/js/ruler-demo.js` | 200 | `application/javascript` / 23,167 B |
+  | `assets/js/ruler-demo.js` | 200 | `application/javascript` / 40,334 B |
+  | `assets/js/ruler-core.js` | 200 | `application/javascript` / 11,139 B |
+  | `assets/js/strings.js` | 200 | `application/javascript` / 40,527 B |
   | `assets/img/og-cover.jpg` | 200 | `image/jpeg` / 87,356 B |
-  | `assets/img/screens/ruler-calibrated.webp` | 200 | `image/webp` / 44,366 B |
+  | `assets/img/screens/ruler-calibrated.webp` | 200 | `image/webp` / 40,680 B |
+  | `assets/img/screens/ruler-landscape.webp` | 200 | `image/webp` / 37,986 B |
   | `site.webmanifest` | 200 | `application/manifest+json` / 563 B |
 
-- **APK**：`https://m-y-chen.github.io/zhunchi/download/zhunchi-1.0.0.apk` → 200，`application/vnd.android.package-archive`，**1,027,826 字节**，SHA-256 `0fd3504cd77e71e74405d5bc2d006533f28f5c21c77d27fb3e507b42ae4ea675`，与下载区展示一致。
-- **注意**：线上验收完成后仅再更新了 `docs/`（不会触发 `site/**` 的部署路径过滤）；线上页面与上表为当前部署内容。后续任何 `site/**` 推送都会自动重新部署，建议再次按本表复核。
+- **APK**：`https://m-y-chen.github.io/zhunchi/download/zhunchi-1.1.0.apk` → 200，`application/vnd.android.package-archive`，**1,044,210 字节**，SHA-256 `62BC07F0B5354BAFA15D92B8D03CB14BE00104E47C906F4245E6633968D1D157`，与下载区展示一致。
+- **旧链接**：`…/download/zhunchi-1.0.0.apk` 已随版本更新返回 404；站内不再有任何 1.0.0 链接。
+- **线上浏览器冒烟**：Chrome 158 打开线上页面，点击「添加 B」后读数为 `3.00 cm` / `≈ 30.0 mm`，按钮切为「删除 B」，版本/文件名正确，console/page/request 错误为 0。
+- **部署后文档**：本次验收记录通过 docs-only 提交补充，不触发 Pages 重新部署；线上页面仍是 `0697421` 的内容。
 
 ## 7. 已知限制与未覆盖
 
@@ -138,4 +150,5 @@ mobile zh: 0 violations
 - 页面截图中的 App 界面为中文；英文页面翻译的是网站文案，不翻译 App 实拍图内的文字（符合「真实截图」的定位）。
 - 线上地址是 GitHub Pages **项目路径** `https://m-y-chen.github.io/zhunchi/`，不是独立自定义域名；`https://m-y-chen.github.io/` 根路径仍属于 LearnHarness 站点。如需独立域名，需要自有域名 + DNS/CNAME 配置，并同步更新 canonical / OG 地址（步骤见 [`site/README.md`](../site/README.md)）。
 - 自定义域名、CDN、访问统计等未配置（统计明确不做）；部署仅依赖 GitHub Pages 官方 HTTPS。
-- 站点测试和浏览器 QA 不替代真实用户可用性测试；文案中的精度数字来自 Android App 侧模拟器验证（见 [QA_REPORT.md](QA_REPORT.md)），不是浏览器端物理测量结论。
+- A/B 标线只在页面内存中保留，刷新后回到 A = 0、B 未添加；校准与单位偏好仍通过 `localStorage` 持久化。
+- 站点测试和浏览器 QA 不替代真实用户可用性测试；文案中的精度数字来自 Android App 侧模拟器验证（见 [QA_REPORT.md](QA_REPORT.md) 与 [QA_MARKERS.md](QA_MARKERS.md)），不是浏览器端物理测量结论。

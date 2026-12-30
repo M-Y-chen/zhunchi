@@ -1,80 +1,80 @@
-PASS  default language is Chinese
-PASS  title is Chinese
-PASS  all images decoded
-PASS  no horizontal overflow at 1440
-PASS  all buttons have accessible names
-PASS  all links have text
-PASS  no untranslated data-i18n keys visible
-PASS  heading hierarchy starts with one h1
-PASS  English title
-PASS  html lang switches to en
-PASS  English hero headline
-PASS  English nav label
-PASS  English does not show Chinese dictionary keys
-PASS  switching back restores Chinese headline
-PASS  ruler starts uncalibrated :: 系统估算，尚未校准
-PASS  ruler canvas has a real size :: {"status":"系统估算，尚未校准","aria":"厘米直尺，零点在左侧，尚未校准。 可拖动 A 标线定位起点，添加 B 标线后自动读出距离。按左右方向键微调 A 标线。","w":1178,"h":190,"canvasW":1178,"canvasH":190,"clearHidden":true}
-PASS  ruler aria says zero is on the left :: 厘米直尺，零点在左侧，尚未校准。 可拖动 A 标线定位起点，添加 B 标线后自动读出距离。按左右方向键微调 A 标线。
-PASS  clear button hidden when uncalibrated
-PASS  unit switch updates canvas aria
-PASS  mil tab is selected
-PASS  flip moves zero to the right
-PASS  flip aria-label updates
-PASS  calibration panel opens
-PASS  exactly one reference selected on desktop :: ["card-long"]
-PASS  instruction names the selected reference :: 把银行卡或身份证的长边贴齐两条标线，拖动橙色端点或用滑块微调。
-PASS  range min/max are sane :: 324 in 103..1130
-PASS  calibration canvas aria describes dragging
-PASS  plus nudges grow the reference span by 5 px :: 324 -> 329
-PASS  readout scale matches the span :: 85.60 mm · 3.843 px/mm
-PASS  dragging the handle shortens the span by about 30 px :: 329 -> 299
-PASS  saving returns to the ruler
-PASS  ruler reports calibrated :: 已校准 · 3.493 px/mm
-PASS  saved scale matches the reference span :: expected 3.49299 got 3.4929906542056077
-PASS  saved calibration records reference, dpr and zoom :: {"scale":3.4929906542056077,"refId":"card-long","dpr":1,"zoom":1,"savedAt":1798603582764}
-PASS  clear button and recalibrate label appear
-PASS  aria reflects calibrated state
-PASS  calibration persists across reload :: 已校准 · 3.493 px/mm
-PASS  English calibrated status :: Calibrated · 3.493 px/mm
-PASS  English clear and recalibrate labels :: {"status":"Calibrated · 3.493 px/mm","clear":"Clear calibration","calLabel":"Recalibrate","aria":"Centimetres ruler, zero on the left, calibrated. Drag marker A to set the start; add marker B to read the distance automatically. Press Left or Right to nudge marker A."}
-PASS  English canvas aria :: Centimetres ruler, zero on the left, calibrated. Drag marker A to set the start; add marker B to read the distance automatically. Press Left or Right to nudge marker A.
-PASS  clearing calibration restores the estimate :: {"status":"系统估算，尚未校准","state":"uncalibrated","storage":null,"clearHidden":true,"calLabel":"校准刻度"}
-PASS  all 8 screenshots are visible by default
-PASS  units filter shows 3 screenshots
-PASS  lightbox opens on the first filtered screenshot :: {"open":true,"caption":"密尔 · 10 mil 最小分度","count":"1 / 3","src":"http://127.0.0.1:4173/assets/img/screens/unit-mil.webp","alt":"密尔 · 10 mil 最小分度"}
-PASS  lightbox caption matches the screenshot :: 密尔 · 10 mil 最小分度 | 密尔 · 10 mil 最小分度
-PASS  lightbox next moves within the filtered set :: {"caption":"英寸 · 1/16 分度","count":"2 / 3","src":"http://127.0.0.1:4173/assets/img/screens/unit-inch.webp"}
-PASS  open lightbox caption translates :: {"caption":"Inches · 1/16 graduations","label":"Close screenshot","count":"2 / 3"}
-PASS  lightbox close label translates :: Close screenshot
-PASS  Escape closes the lightbox
-PASS  all filter restores 8 screenshots
-PASS  close button closes the lightbox
-PASS  copy button gives feedback :: {"label":"已复制","clip":"62BC07F0B5354BAFA15D92B8D03CB14BE00104E47C906F4245E6633968D1D157"}
-PASS  copy button puts the checksum on the clipboard :: 62BC07F0B5354BAFA15D92B8D03CB14BE00104E47C906F4245E6633968D1D157 vs 62bc07f0b5354bafa15d92b8d03cb14be00104e47c906f4245e6633968d1d157
-PASS  APK download link returns 200 and correct MIME :: 200 application/vnd.android.package-archive
-PASS  APK SHA-256 matches the page :: 62bc07f0b5354bafa15d92b8d03cb14be00104e47c906f4245e6633968d1d157 vs 62bc07f0b5354bafa15d92b8d03cb14be00104e47c906f4245e6633968d1d157
-PASS  APK byte size matches the page :: 1044210
-PASS  APK is a ZIP (PK) archive
-PASS  no horizontal overflow at 1280px :: {"sw":1280,"iw":1280}
-PASS  no horizontal overflow at 1024px :: {"sw":1024,"iw":1024}
-PASS  no horizontal overflow at 820px :: {"sw":820,"iw":820}
-PASS  no horizontal overflow at 768px :: {"sw":768,"iw":768}
-PASS  DPR test: calibration saved at dpr 1
-PASS  DPR change marks calibration as needing re-calibration :: {"state":"zoomed","status":"显示缩放已变化，请重新校准"}
-PASS  restoring the DPR restores the saved calibration
-PASS  no horizontal overflow at 390px
-PASS  mobile menu opens
-PASS  mobile menu contains language switch and CTA
-PASS  mobile menu language switch works
-PASS  tapping a mobile menu link closes the menu
-PASS  narrow screen picks a fitting reference :: {"selected":"card-short","disabled":["card-long","ruler-10"],"range":204,"min":65,"max":300,"canvasW":348,"instruction":"把银行卡或身份证的短边贴齐两条标线，拖动橙色端点或用滑块微调。","readout":"53.98 mm · 3.779 px/mm"}
-PASS  non-fitting references are disabled with a note :: ["card-long","ruler-10"]
-PASS  touch-width handle drag adjusts the span :: 204 -> 184
-PASS  mobile calibration saves and reports calibrated :: {"state":"calibrated","status":"已校准 · 3.409 px/mm","storage":{"scale":3.4086698777324935,"refId":"card-short","dpr":2,"zoom":1,"savedAt":1798603601810}}
-PASS  no horizontal overflow on English mobile
-PASS  no horizontal overflow at 360px (EN) :: {"sw":360,"iw":360}
-PASS  no horizontal overflow at 320px (EN) :: {"sw":320,"iw":320}
-PASS  no horizontal overflow at 768px (EN) :: {"sw":768,"iw":768}
-PASS  no console, page or request errors
-
-SUMMARY: 78/78 checks passed; errors=0
+PASS  default language is Chinese
+PASS  title is Chinese
+PASS  all images decoded
+PASS  no horizontal overflow at 1440
+PASS  all buttons have accessible names
+PASS  all links have text
+PASS  no untranslated data-i18n keys visible
+PASS  heading hierarchy starts with one h1
+PASS  English title
+PASS  html lang switches to en
+PASS  English hero headline
+PASS  English nav label
+PASS  English does not show Chinese dictionary keys
+PASS  switching back restores Chinese headline
+PASS  ruler starts uncalibrated :: 系统估算，尚未校准
+PASS  ruler canvas has a real size :: {"status":"系统估算，尚未校准","aria":"厘米直尺，零点在左侧，尚未校准。 可拖动 A 标线定位起点，添加 B 标线后自动读出距离。按左右方向键微调 A 标线。","w":1178,"h":190,"canvasW":1178,"canvasH":190,"clearHidden":true}
+PASS  ruler aria says zero is on the left :: 厘米直尺，零点在左侧，尚未校准。 可拖动 A 标线定位起点，添加 B 标线后自动读出距离。按左右方向键微调 A 标线。
+PASS  clear button hidden when uncalibrated
+PASS  unit switch updates canvas aria
+PASS  mil tab is selected
+PASS  flip moves zero to the right
+PASS  flip aria-label updates
+PASS  calibration panel opens
+PASS  exactly one reference selected on desktop :: ["card-long"]
+PASS  instruction names the selected reference :: 把银行卡或身份证的长边贴齐两条标线，拖动橙色端点或用滑块微调。
+PASS  range min/max are sane :: 324 in 103..1130
+PASS  calibration canvas aria describes dragging
+PASS  plus nudges grow the reference span by 5 px :: 324 -> 329
+PASS  readout scale matches the span :: 85.60 mm · 3.843 px/mm
+PASS  dragging the handle shortens the span by about 30 px :: 329 -> 299
+PASS  saving returns to the ruler
+PASS  ruler reports calibrated :: 已校准 · 3.493 px/mm
+PASS  saved scale matches the reference span :: expected 3.49299 got 3.4929906542056077
+PASS  saved calibration records reference, dpr and zoom :: {"scale":3.4929906542056077,"refId":"card-long","dpr":1,"zoom":1,"savedAt":1798603582764}
+PASS  clear button and recalibrate label appear
+PASS  aria reflects calibrated state
+PASS  calibration persists across reload :: 已校准 · 3.493 px/mm
+PASS  English calibrated status :: Calibrated · 3.493 px/mm
+PASS  English clear and recalibrate labels :: {"status":"Calibrated · 3.493 px/mm","clear":"Clear calibration","calLabel":"Recalibrate","aria":"Centimetres ruler, zero on the left, calibrated. Drag marker A to set the start; add marker B to read the distance automatically. Press Left or Right to nudge marker A."}
+PASS  English canvas aria :: Centimetres ruler, zero on the left, calibrated. Drag marker A to set the start; add marker B to read the distance automatically. Press Left or Right to nudge marker A.
+PASS  clearing calibration restores the estimate :: {"status":"系统估算，尚未校准","state":"uncalibrated","storage":null,"clearHidden":true,"calLabel":"校准刻度"}
+PASS  all 8 screenshots are visible by default
+PASS  units filter shows 3 screenshots
+PASS  lightbox opens on the first filtered screenshot :: {"open":true,"caption":"密尔 · 10 mil 最小分度","count":"1 / 3","src":"http://127.0.0.1:4173/assets/img/screens/unit-mil.webp","alt":"密尔 · 10 mil 最小分度"}
+PASS  lightbox caption matches the screenshot :: 密尔 · 10 mil 最小分度 | 密尔 · 10 mil 最小分度
+PASS  lightbox next moves within the filtered set :: {"caption":"英寸 · 1/16 分度","count":"2 / 3","src":"http://127.0.0.1:4173/assets/img/screens/unit-inch.webp"}
+PASS  open lightbox caption translates :: {"caption":"Inches · 1/16 graduations","label":"Close screenshot","count":"2 / 3"}
+PASS  lightbox close label translates :: Close screenshot
+PASS  Escape closes the lightbox
+PASS  all filter restores 8 screenshots
+PASS  close button closes the lightbox
+PASS  copy button gives feedback :: {"label":"已复制","clip":"62BC07F0B5354BAFA15D92B8D03CB14BE00104E47C906F4245E6633968D1D157"}
+PASS  copy button puts the checksum on the clipboard :: 62BC07F0B5354BAFA15D92B8D03CB14BE00104E47C906F4245E6633968D1D157 vs 62bc07f0b5354bafa15d92b8d03cb14be00104e47c906f4245e6633968d1d157
+PASS  APK download link returns 200 and correct MIME :: 200 application/vnd.android.package-archive
+PASS  APK SHA-256 matches the page :: 62bc07f0b5354bafa15d92b8d03cb14be00104e47c906f4245e6633968d1d157 vs 62bc07f0b5354bafa15d92b8d03cb14be00104e47c906f4245e6633968d1d157
+PASS  APK byte size matches the page :: 1044210
+PASS  APK is a ZIP (PK) archive
+PASS  no horizontal overflow at 1280px :: {"sw":1280,"iw":1280}
+PASS  no horizontal overflow at 1024px :: {"sw":1024,"iw":1024}
+PASS  no horizontal overflow at 820px :: {"sw":820,"iw":820}
+PASS  no horizontal overflow at 768px :: {"sw":768,"iw":768}
+PASS  DPR test: calibration saved at dpr 1
+PASS  DPR change marks calibration as needing re-calibration :: {"state":"zoomed","status":"显示缩放已变化，请重新校准"}
+PASS  restoring the DPR restores the saved calibration
+PASS  no horizontal overflow at 390px
+PASS  mobile menu opens
+PASS  mobile menu contains language switch and CTA
+PASS  mobile menu language switch works
+PASS  tapping a mobile menu link closes the menu
+PASS  narrow screen picks a fitting reference :: {"selected":"card-short","disabled":["card-long","ruler-10"],"range":204,"min":65,"max":300,"canvasW":348,"instruction":"把银行卡或身份证的短边贴齐两条标线，拖动橙色端点或用滑块微调。","readout":"53.98 mm · 3.779 px/mm"}
+PASS  non-fitting references are disabled with a note :: ["card-long","ruler-10"]
+PASS  touch-width handle drag adjusts the span :: 204 -> 184
+PASS  mobile calibration saves and reports calibrated :: {"state":"calibrated","status":"已校准 · 3.409 px/mm","storage":{"scale":3.4086698777324935,"refId":"card-short","dpr":2,"zoom":1,"savedAt":1798603601810}}
+PASS  no horizontal overflow on English mobile
+PASS  no horizontal overflow at 360px (EN) :: {"sw":360,"iw":360}
+PASS  no horizontal overflow at 320px (EN) :: {"sw":320,"iw":320}
+PASS  no horizontal overflow at 768px (EN) :: {"sw":768,"iw":768}
+PASS  no console, page or request errors
+
+SUMMARY: 78/78 checks passed; errors=0

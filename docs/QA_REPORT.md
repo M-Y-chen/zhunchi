@@ -1,7 +1,8 @@
 # 准尺 · QA 与验证报告
 
 - 验证日期：2026-12-29
-- 最终交付包：[`dist/zhunchi-1.0.0.apk`](../dist/zhunchi-1.0.0.apk) · SHA-256 `0FD3504CD77E71E74405D5BC2D006533F28F5C21C77D27FB3E507B42AE4EA675`
+- 历史交付包：v1.0.0（1,027,826 字节，SHA-256 `0FD3504CD77E71E74405D5BC2D006533F28F5C21C77D27FB3E507B42AE4EA675`；已由 v1.1.0 取代并从 `dist/` 移除，本报告保留为刻度/校准基线）
+- v1.1.0（当前版本）：[`docs/QA_MARKERS.md`](QA_MARKERS.md)（A/B 标线测距）；APK 与最新校验值见 [README](../README.md#立即安装)
 - 测试环境：AVD `lh_android`（Android 16 / API 36，x86_64，1080 × 2400，420 dpi，headless），Windows 10 主机
 - 被测包：
   - release `com.zhunchi.ruler`（R8 压缩，最终包 SHA 见上）

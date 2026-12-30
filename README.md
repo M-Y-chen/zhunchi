@@ -37,7 +37,24 @@ adb install -r dist/zhunchi-1.2.0.apk
 
 **系统要求**：Android 8.0（API 26）及以上；自适应图标在 Android 8+ 均可显示。APK 内含 `arm64-v8a`、`armeabi-v7a`、`x86`、`x86_64` 四种 ABI，覆盖真机与模拟器。
 
-> **签名说明**：v1.2.0 起，`dist/` 中的 APK 使用开发者 cmy 的个人正式发布密钥（证书 `CN=cmy`，SHA-256 `8DEFCDDA…D7D118`）签名，后续升级沿用同一签名；私钥与密码只保存在本机（均已被 `.gitignore` 排除），**请按 [`keystore/README.md`](keystore/README.md) 离线备份**。缺少 `keystore.properties` 时 release 构建不会回退到 debug 签名，而是产出未签名包。v1.1.1 及更早的 APK 为调试证书签名，与 v1.2.0 签名不一致，手机上如装过旧版必须先卸载再装 v1.2.0。**小米应用商店目前不接受个人开发者账号**，当前按个人 cmy 准备的版本不能直接提交；若要走小米，需要企业主体并同步改造软著、隐私政策与 App 开发者信息，详见[小米应用商店上架说明](store/xiaomi/README.md)。
+> **签名说明**：v1.2.0 起，`dist/` 中的 APK 使用开发者 cmy 的个人正式发布密钥（证书 `CN=cmy`，SHA-256 `8DEFCDDA…D7D118`）签名，后续升级沿用同一签名；私钥与密码只保存在本机（均已被 `.gitignore` 排除），**请按 [`keystore/README.md`](keystore/README.md) 离线备份**。缺少 `keystore.properties` 时 release 构建不会回退到 debug 签名，而是产出未签名包。v1.1.1 及更早的 APK 为调试证书签名，与 v1.2.0 签名不一致，手机上如装过旧版必须先卸载再装 v1.2.0。**小米应用商店目前不接受个人开发者账号**，当前按个人 cmy 准备的版本不能直接提交；若要走小米，需要企业主体并同步改造软著、隐私政策与 App 开发者信息，详见[小米应用商店上架说明](store/xiaomi/README.md)。个人开发者路线已改为准备[华为应用市场 Android 上架包](store/huawei/README.md)，不需要移植鸿蒙；但华为个人开发者对外展示为**本人实名**，若实名不是 cmy，还需先同步修改 App/隐私政策/官网的开发者名称并重新出包，详见[华为上架说明](store/huawei/README.md#先确认华为个人开发者显示实名重要)。
+
+## 华为应用市场上架材料（Android 应用 · 个人开发者）
+
+面向个人开发者 cmy 的华为版物料已整理在 [`store/huawei/`](store/huawei/README.md)，**物料已准备，尚未注册华为开发者账号、尚未提交审核**；需要你本人完成华为个人开发者实名与后台提交。  
+路线是**华为应用市场的 Android 应用区**，不需要为鸿蒙移植而改代码；若实名就是 cmy，可直接沿用现有 v1.2.0 APK 的包名、版本与签名，覆盖仍兼容安卓的华为设备（鸿蒙 4.x / 4.3 及以下、EMUI 等）。**不覆盖纯血鸿蒙 5 及以上（HarmonyOS NEXT）**——后者需要另行开发鸿蒙原生应用。  
+**需要先确认开发者名称**：华为个人开发者对外显示本人实名、不能使用 cmy 这类昵称；而当前 App、隐私政策和官网写的是“个人开发者 cmy”。若你的实名就是 cmy，可直接用现有包；若不是，必须先更新 App 内 About、App 内政策、官网隐私页等开发者名称，重新出包并更新相应截图/软著/商店资料后再提交。详见[华为上架说明](store/huawei/README.md#先确认华为个人开发者显示实名重要)。
+
+| 材料 | 位置 |
+|---|---|
+| 正式签名 APK（1,060,594 B，SHA-256 不变） | [`dist/zhunchi-1.2.0.apk`](dist/zhunchi-1.2.0.apk) |
+| 全方形应用图标 216×216（主上传）/ 1024×1024（备用） | [`store/huawei/icon-216.png`](store/huawei/icon-216.png) · [`store/huawei/icon-1024.png`](store/huawei/icon-1024.png) |
+| 5 张 450×800 截图（主上传）/ 1080×1920 备用 | [`store/huawei/screenshots/`](store/huawei/screenshots/) · [`store/huawei/screenshots-hires/`](store/huawei/screenshots-hires/) |
+| 华为版文案（17 字简介、534 字介绍、单机审核备注） | [`store/huawei/LISTING.md`](store/huawei/LISTING.md) |
+| 提审步骤、个人实名、单机 APP 与常见驳回 | [`store/huawei/SUBMISSION_CHECKLIST.md`](store/huawei/SUBMISSION_CHECKLIST.md) |
+| 物料生成脚本 | [`tools/make_huawei_store_assets.py`](tools/make_huawei_store_assets.py) |
+
+华为 Android 要求与小米侧不同：图标应为 [全方形、无圆角、无透明的 216×216](store/huawei/icon-216.png)，截图主上传为 450×800、3–5 张；不能直接沿用小米的圆角 512 图标和 1080×1920 截图，因此已单独重做，并保留 1024 图标与 1080×1920 截图备用。单机应用提审可选择“单机 APP”，按华为审核 Checklist 无需 APP 备案；普通工具类应用软著当前非强制，仍建议后补。若审核要求，可用现有个人软著素材包；如开发者名称改为实名，软著申请人也建议使用实名。
 
 ## 小米应用商店上架材料（个人通道当前不可用）
 
@@ -57,7 +74,7 @@ adb install -r dist/zhunchi-1.2.0.apk
 | 软著申请素材：申请信息草稿、60 页源代码 PDF、10 页说明书 PDF、截图 | [`store/xiaomi/copyright/`](store/xiaomi/copyright/README.md) |
 | 公网隐私政策（当前为个人 cmy 版本；企业主体需同步改版） | <https://m-y-chen.github.io/zhunchi/privacy.html> |
 
-**若要走小米，只能由你本人完成的前置事项**：确定并注册企业主体、完成企业开发者认证；以该企业为著作权人申请软著（或小米认可的电子版权认证）；按后台要求准备 ICP/APP 备案材料（本应用纯离线、无网络权限，按[备案指引](https://dev.mi.com/xiaomihyperos/documentation/detail?pId=1739)可能符合纯单机无需备案情形，但须经后台/客服确认，且不得填写虚假备案号）；最后以企业账号提交。个人身份无法提交小米应用商店；不打算注册企业主体的，可继续使用官网直装，或考虑其他对个人开放的应用商店。
+**若要走小米，只能由你本人完成的前置事项**：确定并注册企业主体、完成企业开发者认证；以该企业为著作权人申请软著（或小米认可的电子版权认证）；按后台要求准备 ICP/APP 备案材料（本应用纯离线、无网络权限，按[备案指引](https://dev.mi.com/xiaomihyperos/documentation/detail?pId=1739)可能符合纯单机无需备案情形，但须经后台/客服确认，且不得填写虚假备案号）；最后以企业账号提交。个人身份无法提交小米应用商店；不打算注册企业主体的，可继续使用官网直装，或走已准备的[华为个人开发者路线](store/huawei/README.md)及其他对个人开放的渠道。
 
 ## 产品网页（官网）
 
@@ -351,8 +368,10 @@ tools/qa/compliance.mjs          # 隐私同意、政策、About、开发者与�
 tools/qa/markers.mjs             # A/B 标线端到端（含首启同意引导）
 tools/qa/                        # 模拟器 + adb QA 脚本、报告、截图/XML 产物
 tools/make_copyright_pack.py     # 生成软著源代码/说明书 PDF（需 reportlab 与本机中文字体）
-tools/make_store_icon.py         # 生成 512×512 商店图标
+tools/make_store_icon.py         # 生成 512×512 小米商店图标
+tools/make_huawei_store_assets.py # 生成华为 Android 版 216/1024 图标与 450×800 截图
 site/                            # 可部署的产品官网（含 privacy.html、网页版直尺、内置 APK 与测试）
+store/huawei/                    # 华为 Android 上架包：全方形图标、450×800 截图、17 字简介、提审清单
 store/xiaomi/                    # 小米上架包：图标、5 张 1080×1920 截图、文案、提审清单、软著素材
 keystore/README.md               # 发布密钥证书信息、备份与构建说明（私钥不在仓库）
 .github/workflows/pages.yml      # GitHub Pages 自动部署工作流
@@ -379,7 +398,8 @@ docs/                            # 截图与 QA 报告
 - 已校准后重新进入校准页时，参照物会重新从当前屏幕放得下的首选开始（通常为银行卡长边），已保存的 px/mm 会代入；About 中「参照」描述的是最近一次保存的校准。若想更新参照记录，重新选择并保存即可。
 - 未校准状态下选择的「先用估算」会在旋转和页面往返中保持，但冷启动后会再次显示校准引导（有意提醒尚未校准）。
 - **上架状态**：小米应用商店目前不接受个人开发者账号，当前按个人 cmy 准备的版本不能提交；尚未上架，软著证书与 APP 备案号亦未取得。若走小米需先注册企业主体，并以企业名义重做软著、隐私政策与 App 开发者信息后再提交；项目中的商店素材仅用于准备，不代替官方证书或平台审核结果。商店规则和后台字段可能变化，提交时请以官方页面为准。
-- **真实设备**：v1.2.0 自动化验收仍在 Android 16 模拟器完成（物理精度基线见 v1.0.0 报告）；没有在真实小米手机 + 实物的组合上验证，首次提交前建议实机复核首启同意、隐私页、校准与 A/B 标线。
+- **华为上架状态**：已准备华为 Android 应用版物料（216 图标、450×800 截图、17 字简介与提审清单），但**尚未注册华为开发者账号、尚未提交审核**；需你本人实名并提交。**华为个人开发者对外展示为本人实名**，当前 App/隐私页仍写 cmy；若实名不是 cmy，需先改 App、隐私政策、官网并重新出包/更新截图，不能直接沿用现有 APK。本路线只覆盖仍兼容 Android 的华为设备，**纯血鸿蒙 5 及以上（HarmonyOS NEXT）不运行 APK**，需另做鸿蒙原生版；普通应用软著当前非强制、纯单机可免 APP 备案，最终以华为后台审核为准。
+- **真实设备**：v1.2.0 自动化验收仍在 Android 16 模拟器完成（物理精度基线见 v1.0.0 报告）；没有在真实华为/小米手机 + 实物的组合上验证，首次提交前建议实机复核首启同意、隐私页、校准与 A/B 标线。
 
 ## 许可与使用
 

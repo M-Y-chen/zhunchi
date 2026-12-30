@@ -1,0 +1,25 @@
+{
+  "name": "准尺 · 屏幕直尺",
+  "short_name": "准尺",
+  "description": "可校准、离线、无广告的 Android 屏幕直尺。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0A0B09",
+  "theme_color": "#0A0B09",
+  "icons": [
+    {
+      "src": "assets/img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

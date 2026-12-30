@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="准尺">
+  <rect x="2" y="2" width="60" height="60" rx="17" fill="#E4572E"/>
+  <g fill="none" stroke="#FCF8F0" stroke-linecap="round">
+    <path d="M15 24.6H49" stroke-width="3.8"/>
+    <path d="M15 24.6V38.4M20.65 24.6V32M26.35 24.6V35.2M32 24.6V30.1M37.65 24.6V35.2M43.35 24.6V32M49 24.6V38.4" stroke-width="3.1"/>
+  </g>
+  <circle cx="49" cy="16.8" r="2.5" fill="#FCF8F0" fill-opacity="0.92"/>
+</svg>

@@ -20,6 +20,12 @@ Thumbs.db
 tools/qa/artifacts/
 *.log
 
+# Local web QA tooling and captured reference material (not part of the site)
+tools/webqa/
+tools/refsite/
+node_modules/
+site/_site/
+
 # Signing material
 keystore.properties
 *.jks

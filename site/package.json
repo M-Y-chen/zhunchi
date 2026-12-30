@@ -1,0 +1,11 @@
+{
+  "name": "zhunchi-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Static product site for 准尺 (Zhunchi), the calibratable Android screen ruler.",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "serve": "node serve.mjs"
+  }
+}

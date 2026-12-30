@@ -38,6 +38,31 @@ adb install -r dist/zhunchi-1.0.0.apk
 
 > **签名说明**：`dist/` 中的 APK 用本机 Android 调试证书签名，适合直接侧载体验与自用，不是应用商店发布签名。要发布到应用商店或长期维护升级，请按[配置自己的发布签名](#配置自己的发布签名)生成并保管自己的 keystore。应用商店上架时还需自行创建开发者账号、隐私政策与商品资料。
 
+## 产品网页（官网）
+
+仓库里另附一套可直接部署的产品官网，位于 [`site/`](site/)：参考了 [m-y-chen.github.io](https://m-y-chen.github.io/) 的产品主页结构（固定导航、Hero、数据条、功能、实拍截图、下载与校验、隐私、FAQ），但使用准尺自己的深墨 + 朱砂橙 + 暖纸视觉，并额外加入了一个**可以真正校准和切换单位的网页版直尺**。
+
+![准尺官网桌面端](docs/screenshots/website-desktop.png)
+
+- **中 / EN 双语**：默认中文，右上角切换英文；`?lang=en` 可直接分享英文页面。
+- **在线试尺**：Canvas 绘制；cm / mm / in / ft / mil；支持银行卡长边/短边与直尺 3 / 5 / 10 cm 参照，可拖动橙色端点、滑块、±1 px 微调，保存到浏览器 `localStorage`，并能在缩放或 DPR 变化后提示重新校准。
+- **真实截图与灯箱**：8 张测试构建实拍；筛选、灯箱放大、键盘操作、切换语言时同步翻译。
+- **下载与校验**：站内自带同一份 `zhunchi-1.0.0.apk`，SHA-256 复制、Windows / macOS / Linux 校验方法、调试签名与未知来源说明。
+- **隐私承诺一致**：本站不加载分析、广告、第三方字体或 CDN；文案明确区分「无网络权限 / 无用户权限」与唯一一条 AndroidX 签名级内部权限。
+- **部署就绪**：自带 [`.github/workflows/pages.yml`](.github/workflows/pages.yml)，推送到 GitHub 后在 Pages 选择 GitHub Actions 即可发布；也支持直接预览或复制到个人站根目录。
+
+本地预览：
+
+```powershell
+cd site
+node serve.mjs          # http://127.0.0.1:4173/
+npm test                # 19 个站点测试
+```
+
+截图与说明：[官网桌面端](docs/screenshots/website-desktop.png) · [在线试尺](docs/screenshots/website-demo.png) · [手机端](docs/screenshots/website-mobile.png) · 详细说明见 [`site/README.md`](site/README.md) 与 [`docs/WEBSITE_QA.md`](docs/WEBSITE_QA.md)。
+
+> 官网页面已通过浏览器自动化 78 项检查、axe-core 无障碍扫描 0 违规；发布步骤、OG/canonical 注意事项与 APK 版本更新方法见 [`site/README.md`](site/README.md)。当前仓库没有配置 Git 远程地址，因此没有直接执行 GitHub Pages 发布。
+
 ## 怎么用
 
 ### 1. 先校准
@@ -238,6 +263,8 @@ app/src/main/java/com/zhunchi/ruler/
     └── theme/                   # 配色与纸张背景
 app/src/test/java/...            # 52 个 JUnit 测试
 tools/qa/                        # 模拟器 + adb QA 脚本、报告、截图/XML 产物
+site/                            # 可部署的产品官网（静态 HTML/CSS/JS + 网页版直尺 + 内置 APK）
+.github/workflows/pages.yml      # GitHub Pages 自动部署工作流
 dist/zhunchi-1.0.0.apk           # 可安装的 release APK
 docs/                            # 截图与 QA 报告
 ```

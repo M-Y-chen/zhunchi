@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; manifest-src 'self'">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0A0B09">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="index, follow">
+
+  <title>准尺 — 可校准的离线 Android 屏幕直尺</title>
+  <meta name="description" content="准尺是一把离线、无广告的 Android 屏幕直尺：用银行卡或真实直尺校准，按物理像素绘制，可切换厘米、毫米、英寸、英尺、密尔。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="准尺 Zhunchi">
+  <meta property="og:title" content="准尺 — 可校准的离线 Android 屏幕直尺">
+  <meta property="og:description" content="准尺是一把离线、无广告的 Android 屏幕直尺：用银行卡或真实直尺校准，按物理像素绘制，可切换厘米、毫米、英寸、英尺、密尔。">
+  <meta property="og:image" content="assets/img/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="准尺产品主页：每一格，都算数。">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="准尺 — 可校准的离线 Android 屏幕直尺">
+  <meta name="twitter:description" content="用银行卡或真实直尺校准，按物理像素绘制。离线、无广告。">
+  <meta name="twitter:image" content="assets/img/og-cover.jpg">
+
+  <link rel="icon" href="assets/img/mark.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preload" as="image" href="assets/img/screens/ruler-calibrated.webp" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">跳到主要内容</a>
+
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5 10-11"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M20 15v5h-5"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.8"/><circle cx="12" cy="12" r="1.8"/><path d="M12 2.6v3M12 18.4v3M2.6 12h3M18.4 12h3"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></symbol>
+    <symbol id="i-pixels" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5M9 9h6v6H9z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></symbol>
+    <symbol id="i-flip" viewBox="0 0 24 24"><path d="M12 3v18M7.5 7L3 12l4.5 5M16.5 7L21 12l-4.5 5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.2 8.2-7 10-3.8-1.8-7-5-7-10V6l7-3z"/><path d="M9 12l2.2 2.2L15.2 10"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-ruler" viewBox="0 0 24 24"><path d="M3.5 8.5h17v7h-17z"/><path d="M7.5 8.5v3M11.5 8.5v3.8M15.5 8.5v3M19 8.5v3.8"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="M12 11v5.5"/><path d="M12 7.6v.4"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-grip" viewBox="0 0 24 24"><path d="M8 8h8M8 12h8M8 16h8"/></symbol>
+  </svg>
+
+  <header class="site-header" id="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="#top">
+        <img class="brand__mark" src="assets/img/mark.svg" width="38" height="38" alt="">
+        <span class="brand__text">
+          <span class="brand__name">准尺</span>
+          <span class="brand__sub" data-i18n="brand.badge">离线 · 无广告</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航" data-i18n-aria-label="a11y.primaryNav">
+        <a href="#features" data-i18n="nav.features">功能</a>
+        <a href="#demo" data-i18n="nav.demo">在线试尺</a>
+        <a href="#gallery" data-i18n="nav.gallery">界面</a>
+        <a href="#download" data-i18n="nav.download">下载</a>
+        <a href="#privacy" data-i18n="nav.privacy">隐私</a>
+        <a href="#faq" data-i18n="nav.faq">常见问题</a>
+      </nav>
+      <div class="site-header__actions">
+        <div class="lang-switch" role="group" aria-label="语言" data-i18n-aria-label="nav.langGroup">
+          <button type="button" class="lang-btn is-active" data-lang-btn="zh" aria-pressed="true">中文</button>
+          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+        </div>
+        <a class="btn btn--accent btn--sm header-cta" href="#download">
+          <svg class="icon"><use href="#i-download"/></svg><span data-i18n="nav.downloadCta">下载 APK</span>
+        </a>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="打开菜单" aria-controls="mobile-menu" aria-expanded="false" data-i18n-aria-label="nav.menuOpen">
+          <svg class="icon"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <nav class="container mobile-menu__inner" aria-label="移动端导航" data-i18n-aria-label="a11y.primaryNav">
+        <a href="#features" data-i18n="nav.features">功能</a>
+        <a href="#demo" data-i18n="nav.demo">在线试尺</a>
+        <a href="#gallery" data-i18n="nav.gallery">界面</a>
+        <a href="#download" data-i18n="nav.download">下载</a>
+        <a href="#privacy" data-i18n="nav.privacy">隐私</a>
+        <a href="#faq" data-i18n="nav.faq">常见问题</a>
+        <div class="mobile-menu__foot">
+          <div class="lang-switch" role="group" aria-label="语言" data-i18n-aria-label="nav.langGroup">
+            <button type="button" class="lang-btn is-active" data-lang-btn="zh" aria-pressed="true">中文</button>
+            <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+          </div>
+          <a class="btn btn--accent" href="#download">
+            <svg class="icon"><use href="#i-download"/></svg><span data-i18n="nav.downloadCta">下载 APK</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============================== Hero ============================== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow"><span class="eyebrow__dot"></span><span data-i18n="hero.eyebrow">ANDROID 屏幕直尺 · 实物校准</span></p>
+          <h1 class="hero__title" id="hero-title">
+            <span data-i18n="hero.title1">每一格，</span><br>
+            <span data-i18n="hero.title2">都</span><span class="hero__accent" data-i18n="hero.titleAccent">算数</span><span data-i18n="hero.titlePunct">。</span>
+          </h1>
+          <p class="hero__lead" data-i18n="hero.lead">准尺是一把真正可校准的屏幕直尺。用银行卡或真实直尺，约 20 秒得到这台设备专属的 px/mm；离线、无广告、不追踪，打开就是一把尺。</p>
+          <div class="hero__actions">
+            <a class="btn btn--accent btn--lg" href="download/zhunchi-1.0.0.apk" download>
+              <svg class="icon"><use href="#i-download"/></svg><span data-i18n="hero.ctaDownload">下载 Android APK</span>
+            </a>
+            <a class="btn btn--ghost btn--lg" href="#demo">
+              <svg class="icon"><use href="#i-ruler"/></svg><span data-i18n="hero.ctaDemo">在线试尺</span>
+            </a>
+          </div>
+          <a class="textlink hero__gallery-link" href="#gallery">
+            <span data-i18n="hero.ctaGallery">查看真实界面</span><svg class="icon"><use href="#i-arrow-down"/></svg>
+          </a>
+          <ul class="hero__meta">
+            <li><svg class="icon"><use href="#i-phone"/></svg><span data-i18n="hero.metaAndroid">Android 8.0+</span></li>
+            <li><span data-i18n="hero.metaSize">约 1.03 MB</span></li>
+            <li><svg class="icon"><use href="#i-shield"/></svg><span data-i18n="hero.metaPrivacy">无广告 · 无网络权限</span></li>
+          </ul>
+          <p class="hero__version" data-i18n="hero.versionNote">当前版本 v1.0.0 · 校验值见下载区</p>
+        </div>
+
+        <div class="hero__visual">
+          <div class="hero__glow" aria-hidden="true"></div>
+          <div class="phone phone--back">
+            <img src="assets/img/screens/calibration.webp" width="1080" height="2400" alt="准尺 App 的实物校准界面" data-i18n-alt="hero.phoneAltCal" decoding="async">
+          </div>
+          <div class="phone phone--front">
+            <img src="assets/img/screens/ruler-calibrated.webp" width="1080" height="2400" alt="已校准的准尺 App 厘米直尺竖屏界面" data-i18n-alt="hero.phoneAltRuler" fetchpriority="high" decoding="async">
+          </div>
+          <div class="float-chip">
+            <span class="status-dot status-dot--green"></span><span data-i18n="hero.badgeCalibrated">已校准 · 16.735 px/mm</span>
+          </div>
+          <div class="float-card">
+            <span class="float-card__icon"><svg class="icon"><use href="#i-shield"/></svg></span>
+            <span class="float-card__text">
+              <strong data-i18n="hero.badgeOfflineTitle">离线运行</strong>
+              <small data-i18n="hero.badgeOfflineText">无广告 · 无追踪脚本</small>
+            </span>
+          </div>
+          <p class="hero__caption"><span class="caption-dot"></span><span data-i18n="hero.visualCaption">真实界面实拍 · 厘米直尺，已校准 16.735 px/mm</span></p>
+        </div>
+      </div>
+      <div class="hero__ticks" aria-hidden="true"></div>
+    </section>
+
+    <!-- ============================== Stats ============================== -->
+    <section class="stats" aria-label="准尺关键数据" data-i18n-aria-label="stats.aria">
+      <div class="container stats__grid">
+        <div class="stat"><strong>5</strong><span data-i18n="stats.unitsLabel">种单位，从厘米到密尔</span></div>
+        <div class="stat"><strong>52</strong><span data-i18n="stats.testsLabel">个单元测试，全部通过</span></div>
+        <div class="stat"><strong>0</strong><span data-i18n="stats.adsLabel">广告、统计或追踪脚本</span></div>
+        <div class="stat"><strong>0</strong><span data-i18n="stats.netLabel">网络权限：App 与本站都没有</span></div>
+      </div>
+    </section>
+
+    <!-- ============================== Features ============================== -->
+    <section class="section features" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow"><span class="eyebrow__dot"></span><span data-i18n="features.eyebrow">01 — 功能一览</span></p>
+          <h2 id="features-title" data-i18n="features.title">一把尺，先把「准」做好。</h2>
+          <p class="section-lead" data-i18n="features.lead">没有广告位、没有账号、没有推荐流。准尺把所有注意力，都留给刻度本身。</p>
+        </header>
+
+        <div class="feature-grid">
+          <article class="feature feature--wide feature--cal">
+            <div class="feature__copy">
+              <span class="tag"><svg class="icon"><use href="#i-card"/></svg><span data-i18n="feat.accuracy.tag">实物校准</span></span>
+              <h3 data-i18n="feat.accuracy.title">实物校准，而不是相信系统 DPI</h3>
+              <p data-i18n="feat.accuracy.body">很多手机上报的 DPI 只是估算。用银行卡或真实直尺对照两条标线，约 20 秒得到这台设备专属的 px/mm；换屏、改分辨率后会自动要求重新校准。</p>
+              <ul class="chips">
+                <li data-i18n="feat.accuracy.chip1">银行卡长边</li>
+                <li data-i18n="feat.accuracy.chip2">银行卡短边</li>
+                <li data-i18n="feat.accuracy.chip3">直尺 5 cm / 10 cm</li>
+                <li data-i18n="feat.accuracy.chip4">1 px 微调</li>
+              </ul>
+            </div>
+            <div class="cal-diagram" role="img" aria-label="校准标线示意：两条标线之间为 85.60 mm，橙色端点可拖动。" data-i18n-aria-label="feat.accuracy.aria">
+              <div class="cal-diagram__stage">
+                <span class="cal-diagram__band" aria-hidden="true"></span>
+                <span class="cal-diagram__cap cal-diagram__cap--start" aria-hidden="true"></span>
+                <span class="cal-diagram__cap cal-diagram__cap--end" aria-hidden="true"></span>
+                <span class="cal-diagram__handle" aria-hidden="true"><svg class="icon"><use href="#i-grip"/></svg></span>
+                <span class="cal-diagram__pill" data-i18n="feat.accuracy.diagramRef">银行卡 / 身份证长边 · 85.60 mm</span>
+              </div>
+              <p class="cal-diagram__caption"><span class="caption-dot"></span><span data-i18n="feat.accuracy.diagramCaption">拖动橙色端点，直到与实物边缘重合</span></p>
+            </div>
+          </article>
+
+          <article class="feature feature--wide feature--pixel">
+            <div class="feature__copy">
+              <span class="tag"><svg class="icon"><use href="#i-pixels"/></svg><span data-i18n="feat.pixel.tag">物理像素</span></span>
+              <h3 data-i18n="feat.pixel.title">每一格，都由物理像素算出来</h3>
+              <p data-i18n="feat.pixel.body">刻度位置只由毫米偏移 × 校准后的 px/mm 决定，不经过 dp、系统密度或字体缩放。1 cm 就是 10 mm 对应的像素数，写死在这条公式里。</p>
+            </div>
+            <div class="formula">
+              <div class="formula__head"><span data-i18n="feat.pixel.formulaCaption">绘制公式</span><span class="formula__tag">CSS px</span></div>
+              <code class="formula__code"><span class="formula__var">positionPx</span> = <span class="formula__var">offsetMm</span> × <span class="formula__var">pxPerMm</span></code>
+              <p class="formula__example" data-i18n="feat.pixel.example">示例：16.735 px/mm → 1 cm = 167.35 px</p>
+              <div class="formula__ticks" aria-hidden="true"></div>
+            </div>
+          </article>
+
+          <article class="feature">
+            <span class="feature__icon"><svg class="icon"><use href="#i-layers"/></svg></span>
+            <h3 data-i18n="feat.units.title">五种单位，各有完整分度</h3>
+            <p data-i18n="feat.units.body">厘米、毫米、英寸、英尺、密尔。英寸细分到 1/16，密尔细分到 10 mil——不是把同一个刻度换个标签，而是各自完整的刻度系统。</p>
+            <p class="feature__meta" data-i18n="feat.units.caption">厘米 · 毫米 · 英寸 · 英尺 · 密尔</p>
+          </article>
+          <article class="feature">
+            <span class="feature__icon"><svg class="icon"><use href="#i-rotate"/></svg></span>
+            <h3 data-i18n="feat.layout.title">横屏、竖屏，都顺手</h3>
+            <p data-i18n="feat.layout.body">竖屏沿左侧纵向展开，横屏沿顶部横向展开。旋转手机自动切换，量程跟着长边展开。</p>
+          </article>
+          <article class="feature">
+            <span class="feature__icon"><svg class="icon"><use href="#i-flip"/></svg></span>
+            <h3 data-i18n="feat.flip.title">零点，可以翻到另一端</h3>
+            <p data-i18n="feat.flip.body">从右端或底端开始量，不必挪动物体；橙色 0 线始终是唯一基准。</p>
+          </article>
+          <article class="feature">
+            <span class="feature__icon"><svg class="icon"><use href="#i-shield"/></svg></span>
+            <h3 data-i18n="feat.privacy.title">离线、无广告、无追踪</h3>
+            <p data-i18n="feat.privacy.body">不申请用户权限，不声明网络权限；没有广告 SDK、统计 SDK 或账号系统。校准与偏好只留在本机。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== Steps ============================== -->
+    <section class="section steps" aria-labelledby="steps-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow"><span class="eyebrow__dot"></span><span data-i18n="steps.eyebrow">02 — 三步校准</span></p>
+          <h2 id="steps-title" data-i18n="steps.title">20 秒，让屏幕成为你的尺。</h2>
+          <p class="section-lead" data-i18n="steps.lead">不需要说明书。第一次打开跟着引导，之后随时可以重新校准。</p>
+        </header>
+        <div class="steps__grid">
+          <article class="step">
+            <span class="step__num">01</span>
+            <h3 data-i18n="steps.step1Title">对齐实物</h3>
+            <p data-i18n="steps.step1Body">选银行卡长边、短边，或直尺 5 cm / 10 cm；把它贴齐屏幕上的两条标线。</p>
+          </article>
+          <article class="step">
+            <span class="step__num">02</span>
+            <h3 data-i18n="steps.step2Title">拖动端点</h3>
+            <p data-i18n="steps.step2Body">拖动橙色把手，或用 ±1 px 微调，直到橙色端点与实物边缘重合。</p>
+          </article>
+          <article class="step">
+            <span class="step__num">03</span>
+            <h3 data-i18n="steps.step3Title">保存，开始量</h3>
+            <p data-i18n="steps.step3Body">校准只保存在本机。把物体边缘对齐橙色 0 线，读另一端落在哪一格。</p>
+          </article>
+        </div>
+        <div class="steps__try">
+          <span data-i18n="steps.tryHint">想先感受一下？下面的网页版使用同一套校准流程。</span>
+          <a class="textlink" href="#demo"><span data-i18n="nav.demo">在线试尺</span><svg class="icon"><use href="#i-arrow-down"/></svg></a>
+        </div>
+        <figure class="landscape-frame">
+          <img src="assets/img/screens/ruler-landscape.webp" width="2400" height="1080" alt="准尺横屏直尺界面，已校准，显示 0 到 13 厘米刻度" data-i18n-alt="steps.landscapeAlt" loading="lazy" decoding="async">
+          <figcaption><span class="caption-dot"></span><span data-i18n="steps.landscapeCaption">横屏厘米直尺 · 已校准 16.735 px/mm · 实测可读 0–13 cm</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============================== Browser ruler demo ============================== -->
+    <section class="section demo" id="demo" aria-labelledby="demo-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow"><span class="eyebrow__dot"></span><span data-i18n="demo.eyebrow">03 — 在线试尺</span></p>
+          <h2 id="demo-title" data-i18n="demo.title">先别装，直接在浏览器里量一格。</h2>
+          <p class="section-lead" data-i18n="demo.lead">这是准尺的网页版：同一套刻度规则，同样的实物校准。浏览器读不到真实屏幕 DPI，所以请先校准；校准结果只保存在这个浏览器里。</p>
+        </header>
+
+        <div class="ruler-card" id="ruler-demo" role="group" aria-label="准尺在线网页直尺" data-i18n-aria-label="demo.panelAria">
+          <div class="ruler-paper">
+            <canvas id="ruler-canvas" class="ruler-canvas" role="img" tabindex="0" aria-label="厘米直尺，零点在左侧，尚未校准。">你的浏览器需要支持 Canvas 才能使用在线直尺。</canvas>
+          </div>
+
+          <div class="ruler-controls">
+            <div class="ruler-mode" id="ruler-normal">
+              <div class="ruler-toolbar">
+                <div class="seg" id="ruler-units" role="radiogroup" aria-label="选择单位" data-i18n-aria-label="demo.unitsAria">
+                  <button type="button" class="seg__btn is-active" role="radio" aria-checked="true" data-unit="cm" tabindex="0" aria-label="厘米" data-i18n-aria-label="demo.unit.cm">cm</button>
+                  <button type="button" class="seg__btn" role="radio" aria-checked="false" data-unit="mm" tabindex="-1" aria-label="毫米" data-i18n-aria-label="demo.unit.mm">mm</button>
+                  <button type="button" class="seg__btn" role="radio" aria-checked="false" data-unit="in" tabindex="-1" aria-label="英寸" data-i18n-aria-label="demo.unit.in">in</button>
+                  <button type="button" class="seg__btn" role="radio" aria-checked="false" data-unit="ft" tabindex="-1" aria-label="英尺" data-i18n-aria-label="demo.unit.ft">ft</button>
+                  <button type="button" class="seg__btn" role="radio" aria-checked="false" data-unit="mil" tabindex="-1" aria-label="密尔" data-i18n-aria-label="demo.unit.mil">mil</button>
+                </div>
+                <div class="ruler-tools">
+                  <button type="button" class="icon-btn" id="ruler-flip" aria-label="翻转零点">
+                    <svg class="icon"><use href="#i-flip"/></svg>
+                  </button>
+                  <button type="button" class="btn btn--accent btn--sm" id="ruler-calibrate">
+                    <svg class="icon"><use href="#i-target"/></svg><span data-cal-label>校准刻度</span>
+                  </button>
+                </div>
+              </div>
+              <div class="ruler-statusrow">
+                <div class="ruler-status" id="ruler-status" data-state="uncalibrated">
+                  <span class="status-dot"></span><span id="ruler-status-text">系统估算，尚未校准</span>
+                </div>
+                <button type="button" class="textlink textlink--small" id="ruler-clear" hidden>
+                  <span data-i18n="demo.clear">清除校准</span>
+                </button>
+              </div>
+              <p class="ruler-hint"><svg class="icon"><use href="#i-info"/></svg><span data-i18n="demo.hint">浏览器无法读取真实 DPI。请用实物校准，并保持 100% 缩放。</span></p>
+            </div>
+
+            <div class="ruler-mode ruler-mode--cal" id="ruler-cal" hidden>
+              <div class="cal-head">
+                <span class="tag"><svg class="icon"><use href="#i-target"/></svg><span data-i18n="demo.cal.heading">校准刻度</span></span>
+                <p class="cal-instruction" id="cal-instruction">把银行卡或身份证的长边贴齐两条标线，拖动橙色端点或用滑块微调。</p>
+              </div>
+              <div class="cal-refs" id="cal-refs" role="radiogroup" aria-label="选择参照物" data-i18n-aria-label="demo.cal.refGroupAria">
+                <button type="button" class="refbtn" role="radio" aria-checked="false" data-ref="card-long">
+                  <span data-i18n="demo.ref.cardLong">银行卡长边</span><span class="refbtn__note" data-ref-note hidden></span>
+                </button>
+                <button type="button" class="refbtn" role="radio" aria-checked="false" data-ref="card-short">
+                  <span data-i18n="demo.ref.cardShort">银行卡短边</span><span class="refbtn__note" data-ref-note hidden></span>
+                </button>
+                <button type="button" class="refbtn" role="radio" aria-checked="false" data-ref="ruler-10">
+                  <span data-i18n="demo.ref.ruler10">直尺 10 cm</span><span class="refbtn__note" data-ref-note hidden></span>
+                </button>
+                <button type="button" class="refbtn" role="radio" aria-checked="false" data-ref="ruler-5">
+                  <span data-i18n="demo.ref.ruler5">直尺 5 cm</span><span class="refbtn__note" data-ref-note hidden></span>
+                </button>
+                <button type="button" class="refbtn" role="radio" aria-checked="false" data-ref="ruler-3">
+                  <span data-i18n="demo.ref.ruler3">直尺 3 cm</span><span class="refbtn__note" data-ref-note hidden></span>
+                </button>
+              </div>
+              <div class="cal-readoutrow">
+                <span class="cal-readout" id="cal-readout">85.60 mm · 3.780 px/mm</span>
+              </div>
+              <input class="cal-range" id="cal-range" type="range" min="0" max="100" value="50" step="1" aria-label="参照标线长度，单位像素" data-i18n-aria-label="demo.cal.rangeAria">
+              <div class="cal-actions">
+                <div class="stepper">
+                  <button type="button" class="icon-btn icon-btn--sm" id="cal-minus" aria-label="缩短标线 1 像素" data-i18n-aria-label="demo.cal.minus">
+                    <svg class="icon"><use href="#i-minus"/></svg>
+                  </button>
+                  <span class="stepper__label" data-i18n="demo.cal.fineTune">微调 1 px</span>
+                  <button type="button" class="icon-btn icon-btn--sm" id="cal-plus" aria-label="伸长标线 1 像素" data-i18n-aria-label="demo.cal.plus">
+                    <svg class="icon"><use href="#i-plus"/></svg>
+                  </button>
+                </div>
+                <div class="cal-actions__right">
+                  <button type="button" class="btn btn--ghost btn--sm" id="cal-cancel"><span data-i18n="demo.cal.cancel">取消</span></button>
+                  <button type="button" class="btn btn--accent btn--sm" id="cal-save">
+                    <svg class="icon"><use href="#i-check"/></svg><span data-i18n="demo.cal.save">保存校准</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="ruler-note" data-i18n="demo.note">网页版用于体验；完整 App 按物理屏幕像素绘制，支持横竖屏与零点翻转。</p>
+          <span class="sr-only" id="ruler-live" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== Gallery ============================== -->
+    <section class="section gallery" id="gallery" aria-labelledby="gallery-title">
+      <div class="container">
+        <header class="section-head section-head--row">
+          <div>
+            <p class="eyebrow"><span class="eyebrow__dot"></span><span data-i18n="gallery.eyebrow">04 — 界面预览</span></p>
+            <h2 id="gallery-title" data-i18n="gallery.title">真实界面，不是概念图。</h2>
+            <p class="section-lead" data-i18n="gallery.lead">全部来自测试构建的实拍截图。浅色纸面、深色墨线、单一橙色信号，是准尺的全部装饰。</p>
+          </div>
+          <div class="filters" role="group" aria-label="筛选截图" data-i18n-aria-label="gallery.filterAria">
+            <button type="button" class="filter is-active" data-filter="all" aria-pressed="true" data-i18n="gallery.filterAll">全部</button>
+            <button type="button" class="filter" data-filter="ruler" aria-pressed="false" data-i18n="gallery.filterRuler">直尺</button>
+            <button type="button" class="filter" data-filter="calibration" aria-pressed="false" data-i18n="gallery.filterCalibration">校准</button>
+            <button type="button" class="filter" data-filter="units" aria-pressed="false" data-i18n="gallery.filterUnits">单位</button>
+            <button type="button" class="filter" data-filter="app" aria-pressed="false" data-i18n="gallery.filterApp">关于</button>
+          </div>
+        </header>
+
+        <div class="gallery-grid">
+          <article class="shot" data-category="ruler">
+            <button type="button" class="shot__open">
+              <img src="assets/img/screens/ruler-calibrated.webp" width="1080" height="2400" alt="" loading="lazy" decoding="async">
+              <span class="shot__overlay" aria-hidden="true"><svg class="icon"><use href="#i-expand"/></svg></span>
+              <span class="shot__caption" data-i18n="gallery.cap2">已校准 · 厘米直尺（竖屏）</span>
+            </button>
+          </article>
+          <article class="shot" data-category="calibration">
+            <button type="button" class="shot__open">
+              <img src="assets/img/screens/calibration.webp" width="1080" height="2400" alt="" loading="lazy" decoding="async">
+              <span class="shot__overlay" aria-hidden="true"><svg class="icon"><use href="#i-expand"/></svg></span>
+              <span class="shot__caption" data-i18n="gallery.cap4">实物校准 · 银行卡长边 85.60 mm</span>
+            </button>
+          </article>
+          <article class="shot" data-category="units">
+            <button type="button" class="shot__open">
+              <img src="assets/img/screens/unit-mil.webp" width="1080" height="2400" alt="" loading="lazy" decoding="async">
+              <span class="shot__overlay" aria-hidden="true"><svg class="icon"><use href="#i-expand"/></svg></span>
+              <span class="shot__caption" data-i18n="gallery.cap5">密尔 · 10 mil 最小分度</span>
+            </button>
+          </article>
+          <article class="shot" data-category="ruler">
+            <button type="button" class="shot__open">
+              <img src="assets/img/screens/first-run.webp" width="1080" height="2400" alt="" loading="lazy" decoding="async">
+              <span class="shot__overlay" aria-hidden="true"><svg class="icon"><use href="#i-expand"/></svg></span>
+              <span class="shot__caption" data-i18n="gallery.cap1">首次打开 · 先校准，再测量</span>
+            </button>
+          </article>
+          <article class="shot" data-category="units">
+            <button type="button" class="shot__open">
+              <img src="assets/img/screens/unit-inch.webp" width="1080" height="2400" alt="" loading="lazy" decoding="async">
+              <span class="shot__overlay" aria-hidden="true"><svg class="icon"><use href="#i-expand"/></svg></span>
+              <span class="shot__caption" data-i18n="gallery.cap6">英寸 · 1/16 分度</span>
+            </button>
+          </article>
+          <article class="shot" data-category="ruler">
+            <button type="button" class="shot__open">
+              <img src="assets/img/screens/flipped.webp" width="1080" height="2400" alt="" loading="lazy" decoding="async">
+              <span class="shot__overlay" aria-hidden="true"><svg class="icon"><use href="#i-expand"/></svg></span>
+              <span class="shot__caption" data-i18n="gallery.cap3">翻转零点 · 从底部起量</span>
+            </button>
+          </article>
+          <article class="shot" data-category="units">
+            <button type="button" class="shot__open">
+              <img src="assets/img/screens/unit-foot.webp" width="1080" height="2400" alt="" loading="lazy" decoding="async">
+              <span class="shot__overlay" aria-hidden="true"><svg class="icon"><use href="#i-expand"/></svg></span>
+              <span class="shot__caption" data-i18n="gallery.cap7">英尺 · 十进制刻度</span>
+            </button>
+          </article>
+          <article class="shot" data-category="app">
+            <button type="button" class="shot__open">
+              <img src="assets/img/screens/about.webp" width="1080" height="2400" alt="" loading="lazy" decoding="async">
+              <span class="shot__overlay" aria-hidden="true"><svg class="icon"><use href="#i-expand"/></svg></span>
+              <span class="shot__caption" data-i18n="gallery.cap8">关于 · 当前校准与隐私说明</span>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== Download ============================== -->
+    <section class="section download" id="download" aria-labelledby="download-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow"><span class="eyebrow__dot"></span><span data-i18n="download.eyebrow">05 — 下载</span></p>
+          <h2 id="download-title" data-i18n="download.title">一个 APK，装下所有刻度。</h2>
+          <p class="section-lead" data-i18n="download.lead">约 1 MB，不需要账号，也不会向你推送任何东西。</p>
+        </header>
+
+        <div class="download-grid">
+          <article class="download-card">
+            <div class="download-card__top">
+              <span class="tag tag--accent"><svg class="icon"><use href="#i-phone"/></svg><span data-i18n="download.cardLabel">Android APK</span></span>
+              <span class="download-card__version">v1.0.0</span>
+            </div>
+            <div class="download-card__main">
+              <span class="download-card__icon"><img src="assets/img/mark.svg" width="56" height="56" alt=""></span>
+              <div>
+                <h3 data-i18n="download.appName">准尺 · 屏幕直尺</h3>
+                <p class="download-card__file"><code>zhunchi-1.0.0.apk</code></p>
+              </div>
+            </div>
+            <dl class="download-specs">
+              <div><dt data-i18n="download.versionLabel">版本</dt><dd>1.0.0</dd></div>
+              <div><dt data-i18n="download.sizeLabel">大小</dt><dd data-i18n="download.size">约 1.03 MB（1,027,826 字节）</dd></div>
+              <div><dt data-i18n="download.requiresLabel">系统要求</dt><dd data-i18n="download.requires">Android 8.0+（minSdk 26）</dd></div>
+              <div><dt data-i18n="download.abiLabel">架构</dt><dd>arm64-v8a · armeabi-v7a · x86 · x86_64</dd></div>
+            </dl>
+            <a class="btn btn--accent btn--lg download-card__btn" href="download/zhunchi-1.0.0.apk" download>
+              <svg class="icon"><use href="#i-download"/></svg><span data-i18n="download.button">下载 Android APK</span>
+            </a>
+            <div class="sha">
+              <div class="sha__head">
+                <span data-i18n="download.shaLabel">SHA-256 校验值</span>
+                <button type="button" class="copybtn" data-copy="0FD3504CD77E71E74405D5BC2D006533F28F5C21C77D27FB3E507B42AE4EA675" aria-label="复制 SHA-256 校验值" data-i18n-aria-label="download.copyAria">
+                  <svg class="icon"><use href="#i-copy"/></svg><span data-copy-label data-i18n="download.copy">复制</span>
+                </button>
+              </div>
+              <code class="sha__value">0FD3504CD77E71E74405D5BC2D006533F28F5C21C77D27FB3E507B42AE4EA675</code>
+            </div>
+          </article>
+
+          <aside class="install-notes">
+            <h3 data-i18n="download.verifyTitle">安装前请知悉</h3>
+            <ul class="note-list">
+              <li>
+                <span class="note-icon"><svg class="icon"><use href="#i-info"/></svg></span>
+                <div>
+                  <strong data-i18n="download.signTitle">当前包使用调试证书签名</strong>
+                  <p data-i18n="download.signBody">它适合侧载自用与体验，可能提示「未知开发者」；若计划上架应用商店，请用自己的发布密钥重新签名。</p>
+                </div>
+              </li>
+              <li>
+                <span class="note-icon"><svg class="icon"><use href="#i-lock"/></svg></span>
+                <div>
+                  <strong data-i18n="download.sideloadTitle">需要允许安装未知来源</strong>
+                  <p data-i18n="download.sideloadBody">从浏览器或文件管理器安装 APK 时，需要临时允许「安装未知应用」。页面上的 APK 来自本站，下载后请先核对校验值。</p>
+                </div>
+              </li>
+            </ul>
+            <div class="verify-command">
+              <p data-i18n="download.verifyBody">核对下载文件的 SHA-256 是否与上方一致。Windows 可运行：</p>
+              <div class="cmd"><code>certutil -hashfile zhunchi-1.0.0.apk SHA256</code></div>
+              <p class="cmd-note" data-i18n="download.verifyBodyMac">macOS 使用 shasum -a 256 zhunchi-1.0.0.apk；Linux 使用 sha256sum zhunchi-1.0.0.apk。</p>
+            </div>
+          </aside>
+        </div>
+
+        <div class="download-foot">
+          <div>
+            <h4 data-i18n="download.readyTitle">装好之后</h4>
+            <p data-i18n="download.readyBody">第一次打开会引导你用银行卡或直尺校准。之后旋转手机即可在横竖屏之间切换，右上角的 ⓘ 里可以随时清除校准数据。</p>
+          </div>
+          <p class="download-source" data-i18n="download.sourceNote">源码、52 个单元测试、QA 报告与构建说明随仓库提供。本站与 App 都不含第三方追踪脚本。</p>
+        </div>
+        <span class="sr-only" id="copy-live" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <!-- ============================== Privacy ============================== -->
+    <section class="section privacy" id="privacy" aria-labelledby="privacy-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow"><span class="eyebrow__dot"></span><span data-i18n="privacy.eyebrow">06 — 隐私</span></p>
+          <h2 id="privacy-title" data-i18n="privacy.title">不靠承诺，靠没有东西可收集。</h2>
+          <p class="section-lead" data-i18n="privacy.lead">准尺没有账号系统、没有广告位、没有埋点。这个网页同样不加载分析、广告或第三方资源。</p>
+        </header>
+        <div class="privacy-grid">
+          <article class="privacy-card">
+            <span class="feature__icon"><svg class="icon"><use href="#i-shield"/></svg></span>
+            <h3 data-i18n="privacy.adsTitle">0 广告，0 追踪</h3>
+            <p data-i18n="privacy.adsBody">App 不包含广告、统计或崩溃上报 SDK；本站不加载第三方字体、分析脚本或追踪像素。</p>
+          </article>
+          <article class="privacy-card">
+            <span class="feature__icon"><svg class="icon"><use href="#i-lock"/></svg></span>
+            <h3 data-i18n="privacy.netTitle">无网络权限</h3>
+            <p data-i18n="privacy.netBody">App 的 Manifest 未声明 INTERNET，也没有任何用户权限；它不能、也不需要把数据发出去。网页只加载本站的 HTML、CSS、JS、图片和 APK。</p>
+          </article>
+          <article class="privacy-card">
+            <span class="feature__icon"><svg class="icon"><use href="#i-phone"/></svg></span>
+            <h3 data-i18n="privacy.localTitle">校准只存本机</h3>
+            <p data-i18n="privacy.localBody">App 把校准值和单位偏好存在私有 SharedPreferences 中，并关闭系统备份；网页版的校准只写入你自己的 localStorage。</p>
+          </article>
+          <article class="privacy-card">
+            <span class="feature__icon"><svg class="icon"><use href="#i-info"/></svg></span>
+            <h3 data-i18n="privacy.permTitle">唯一一条合并权限</h3>
+            <p data-i18n="privacy.permBody">APK 中会自动合并一条 AndroidX 的签名级内部权限，用于系统动态接收器的安全隔离。它不会向用户申请，也不涉及网络或数据收集。</p>
+            <code class="perm-code">DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</code>
+          </article>
+        </div>
+        <p class="privacy-footnote"><svg class="icon"><use href="#i-info"/></svg><span data-i18n="privacy.footnote">在 App 的右上角 ⓘ →「清除校准数据」可移除校准；清除本站的浏览器站点数据可移除网页版校准。</span></p>
+      </div>
+    </section>
+
+    <!-- ============================== FAQ ============================== -->
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <div class="container faq__grid">
+        <header class="section-head faq__head">
+          <p class="eyebrow"><span class="eyebrow__dot"></span><span data-i18n="faq.eyebrow">07 — 常见问题</span></p>
+          <h2 id="faq-title" data-i18n="faq.title">你可能想知道的事。</h2>
+          <p class="faq__updated" data-i18n="faq.updated">最后更新：2026-12-30</p>
+        </header>
+        <div class="faq__list">
+          <details class="faq__item" open>
+            <summary><span data-i18n="faq.q1">它真的准吗？</span><span class="faq__plus" aria-hidden="true"></span></summary>
+            <div class="faq__answer"><p data-i18n="faq.a1">校准后的刻度按物理像素绘制；在模拟器里做像素级校验，所有检查点的最大偏差是 0.42 px。但它仍是一把屏幕直尺：真实精度取决于参照物是否准确、手指对位、玻璃厚度与视差。正式用于精密测量前，请先校准，再用已知钢尺或卡片复核。</p></div>
+          </details>
+          <details class="faq__item">
+            <summary><span data-i18n="faq.q2">为什么要校准？系统 DPI 不准吗？</span><span class="faq__plus" aria-hidden="true"></span></summary>
+            <div class="faq__answer"><p data-i18n="faq.a2">很多手机上报的 DPI 只是厂商估算，有时就直接等于密度档位。准尺把它当作起点而非答案：没有用实物校准之前，界面会一直标记「系统估算」。校准后才显示「已校准」。</p></div>
+          </details>
+          <details class="faq__item">
+            <summary><span data-i18n="faq.q3">没有银行卡，也没有直尺怎么办？</span><span class="faq__plus" aria-hidden="true"></span></summary>
+            <div class="faq__answer"><p data-i18n="faq.a3">ISO/IEC 7810 ID-1 的银行卡、身份证、交通卡，长边都是 85.60 mm、短边 53.98 mm，任选一张即可；网页版还提供直尺 3 cm / 5 cm / 10 cm 参照。如果手边有真实直尺，通常参照越长，相对对位误差越小。</p></div>
+          </details>
+          <details class="faq__item">
+            <summary><span data-i18n="faq.q4">支持哪些单位？为什么英尺是十进制？</span><span class="faq__plus" aria-hidden="true"></span></summary>
+            <div class="faq__answer"><p data-i18n="faq.a4">支持厘米、毫米、英寸、英尺、密尔。英寸使用 1/16 分度；密尔是千分之一英寸（0.0254 mm），使用 10 mil 小格。英尺刻意做成十进制（0.1 ft 标注），并与英寸分开，避免把英尺读成 x' y"；想要英制分数细分，请直接用英寸。</p></div>
+          </details>
+          <details class="faq__item">
+            <summary><span data-i18n="faq.q5">离线能用吗？有广告吗？</span><span class="faq__plus" aria-hidden="true"></span></summary>
+            <div class="faq__answer"><p data-i18n="faq.a5">完全离线。没有广告、弹窗、推荐或账号登录，也不申请任何用户权限或网络权限。</p></div>
+          </details>
+          <details class="faq__item">
+            <summary><span data-i18n="faq.q6">校准数据存在哪里？换手机或换屏会怎样？</span><span class="faq__plus" aria-hidden="true"></span></summary>
+            <div class="faq__answer"><p data-i18n="faq.a6">只保存在当前设备的应用私有目录，不参与系统备份。校准与屏幕签名绑定：把应用移到内屏/外屏、改变分辨率或显示大小后，旧校准会自动失效并提示重新校准，不会悄悄沿用。</p></div>
+          </details>
+          <details class="faq__item">
+            <summary><span data-i18n="faq.q7">网页版和 App 有什么区别？</span><span class="faq__plus" aria-hidden="true"></span></summary>
+            <div class="faq__answer"><p data-i18n="faq.a7">刻度规则和校准算法相同，但网页版依赖浏览器的 CSS 像素、页面缩放和系统 DPI 映射，只适合体验与粗略测量；缩放变化后还需重新校准。App 直接按屏幕物理像素绘制，支持横竖屏、零点翻转，并经过模拟器端的完整流程测试。</p></div>
+          </details>
+          <details class="faq__item">
+            <summary><span data-i18n="faq.q8">怎么安装？为什么提示未知来源？</span><span class="faq__plus" aria-hidden="true"></span></summary>
+            <div class="faq__answer"><p data-i18n="faq.a8">下载 APK 后点击安装，按系统提示临时允许浏览器或文件管理器「安装未知应用」。当前包使用 Android 调试证书签名，所以可能还会提示未知开发者；请先核对 SHA-256。它适合侧载自用，不适合直接上架。</p></div>
+          </details>
+          <details class="faq__item">
+            <summary><span data-i18n="faq.q9">如何清除校准和偏好？</span><span class="faq__plus" aria-hidden="true"></span></summary>
+            <div class="faq__answer"><p data-i18n="faq.a9">App：右上角 ⓘ →「清除校准数据」。网页版：点击试尺区里的「清除校准」。清除浏览器的站点数据也会删除网页版校准；App 的偏好可以随卸载一起清除。</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== CTA ============================== -->
+    <section class="cta" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta__inner">
+          <div class="cta__copy">
+            <p class="cta__eyebrow"><span class="eyebrow__dot"></span><span data-i18n="cta.eyebrow">现在，把屏幕变成尺</span></p>
+            <h2 id="cta-title" data-i18n="cta.title">下一次测量，不用再翻抽屉。</h2>
+            <p data-i18n="cta.body">下载准尺，或者先在线试一格。约 1 MB，离线、无广告。</p>
+          </div>
+          <div class="cta__actions">
+            <a class="btn btn--ink btn--lg" href="download/zhunchi-1.0.0.apk" download>
+              <svg class="icon"><use href="#i-download"/></svg><span data-i18n="cta.download">下载 Android APK</span>
+            </a>
+            <a class="btn btn--outline-ink btn--lg" href="#demo">
+              <svg class="icon"><use href="#i-ruler"/></svg><span data-i18n="cta.demo">在线试尺</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="cta__ticks" aria-hidden="true"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a class="brand" href="#top">
+            <img class="brand__mark" src="assets/img/mark.svg" width="38" height="38" alt="">
+            <span class="brand__text"><span class="brand__name">准尺</span><span class="brand__sub">ZHUNCHI</span></span>
+          </a>
+          <p class="footer__tagline" data-i18n="footer.tagline">把手机屏幕，变成一把准确、克制的直尺。</p>
+          <p class="footer__note"><span class="status-dot status-dot--green"></span><span data-i18n="footer.note">这个网站没有分析、没有追踪、没有第三方脚本。</span></p>
+        </div>
+        <nav class="footer__cols" aria-label="页脚导航" data-i18n-aria-label="a11y.footerNav">
+          <div>
+            <h3 data-i18n="footer.explore">探索</h3>
+            <a href="#features" data-i18n="footer.linkFeatures">功能</a>
+            <a href="#demo" data-i18n="footer.linkDemo">在线试尺</a>
+            <a href="#gallery" data-i18n="footer.linkGallery">界面预览</a>
+            <a href="#privacy" data-i18n="footer.linkPrivacy">隐私</a>
+            <a href="#faq" data-i18n="footer.linkFaq">常见问题</a>
+          </div>
+          <div>
+            <h3 data-i18n="footer.downloadCol">下载</h3>
+            <a href="#download" data-i18n="footer.linkDownload">下载 APK</a>
+            <a href="#download" data-i18n="footer.linkChecksum">SHA-256 校验</a>
+            <a href="#download" data-i18n="footer.linkInstall">安装与签名</a>
+          </div>
+          <div>
+            <h3 data-i18n="footer.aboutCol">说明</h3>
+            <a href="#privacy" data-i18n="footer.linkPrivacy">隐私</a>
+            <a href="#faq" data-i18n="footer.linkAccuracy">精度边界</a>
+            <a href="#demo" data-i18n="footer.linkClear">清除校准</a>
+          </div>
+        </nav>
+      </div>
+      <div class="footer__bottom">
+        <p data-i18n="footer.rights">© 2026 准尺 · Zhunchi</p>
+        <p data-i18n="footer.version">v1.0.0 · 页面更新于 2026-12-30</p>
+        <a class="footer__toplink" href="#top"><span data-i18n="footer.linkTop">回到顶部</span><svg class="icon"><use href="#i-arrow-up"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-caption">
+    <div class="lightbox__frame">
+      <button type="button" class="lightbox__btn lightbox__close" id="lightbox-close" aria-label="关闭截图" data-i18n-aria-label="gallery.close">
+        <svg class="icon"><use href="#i-close"/></svg>
+      </button>
+      <button type="button" class="lightbox__btn lightbox__prev" id="lightbox-prev" aria-label="上一张" data-i18n-aria-label="gallery.prev">
+        <svg class="icon"><use href="#i-chevron-left"/></svg>
+      </button>
+      <img id="lightbox-img" src="assets/img/screens/ruler-calibrated.webp" alt="" width="1080" height="2400">
+      <button type="button" class="lightbox__btn lightbox__next" id="lightbox-next" aria-label="下一张" data-i18n-aria-label="gallery.next">
+        <svg class="icon"><use href="#i-chevron-right"/></svg>
+      </button>
+      <div class="lightbox__bar">
+        <span id="lightbox-caption"></span>
+        <span id="lightbox-count" class="lightbox__count"></span>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

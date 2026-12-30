@@ -29,7 +29,7 @@
 | APK 下载文件完整性（本地 + 线上） | 1,060,594 字节；ZIP；MIME 正确；SHA-256 与页面展示一致 |
 | 「无广告 / ad-free」及测试/QA 宣传清理 | 当前官网页脚/正文/截图/OG 中无「无广告」「单元测试」「全部通过」「测试构建」「站点测试」「QA 报告」「模拟器」等公开宣传表述（历史 QA 原始记录除外） |
 | 签名说明与包一致 | 官网说明为「个人正式发布密钥」；APK 证书 `CN=cmy`（非 debug）；旧调试签名版本提示先卸载。 |
-| GitHub Pages 自动部署 | run #5 全部步骤成功（`deploy` job success），部署提交 `846e032` |
+| GitHub Pages 自动部署 | run #6 全部步骤成功（`deploy` job success），部署提交 `658b902`（v1.2.0 首次部署为 run #5 / `846e032`） |
 | 线上地址 HTTPS 访问 | 200；HTTP 自动 301 跳转 HTTPS；首页、隐私页、CSS/JS/WebP/OG 图与 APK 全部 200 |
 
 > 浏览器 QA 依赖本机 Chrome 与 `puppeteer-core`，脚本放在 `tools/webqa/`（本地工具目录，不随仓库发布；`site/tests/` 中的 46 个测试无需浏览器和第三方依赖，可随时运行）。
@@ -117,10 +117,10 @@ v1.2.0 修复：隐私页品牌链接移除覆盖式 `aria-label`，让可见文
 ## 6. 线上部署验收（v1.2.0）
 
 - **仓库**：`M-Y-chen/zhunchi`（公开，默认分支 `main`），主页字段 `https://m-y-chen.github.io/zhunchi/`。
-- **部署提交**：`846e032`（`feat: add privacy consent, public policy and Xiaomi store package for v1.2.0`）。
-- **部署工作流**：<https://github.com/M-Y-chen/zhunchi/actions/runs/52689557532>（run #5；`Set up job`、`Checkout`、`Configure Pages`、`Assemble the static site`、`Upload Pages artifact`、`Deploy to GitHub Pages` 全部 success）。Pages 构建类型 `workflow`，`https_enforced=true`。
-- **首页**：`https://m-y-chen.github.io/zhunchi/` → HTTP 200，`text/html; charset=utf-8`，**56,202 字节**，`Last-Modified: Wed, 30 Dec 2026 05:48:48 GMT`；`http://` 自动 `301` 跳转 HTTPS。HTML 包含「当前版本 v1.2.0」「zhunchi-1.2.0.apk」「首次打开 · 隐私同意」「个人正式发布密钥」、完整 SHA-256 与 `privacy.html` 入口；不包含「无广告」「单元测试」「全部通过」「测试构建」「QA 报告」。
-- **隐私政策**：`https://m-y-chen.github.io/zhunchi/privacy.html` → HTTP 200，`text/html; charset=utf-8`，**32,645 字节**，`Last-Modified: Wed, 30 Dec 2026 05:48:48 GMT`；包含「准尺隐私政策」、cmy、myaiwa@outlook.com、2026-12-30、十个条款与 `script-src 'none'`；`http://` 301 跳转 HTTPS。
+- **部署提交**：`658b902`（`docs: sync v1.2.0 release, privacy QA and Xiaomi store status`；其中站点路径下仅修改 `site/README.md` 的测试/axe 说明，不参与站点构建）。v1.2.0 功能首次部署为 run #5 / `846e032`（`feat: add privacy consent, public policy and Xiaomi store package for v1.2.0`）。
+- **部署工作流**：run #5 <https://github.com/M-Y-chen/zhunchi/actions/runs/52689557532>、run #6 <https://github.com/M-Y-chen/zhunchi/actions/runs/52690152359>；两次的 `Set up job`、`Checkout`、`Configure Pages`、`Assemble the static site`、`Upload Pages artifact`、`Deploy to GitHub Pages` 全部 success。Pages 构建类型 `workflow`，`https_enforced=true`。
+- **首页**：`https://m-y-chen.github.io/zhunchi/` → HTTP 200，`text/html; charset=utf-8`，**56,202 字节**，`Last-Modified: Wed, 30 Dec 2026 05:53:15 GMT`；`http://` 自动 `301` 跳转 HTTPS；线上 HTML 与本地 `site/index.html` SHA-256 一致。HTML 包含「当前版本 v1.2.0」「zhunchi-1.2.0.apk」「首次打开 · 隐私同意」「个人正式发布密钥」、完整 SHA-256 与 `privacy.html` 入口；不包含「无广告」「单元测试」「全部通过」「测试构建」「QA 报告」。
+- **隐私政策**：`https://m-y-chen.github.io/zhunchi/privacy.html` → HTTP 200，`text/html; charset=utf-8`，**32,645 字节**，`Last-Modified: Wed, 30 Dec 2026 05:53:13 GMT`；包含「准尺隐私政策」、cmy、myaiwa@outlook.com、2026-12-30、十个条款与 `script-src 'none'`；`http://` 301 跳转 HTTPS；线上文件与本地 `site/privacy.html` SHA-256 一致。
 - **资源**：
 
   | 资源 | 状态 | 类型 / 大小 |
@@ -140,7 +140,7 @@ v1.2.0 修复：隐私页品牌链接移除覆盖式 `aria-label`，让可见文
 
 - **APK**：`https://m-y-chen.github.io/zhunchi/download/zhunchi-1.2.0.apk` → 200，`application/vnd.android.package-archive`，**1,060,594 字节**，SHA-256 `718B4C194E5DE70B4861AB6DDB7320BB3C16B7E451C93295CEDBA7CE336169D4`，与页面展示一致。
 - **旧链接**：`…/download/zhunchi-1.1.1.apk` 返回 404；站内不再有旧版本链接。
-- **部署后文档**：本次验收记录通过 docs-only 提交补充，不触发 Pages 重新部署；线上页面仍是 `846e032` 的内容。
+- **部署后文档**：本次验收记录与 README/QA_REPORT 的同步通过 docs-only 提交补充，不触发 Pages 重新部署；线上页面仍是 run #6 部署的 `658b902` 站点产物（`index.html`、`privacy.html`、APK 与本地一致）。
 
 ## 7. 已知限制与未覆盖
 

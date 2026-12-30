@@ -65,7 +65,7 @@ npm test                # 32 个站点测试
 
 截图与说明：[官网桌面端](docs/screenshots/website-desktop.png) · [在线试尺](docs/screenshots/website-demo.png) · [手机端](docs/screenshots/website-mobile.png) · 详细说明见 [`site/README.md`](site/README.md) 与 [`docs/WEBSITE_QA.md`](docs/WEBSITE_QA.md)。
 
-> v1.1.1 官网已部署成功（Actions run #3，提交 `0e0a41c`），线上页面、资源、APK 大小与 SHA-256 均复核通过；页面通过浏览器自动化 **230 项**检查（78 项既有回归 + 152 项 A/B 标线与移动端专项）、axe-core 在 12 个桌面/移动/校准态下 **0 违规**。发布步骤、OG/canonical 与 APK 版本更新方法见 [`site/README.md`](site/README.md)，线上与本地验收细节见 [`docs/WEBSITE_QA.md`](docs/WEBSITE_QA.md)。
+> v1.1.1 官网已部署成功（Actions run #4，提交 `9d65964`），线上页面、资源、APK 大小与 SHA-256 均复核通过；页面通过浏览器自动化 **230 项**检查（78 项既有回归 + 152 项 A/B 标线与移动端专项）、axe-core 在 12 个桌面/移动/校准态下 **0 违规**。官网公开文案不展示单元测试数量、测试构建或 QA 报告；发布步骤、OG/canonical 与 APK 版本更新方法见 [`site/README.md`](site/README.md)，线上与本地验收细节见 [`docs/WEBSITE_QA.md`](docs/WEBSITE_QA.md)。
 
 ## 怎么用
 

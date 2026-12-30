@@ -26,7 +26,8 @@
 | 页面横向溢出（320–1440 px，中英文） | 无 |
 | APK 下载文件完整性（本地 + 线上） | 1,044,206 字节；ZIP；MIME 正确；SHA-256 与页面展示一致 |
 | 「无广告 / ad-free」文案与截图清理 | 当前 App UI、官网 HTML/文案/翻译/FAQ/隐私/OG 图与新截图中均不再出现；历史 QA 原始记录除外 |
-| GitHub Pages 自动部署 | run #3 全部步骤成功（`deploy` job success），部署提交 `0e0a41c` |
+| 公开文案中的测试/QA 表述 | 已移除：首页不再展示「68 个单元测试，全部通过」，也不在画廊、下载区、FAQ 中出现「测试构建 / 站点测试 / QA 报告 / 模拟器校验」|
+| GitHub Pages 自动部署 | run #4 全部步骤成功（`deploy` job success），部署提交 `9d65964` |
 | 线上地址 HTTPS 访问 | 200；HTTP 自动 301 跳转 HTTPS；页面、CSS/JS/WebP/OG 图与 APK 全部 200 |
 
 > 浏览器 QA 依赖本机 Chrome 与 `puppeteer-core`，脚本放在 `tools/webqa/`（本地工具目录，不随仓库发布；`site/tests/` 中的 32 个测试无需浏览器和第三方依赖，可随时运行）。
@@ -114,24 +115,25 @@ v1.1.0 修复：
 - 中英文 meta title/description、OG/Twitter 文案、CTA、下载说明同步更新。
 - 全部 9 张网站 App 实拍与 README 总览图重新用 v1.1.1 构建拍摄，画面中不再出现「无广告」；`og-cover.jpg` 同步重绘，元数据仍为 1200×630。
 - 新 APK SHA-256 `5E6F…86A1`、大小 1,044,206 字节，所有下载与验证命令已更新。
+- 官网首页数据条改为「5 种单位 / 4 种校准参照 / 2 条可拖动标线 / 0 网络权限」；画廊文案改为「真实 App 的实拍截图」，下载来源说明只保留源码与构建说明，FAQ 中的单元测试数量、测试构建和模拟器校验数字全部去掉。测试仍保留在仓库与内部 QA 记录中，只是不作为公开宣传文案。
 
 ## 5. 截图
 
 | 文件 | 内容 |
 |---|---|
-| [`website-desktop.png`](screenshots/website-desktop.png) | 桌面端 1440×1000 首屏（中文，v1.1.1，A/B 实拍） |
+| [`website-desktop.png`](screenshots/website-desktop.png) | 桌面端 1440×1000 首屏（中文，v1.1.1，数据条为 5 / 4 / 2 / 0） |
 | [`website-demo.png`](screenshots/website-demo.png) | 在线试尺，已校准 + A/B 双标线，`3.00 cm / ≈ 30.0 mm` |
 | [`website-mobile.png`](screenshots/website-mobile.png) | 移动端 390 CSS px 首屏（DPR 2） |
 | [`website-mobile-demo.png`](screenshots/website-mobile-demo.png) | 移动端在线试尺，已校准 + A/B 双标线 |
 | [`markers-portrait.png`](screenshots/markers-portrait.png) / [`markers-landscape.png`](screenshots/markers-landscape.png) | App v1.1.1 的 A/B 标线实拍（竖屏 / 横屏） |
 | [`first-run.png`](screenshots/first-run.png) / [`about.png`](screenshots/about.png) | v1.1.1 首次启动 / About（版本 1.1.1） |
 
-## 6. 线上部署验收（v1.1.1）
+## 6. 线上部署验收（v1.1.1 · 公开文案最终版）
 
 - **仓库**：`M-Y-chen/zhunchi`（公开，默认分支 `main`），主页字段 `https://m-y-chen.github.io/zhunchi/`。
-- **部署提交**：`0e0a41c`（`chore: drop no-ads tagline and ship v1.1.1 copy refresh`）。
-- **部署工作流**：<https://github.com/M-Y-chen/zhunchi/actions/runs/52683082593>（run #3；`Set up job`、`Checkout`、`Configure Pages`、`Assemble the static site`、`Upload Pages artifact`、`Deploy to GitHub Pages` 全部 success）。Pages 构建类型 `workflow`，`https_enforced=true`。
-- **页面**：`https://m-y-chen.github.io/zhunchi/` → HTTP 200，`text/html; charset=utf-8`，**55,545 字节**，`Last-Modified: Wed, 30 Dec 2026 04:59:23 GMT`；`http://` 自动 `301` 跳转 HTTPS。HTML 包含「每一格」「A/B 双标线」「当前版本 v1.1.1」「A/B 标线怎么用」「离线 · 本地存储」「条可拖动标线」「0 追踪，0 账号」、canonical、绝对 OG 图、GitHub 链接、`zhunchi-1.1.1.apk` 与完整 SHA-256；**不包含「无广告」「0 广告」「ad-free」**。
+- **部署提交**：`9d65964`（`chore(site): remove test counts and QA claims from public copy`）；上一版 `0e0a41c` 已移除「无广告」并更新 APK，本提交只改公开文案与截图。
+- **部署工作流**：<https://github.com/M-Y-chen/zhunchi/actions/runs/52684212009>（run #4；`Set up job`、`Checkout`、`Configure Pages`、`Assemble the static site`、`Upload Pages artifact`、`Deploy to GitHub Pages` 全部 success）。Pages 构建类型 `workflow`，`https_enforced=true`。
+- **页面**：`https://m-y-chen.github.io/zhunchi/` → HTTP 200，`text/html; charset=utf-8`，**55,383 字节**，`Last-Modified: Wed, 30 Dec 2026 05:07:57 GMT`；`http://` 自动 `301` 跳转 HTTPS。HTML 包含「每一格」「A/B 双标线」「当前版本 v1.1.1」「A/B 标线怎么用」「离线 · 本地存储」「种校准参照」「条可拖动标线」「0 追踪，0 账号」、canonical、绝对 OG 图、GitHub 链接、`zhunchi-1.1.1.apk` 与完整 SHA-256；**不包含「无广告」「0 广告」「ad-free」，也不包含「单元测试」「全部通过」「测试构建」「站点测试」「QA 报告」「模拟器」等内部测试表述**。
 - **资源**：
 
   | 资源 | 状态 | 类型 / 大小 |
@@ -140,7 +142,7 @@ v1.1.0 修复：
   | `assets/js/app.js` | 200 | `application/javascript` / 7,028 B |
   | `assets/js/ruler-demo.js` | 200 | `application/javascript` / 40,334 B |
   | `assets/js/ruler-core.js` | 200 | `application/javascript` / 11,139 B |
-  | `assets/js/strings.js` | 200 | `application/javascript` / 40,790 B |
+  | `assets/js/strings.js` | 200 | `application/javascript` / 40,498 B |
   | `assets/img/og-cover.jpg` | 200 | `image/jpeg` / 90,685 B |
   | `assets/img/screens/ruler-calibrated.webp` | 200 | `image/webp` / 40,208 B |
   | `assets/img/screens/ruler-landscape.webp` | 200 | `image/webp` / 37,412 B |
@@ -150,8 +152,8 @@ v1.1.0 修复：
 
 - **APK**：`https://m-y-chen.github.io/zhunchi/download/zhunchi-1.1.1.apk` → 200，`application/vnd.android.package-archive`，**1,044,206 字节**，SHA-256 `5E6F9F7B67A41D5A21272E5777523A5E10CCA49F74316C1C0CC2A1FDDC1186A1`，与下载区展示一致。
 - **旧链接**：`…/download/zhunchi-1.1.0.apk` 与 `…/zhunchi-1.0.0.apk` 均返回 404；站内不再有旧版本链接。
-- **线上浏览器冒烟**：Chrome 158 打开线上页面，品牌副标 `离线 · 本地存储`、版本 `v1.1.1`、四条数据（5 / 68 / 2 / 0）、APK 文件名 `zhunchi-1.1.1.apk`、页面正文 `无广告` 检测为 false、隐私标题 `0 追踪，0 账号`；点击「添加 B」后读数 `3.00 cm` / `≈ 30.0 mm`，按钮切为「删除 B」，console/page/request 错误为 0。
-- **部署后文档**：本次验收记录通过 docs-only 提交补充，不触发 Pages 重新部署；线上页面仍是 `0e0a41c` 的内容。
+- **线上浏览器冒烟**：Chrome 158 打开线上页面，四条数据为「5 种单位 / 4 种校准参照 / 2 条可拖动标线 / 0 网络权限」，APK 文件名 `zhunchi-1.1.1.apk`、版本 `v1.1.1`；页面正文中「单元测试 / 全部通过 / 测试构建 / 站点测试 / QA 报告 / 模拟器」检测均为 false；下载来源说明为「源码与构建说明随仓库提供」，画廊说明为「真实 App 的实拍截图」，FAQ 第一条不再包含 0.42 px 等内部校验数字；console/page/request 错误为 0。
+- **部署后文档**：本次验收记录通过 docs-only 提交补充，不触发 Pages 重新部署；线上页面仍是 `9d65964` 的内容。
 
 ## 7. 已知限制与未覆盖
 

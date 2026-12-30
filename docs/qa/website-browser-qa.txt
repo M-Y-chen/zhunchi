@@ -31,7 +31,7 @@ PASS  dragging the handle shortens the span by about 30 px :: 329 -> 299
 PASS  saving returns to the ruler
 PASS  ruler reports calibrated :: 已校准 · 3.493 px/mm
 PASS  saved scale matches the reference span :: expected 3.49299 got 3.4929906542056077
-PASS  saved calibration records reference, dpr and zoom :: {"scale":3.4929906542056077,"refId":"card-long","dpr":1,"zoom":1,"savedAt":1798607110966}
+PASS  saved calibration records reference, dpr and zoom :: {"scale":3.4929906542056077,"refId":"card-long","dpr":1,"zoom":1,"savedAt":1798609642917}
 PASS  clear button and recalibrate label appear
 PASS  aria reflects calibrated state
 PASS  calibration persists across reload :: 已校准 · 3.493 px/mm
@@ -49,11 +49,11 @@ PASS  lightbox close label translates :: Close screenshot
 PASS  Escape closes the lightbox
 PASS  all filter restores 8 screenshots
 PASS  close button closes the lightbox
-PASS  copy button gives feedback :: {"label":"已复制","clip":"5E6F9F7B67A41D5A21272E5777523A5E10CCA49F74316C1C0CC2A1FDDC1186A1"}
-PASS  copy button puts the checksum on the clipboard :: 5E6F9F7B67A41D5A21272E5777523A5E10CCA49F74316C1C0CC2A1FDDC1186A1 vs 5e6f9f7b67a41d5a21272e5777523a5e10cca49f74316c1c0cc2a1fddc1186a1
+PASS  copy button gives feedback :: {"label":"已复制","clip":"718B4C194E5DE70B4861AB6DDB7320BB3C16B7E451C93295CEDBA7CE336169D4"}
+PASS  copy button puts the checksum on the clipboard :: 718B4C194E5DE70B4861AB6DDB7320BB3C16B7E451C93295CEDBA7CE336169D4 vs 718b4c194e5de70b4861ab6ddb7320bb3c16b7e451c93295cedba7ce336169d4
 PASS  APK download link returns 200 and correct MIME :: 200 application/vnd.android.package-archive
-PASS  APK SHA-256 matches the page :: 5e6f9f7b67a41d5a21272e5777523a5e10cca49f74316c1c0cc2a1fddc1186a1 vs 5e6f9f7b67a41d5a21272e5777523a5e10cca49f74316c1c0cc2a1fddc1186a1
-PASS  APK byte size matches the page :: 1044206
+PASS  APK SHA-256 matches the page :: 718b4c194e5de70b4861ab6ddb7320bb3c16b7e451c93295cedba7ce336169d4 vs 718b4c194e5de70b4861ab6ddb7320bb3c16b7e451c93295cedba7ce336169d4
+PASS  APK byte size matches the page :: 1060594
 PASS  APK is a ZIP (PK) archive
 PASS  no horizontal overflow at 1280px :: {"sw":1280,"iw":1280}
 PASS  no horizontal overflow at 1024px :: {"sw":1024,"iw":1024}
@@ -70,7 +70,7 @@ PASS  tapping a mobile menu link closes the menu
 PASS  narrow screen picks a fitting reference :: {"selected":"card-short","disabled":["card-long","ruler-10"],"range":204,"min":65,"max":300,"canvasW":348,"instruction":"把银行卡或身份证的短边贴齐两条标线，拖动橙色端点或用滑块微调。","readout":"53.98 mm · 3.779 px/mm"}
 PASS  non-fitting references are disabled with a note :: ["card-long","ruler-10"]
 PASS  touch-width handle drag adjusts the span :: 204 -> 184
-PASS  mobile calibration saves and reports calibrated :: {"state":"calibrated","status":"已校准 · 3.409 px/mm","storage":{"scale":3.4086698777324935,"refId":"card-short","dpr":2,"zoom":1,"savedAt":1798607129018}}
+PASS  mobile calibration saves and reports calibrated :: {"state":"calibrated","status":"已校准 · 3.409 px/mm","storage":{"scale":3.4086698777324935,"refId":"card-short","dpr":2,"zoom":1,"savedAt":1798609660565}}
 PASS  no horizontal overflow on English mobile
 PASS  no horizontal overflow at 360px (EN) :: {"sw":360,"iw":360}
 PASS  no horizontal overflow at 320px (EN) :: {"sw":320,"iw":320}

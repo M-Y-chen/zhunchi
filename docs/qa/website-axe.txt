@@ -21,3 +21,7 @@
 === axe mobile 390 zh with A+B: 0 violations ===
 
 === axe mobile 320 en with A+B: 0 violations ===
+
+=== axe privacy desktop: 0 ===
+
+=== axe privacy mobile: 0 ===

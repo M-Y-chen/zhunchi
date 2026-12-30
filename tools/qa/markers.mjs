@@ -110,6 +110,10 @@ async function waitFor(predicate, label, timeoutMs = 20000) {
   const deadline = Date.now() + timeoutMs;
   let nodes = [];
   while (Date.now() < deadline) {
+    if ((await topPackage()) !== PACKAGE) {
+      await ensureForeground();
+      await sleep(500);
+    }
     nodes = await dumpNodes();
     if (predicate(nodes)) return nodes;
     await sleep(300);
@@ -195,7 +199,10 @@ async function tapAndWait(finder, predicate, label, timeoutMs = 15000) {
       // Retry only when the tap itself did not reach the app because another
       // window took focus. A state-changing tap whose wait timed out is not
       // repeated, otherwise an add could turn into a delete.
-      if (!/Focus stolen/.test(error.message) || attempt === 1) throw error;
+      // Retry only when the tap itself did not reach the app (focus stolen or
+      // the control was missing from a transient UI dump). Never repeat a
+      // state-changing tap whose confirmation wait timed out.
+      if ((!/Focus stolen|control not found/.test(error.message)) || attempt === 1) throw error;
       await sleep(900);
     }
   }
@@ -332,6 +339,19 @@ async function main() {
   adb("shell", "wm", "fixed-to-user-rotation", "enabled");
   adb("shell", "settings", "put", "system", "accelerometer_rotation", "0");
   let nodes = await launchApp();
+  if (!canvasNode(nodes)) {
+    nodes = await waitFor((n) => hasText(n, "同意并继续"), "first-run privacy gate");
+    const checkbox = nodes.find((n) => n.desc === "我已阅读并同意《准尺隐私政策》");
+    check(!!checkbox, "first launch shows the privacy consent gate with an unchecked agreement box");
+    check(hasText(nodes, "不同意并退出"), "privacy gate offers an explicit decline-and-exit choice");
+    await tapNode(checkbox, "consent checkbox");
+    await sleep(450);
+    nodes = await tapAndWait(
+      (n) => n.find((x) => x.text === "同意并继续"),
+      (n) => !!canvasNode(n),
+      "accept privacy policy",
+    );
+  }
   await waitFor((n) => hasText(n, "准尺") && canvasNode(n), "fresh ruler screen");
   await shot("01-fresh");
 
@@ -623,10 +643,10 @@ async function main() {
   // --- 11. About copy / version ---------------------------------------------
   nodes = await tapAndWait(
     (n) => n.find((x) => x.desc === "关于与精度说明"),
-    (n) => hasText(n, "屏幕直尺 · 版本 1.1.1"),
+    (n) => hasText(n, "屏幕直尺 · 版本 1.2.0"),
     "open About",
   );
-  check(hasText(nodes, "屏幕直尺 · 版本 1.1.1"), "About displays version 1.1.1");
+  check(hasText(nodes, "屏幕直尺 · 版本 1.2.0"), "About displays version 1.2.0");
   let aboutText = allText(nodes);
   check(aboutText.includes("量程内任意两点都能测"), "About explains the movable A/B markers");
   check(aboutText.includes("添加并拖动 B"), "About includes the new how-to step");

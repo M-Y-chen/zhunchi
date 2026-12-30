@@ -1,0 +1,110 @@
+package com.zhunchi.ruler.data
+
+/** A titled group of policy paragraphs shown in-app and mirrored on the public page. */
+data class PolicySection(
+    val title: String,
+    val paragraphs: List<String>,
+)
+
+/**
+ * Single source of truth for the developer identity and privacy commitments shown
+ * in the first-launch consent gate, the in-app policy and the public policy page.
+ *
+ * Bump [VERSION] whenever the policy changes in a way that requires fresh consent:
+ * [RulerApp] compares the stored version with this value and shows the gate again
+ * on mismatch.
+ */
+object PrivacyPolicy {
+    const val VERSION = "2026-12-30"
+    const val EFFECTIVE_DATE = "2026年12月30日"
+    const val UPDATED_DATE = "2026年12月30日"
+
+    const val APP_NAME = "准尺"
+    const val PACKAGE_NAME = "com.zhunchi.ruler"
+    const val DEVELOPER_NAME = "cmy"
+    const val CONTACT_EMAIL = "myaiwa@outlook.com"
+    const val PUBLIC_URL = "https://m-y-chen.github.io/zhunchi/privacy.html"
+
+    val summary: List<String> = listOf(
+        "无网络权限，也没有账号、统计、推送或崩溃上报 SDK。",
+        "不申请存储、相机、位置、通讯录等任何用户权限。",
+        "只在本机保存校准值、单位偏好与隐私同意版本，不上传。",
+        "可在「关于」中随时清除校准数据，或卸载应用删除全部本地数据。",
+    )
+
+    val sections: List<PolicySection> = listOf(
+        PolicySection(
+            title = "一、我们收集哪些信息",
+            paragraphs = listOf(
+                "准尺是一款纯离线的屏幕直尺工具。我们不收集、不保存、不上传、不共享任何个人信息，也不要求你注册或登录账号。",
+                "应用不读取设备标识符、位置、通讯录、短信、照片、文件、麦克风或相机，也不进行用户行为分析、个性化推荐或自动化决策。",
+            ),
+        ),
+        PolicySection(
+            title = "二、仅在设备本地保存的数据",
+            paragraphs = listOf(
+                "为了完成校准和保持使用习惯，应用会在本机应用私有目录的 SharedPreferences（zhunchi_prefs）中保存：校准值（px/mm、参照物名称与长度、屏幕签名、保存时间）、当前单位偏好，以及隐私政策同意版本。",
+                "A/B 标线的位置只在本次使用期间保留在内存中，不写入持久化存储，冷启动后复位。",
+                "应用已关闭系统备份（allowBackup=false），上述数据不参与云备份或设备迁移，也不会上传到我们的服务器——我们没有任何服务器。",
+                "你可以在「关于 → 清除校准数据」中删除校准，在系统设置中清除应用数据，或卸载应用来删除全部本地数据。",
+            ),
+        ),
+        PolicySection(
+            title = "三、权限说明",
+            paragraphs = listOf(
+                "应用的 AndroidManifest 不声明 INTERNET，也不声明存储、相机、位置、通讯录、麦克风等任何用户权限；应用无法且不需要把数据发送出去。",
+                "APK 中会自动合并一条 AndroidX 的签名级内部权限 com.zhunchi.ruler.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION，用于系统动态接收器的安全隔离。该权限不向用户申请，不涉及网络访问或个人信息收集。",
+            ),
+        ),
+        PolicySection(
+            title = "四、第三方 SDK 与对外提供",
+            paragraphs = listOf(
+                "应用不集成广告、统计、推送、崩溃上报、登录、支付、地图或社交分享 SDK，也没有任何第三方追踪代码。",
+                "我们不会出售、出租、交换或以其他方式向任何第三方提供你的个人信息；由于应用不收集个人信息，也不存在对外提供或跨境传输的数据。",
+            ),
+        ),
+        PolicySection(
+            title = "五、数据安全与留存",
+            paragraphs = listOf(
+                "校准与设置数据仅保存在你的设备的应用私有存储中，受 Android 应用沙箱保护。应用不设服务器，不进行云端同步。",
+                "本地数据会保留到你主动清除、清除应用数据或卸载应用为止；卸载后系统会删除应用私有目录。",
+            ),
+        ),
+        PolicySection(
+            title = "六、你的权利",
+            paragraphs = listOf(
+                "你有权了解、更正或删除与本应用有关的本地数据。由于我们不收集、不保存你的个人信息，也没有账号系统，无需申请账号删除。",
+                "删除方式：在应用内「关于」点击「清除校准数据」，或在系统设置中清除应用数据、卸载应用。若你对隐私处理有任何疑问，可通过下方邮箱联系我们。",
+            ),
+        ),
+        PolicySection(
+            title = "七、未成年人保护",
+            paragraphs = listOf(
+                "准尺是一把通用测量工具，不专门面向儿童或未成年人设计。我们不主动收集任何人的个人信息，也不会收集未成年人的个人信息。",
+            ),
+        ),
+        PolicySection(
+            title = "八、政策更新",
+            paragraphs = listOf(
+                "本政策可能因功能或法规变化而更新，更新后会在本页面和 App 内标明更新日期与版本。若处理方式发生需要重新取得同意的变化，App 会在下次启动时再次展示隐私同意说明。",
+            ),
+        ),
+        PolicySection(
+            title = "九、官网与网页版试尺",
+            paragraphs = listOf(
+                "官网的在线试尺只把校准值、缩放信息和语言偏好保存在你的浏览器 localStorage 中，不会上传；网页不加载分析、广告或第三方脚本。",
+                "官网托管在 GitHub Pages，托管服务方可能按其隐私政策记录常规访问日志（如 IP 地址、请求时间）；这不是本应用收集的数据。",
+            ),
+        ),
+        PolicySection(
+            title = "十、联系我们",
+            paragraphs = listOf(
+                "开发者：cmy",
+                "联系邮箱：myaiwa@outlook.com",
+                "应用名称：准尺；包名：com.zhunchi.ruler",
+                "公开政策地址：https://m-y-chen.github.io/zhunchi/privacy.html",
+                "我们会在收到邮件后尽快回复，通常不超过 15 个工作日。",
+            ),
+        ),
+    )
+}

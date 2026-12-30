@@ -83,7 +83,7 @@ PASS  calibration mode opens and hides the normal marker panel :: {"normalHidden
 PASS  saving calibration returns to the ruler calibrated :: calibrated | 已校准 · 3.785 px/mm
 PASS  calibrated readout drops the estimate suffix and keeps the 30 mm distance :: A → B 距离 | 3.00 cm ≈ 30.0 mm
 PASS  markers survive the calibration trip and stay interactive :: 厘米直尺，零点在左侧，已校准。 标记 A 到 B 距离 3.00 cm（已校准）。按左右方向键微调 B 标线，按住 Shift 再按方向键微调 A 标线。
-PASS  calibration storage schema is unchanged and contains no marker data :: {"scale":3.7850467289719627,"refId":"card-long","dpr":1,"zoom":1,"savedAt":1798607171194}
+PASS  calibration storage schema is unchanged and contains no marker data :: {"scale":3.7850467289719627,"refId":"card-long","dpr":1,"zoom":1,"savedAt":1798608607563}
 PASS  saved calibration announcement still fires :: 校准已保存
 PASS  after calibration, drag math uses the saved px/mm (20px = 20/savedScale mm) :: 3.53 cm ≈ 35.3 mm vs 3.53 cm ≈ 35.3 mm
 PASS  dragging while calibrated keeps the calibrated readout state :: A → B 距离 | 厘米直尺，零点在左侧，已校准。 标记 A 到 B 距离 3.53 cm（已校准）。按左右方向键微调 B 标线，按住 Shift 再按方向键微调 A 标线。
@@ -123,7 +123,7 @@ PASS  leaving the marker line restores the default cursor :: default
 PASS  reload with saved calibration: markers reset (A only, B absent, idle copy) :: 标线测距 | 点 ＋ 添加终点 B | 添加 B
 PASS  reload with saved calibration: readout is already calibrated with no estimate suffix :: calibrated | 已校准 · 3.785 px/mm
 PASS  reload with saved calibration: canvas aria says calibrated and explains markers :: 厘米直尺，零点在左侧，已校准。 可拖动 A 标线定位起点，添加 B 标线后自动读出距离。按左右方向键微调 A 标线。
-PASS  reload with saved calibration: storage is calibration-only :: {"scale":3.7850467289719627,"refId":"card-long","dpr":1,"zoom":1,"savedAt":1798607196953}
+PASS  reload with saved calibration: storage is calibration-only :: {"scale":3.7850467289719627,"refId":"card-long","dpr":1,"zoom":1,"savedAt":1798608632137}
 PASS  adding B after a calibrated reload: calibrated readout, 3.00 cm :: A → B 距离 | 3.00 cm | 厘米直尺，零点在左侧，已校准。 标记 A 到 B 距离 3.00 cm（已校准）。按左右方向键微调 B 标线，按住 Shift 再按方向键微调 A 标线。
 
 === axe desktop zh calibrated with A+B: 0 violations ===

@@ -1,0 +1,70 @@
+=== 准尺 · 隐私同意与开发者信息 QA ===
+device=emulator-5554 package=com.zhunchi.ruler
+PASS  emulator is online
+PASS  first launch shows the privacy gate before the ruler
+PASS  gate shows developer and contact email
+PASS  gate shows the policy version
+PASS  ruler is not available before consent
+PASS  gate has an explicit agreement checkbox
+shot 01-consent-gate
+tap disabled agree button @ 541,1660
+PASS  agree button does nothing until the checkbox is ticked
+tap open full policy from gate @ 389,1500
+shot 02-policy-from-gate
+PASS  policy from gate: policy contains 个人开发者 cmy
+PASS  policy from gate: policy contains myaiwa@outlook.com
+PASS  policy from gate: policy contains https://m-y-chen.github.io/zhunchi/privacy.html
+PASS  policy from gate: policy contains 2026-12-30
+PASS  policy from gate: policy contains 一、我们收集哪些信息
+PASS  policy from gate: policy contains 二、仅在设备本地保存的数据
+PASS  policy from gate: policy contains 三、权限说明
+PASS  policy from gate: policy contains 四、第三方 SDK 与对外提供
+PASS  policy from gate: policy contains 五、数据安全与留存
+PASS  policy from gate: policy contains 六、你的权利
+PASS  policy from gate: policy contains 七、未成年人保护
+PASS  policy from gate: policy contains 八、政策更新
+PASS  policy from gate: policy contains 九、官网与网页版试尺
+PASS  policy from gate: policy contains 十、联系我们
+PASS  policy from gate: policy contains 应用不集成广告、统计、推送、崩溃上报
+PASS  policy from gate: has a back control
+PASS  back from the policy returns to the gate, not the ruler
+tap consent checkbox @ 148,1478
+tap agree and continue @ 541,1660
+PASS  ticking the box and agreeing enters the ruler
+PASS  consent gate is gone after agreement
+shot 03-after-consent-ruler
+PASS  cold start after consent skips the gate
+shot 04-relaunch-ruler
+tap open About @ 996,202
+PASS  About displays version 1.2.0
+PASS  About has a privacy and developer section
+PASS  About shows developer cmy
+PASS  About shows contact email
+shot 05-about-developer
+tap open policy from About @ 271,2028
+shot 05b-policy-from-about
+PASS  policy from About: policy contains 个人开发者 cmy
+PASS  policy from About: policy contains myaiwa@outlook.com
+PASS  policy from About: policy contains https://m-y-chen.github.io/zhunchi/privacy.html
+PASS  policy from About: policy contains 2026-12-30
+PASS  policy from About: policy contains 一、我们收集哪些信息
+PASS  policy from About: policy contains 二、仅在设备本地保存的数据
+PASS  policy from About: policy contains 三、权限说明
+PASS  policy from About: policy contains 四、第三方 SDK 与对外提供
+PASS  policy from About: policy contains 五、数据安全与留存
+PASS  policy from About: policy contains 六、你的权利
+PASS  policy from About: policy contains 七、未成年人保护
+PASS  policy from About: policy contains 八、政策更新
+PASS  policy from About: policy contains 九、官网与网页版试尺
+PASS  policy from About: policy contains 十、联系我们
+PASS  policy from About: policy contains 应用不集成广告、统计、推送、崩溃上报
+PASS  policy from About: has a back control
+PASS  back from About policy returns to the ruler
+tap decline and exit @ 540,1790
+PASS  declining exits the app without entering the ruler
+PASS  relaunch after declining shows the gate again
+tap consent checkbox @ 148,1478
+tap final consent @ 541,1660
+shot 06-final-ruler
+
+SUMMARY: 50/50 checks passed; failures=0

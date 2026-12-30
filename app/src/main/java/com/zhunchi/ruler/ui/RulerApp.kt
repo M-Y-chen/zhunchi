@@ -18,6 +18,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.zhunchi.ruler.RulerViewModel
+import com.zhunchi.ruler.data.PrivacyPolicy
 import com.zhunchi.ruler.data.readDisplayInfo
 import com.zhunchi.ruler.ui.theme.Zh
 import java.util.Locale
@@ -26,10 +27,14 @@ import kotlinx.coroutines.delay
 private enum class AppScreen {
     RULER,
     CALIBRATION,
+    PRIVACY,
 }
 
 @Composable
-fun RulerApp(viewModel: RulerViewModel = viewModel()) {
+fun RulerApp(
+    viewModel: RulerViewModel = viewModel(),
+    onExitApp: () -> Unit = {},
+) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val configuration = LocalConfiguration.current
@@ -44,13 +49,53 @@ fun RulerApp(viewModel: RulerViewModel = viewModel()) {
     // them to the workspace whenever the orientation or calibration changes.
     var markerA by rememberSaveable { mutableStateOf(0f) }
     var markerB by rememberSaveable { mutableStateOf<Float?>(null) }
+    var consentChecked by rememberSaveable { mutableStateOf(false) }
+    var showPrivacyFromConsent by rememberSaveable { mutableStateOf(false) }
+    val consentGranted = uiState.privacyConsentVersion == PrivacyPolicy.VERSION
 
     // A calibration belongs to the physical display it was made on. Rotating the
     // phone keeps the signature, while switching panels or resolutions invalidates it.
     val validCalibration = uiState.calibration?.takeIf { it.displaySignature == displayInfo.signature }
     val pxPerMm = validCalibration?.pxPerMm ?: displayInfo.defaultPxPerMm
 
+    // Before any measurement UI is shown, the user must explicitly opt in to the
+    // current privacy policy. Back/outside taps never grant consent; declining
+    // or pressing Back exits the app without recording agreement.
+    if (!consentGranted) {
+        BackHandler(enabled = true) {
+            if (showPrivacyFromConsent) {
+                showPrivacyFromConsent = false
+            } else {
+                onExitApp()
+            }
+        }
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(Zh.Paper),
+        ) {
+            if (showPrivacyFromConsent) {
+                PrivacyPolicyScreen(onBack = { showPrivacyFromConsent = false })
+            } else {
+                PrivacyConsentScreen(
+                    agreed = consentChecked,
+                    onAgreedChange = { consentChecked = it },
+                    onAgree = {
+                        viewModel.acceptPrivacyPolicy()
+                        consentChecked = false
+                    },
+                    onDecline = onExitApp,
+                    onViewPolicy = { showPrivacyFromConsent = true },
+                )
+            }
+        }
+        return
+    }
+
     BackHandler(enabled = screen == AppScreen.CALIBRATION) {
+        screen = AppScreen.RULER
+    }
+    BackHandler(enabled = screen == AppScreen.PRIVACY) {
         screen = AppScreen.RULER
     }
 
@@ -100,6 +145,10 @@ fun RulerApp(viewModel: RulerViewModel = viewModel()) {
                     }
                 },
             )
+
+            AppScreen.PRIVACY -> PrivacyPolicyScreen(
+                onBack = { screen = AppScreen.RULER },
+            )
         }
 
         if (showAbout) {
@@ -109,6 +158,10 @@ fun RulerApp(viewModel: RulerViewModel = viewModel()) {
                 currentUnit = uiState.unit,
                 onDismiss = { showAbout = false },
                 onOpenCalibration = { screen = AppScreen.CALIBRATION },
+                onOpenPrivacy = {
+                    showAbout = false
+                    screen = AppScreen.PRIVACY
+                },
                 onClearCalibration = { viewModel.clearCalibration() },
             )
         }

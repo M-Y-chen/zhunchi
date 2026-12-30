@@ -62,6 +62,13 @@ class CalibrationStore(context: Context) {
             .apply()
     }
 
+    /** Version string of the privacy policy the user explicitly accepted, if any. */
+    fun loadPrivacyConsentVersion(): String? = prefs.getString(KEY_PRIVACY_CONSENT_VERSION, null)
+
+    fun savePrivacyConsentVersion(version: String) {
+        prefs.edit().putString(KEY_PRIVACY_CONSENT_VERSION, version).apply()
+    }
+
     companion object {
         const val PREFS_NAME = "zhunchi_prefs"
         private const val KEY_UNIT = "unit"
@@ -70,5 +77,6 @@ class CalibrationStore(context: Context) {
         private const val KEY_REFERENCE_LABEL = "reference_label"
         private const val KEY_SAVED_AT = "saved_at"
         private const val KEY_SIGNATURE = "display_signature"
+        private const val KEY_PRIVACY_CONSENT_VERSION = "privacy_consent_version"
     }
 }

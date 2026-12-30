@@ -23,8 +23,8 @@ android {
         applicationId = "com.zhunchi.ruler"
         minSdk = 26
         targetSdk = 36
-        versionCode = 3
-        versionName = "1.1.1"
+        versionCode = 4
+        versionName = "1.2.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -35,10 +35,10 @@ android {
     signingConfigs {
         if (hasReleaseKeystore) {
             create("release") {
-                storeFile = rootProject.file(keystoreProperties.getProperty("storeFile"))
-                storePassword = keystoreProperties.getProperty("storePassword")
-                keyAlias = keystoreProperties.getProperty("keyAlias")
-                keyPassword = keystoreProperties.getProperty("keyPassword")
+                storeFile = rootProject.file(required("storeFile"))
+                storePassword = required("storePassword")
+                keyAlias = required("keyAlias")
+                keyPassword = required("keyPassword")
             }
         }
     }
@@ -55,13 +55,12 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
             )
-            // Use your own release keystore when keystore.properties is present.
-            // Without it, the release build falls back to the local debug key so
-            // that a sideloadable APK can still be produced out of the box.
-            signingConfig = if (hasReleaseKeystore) {
-                signingConfigs.getByName("release")
-            } else {
-                signingConfigs.getByName("debug")
+            // Release builds must never silently fall back to the debug key:
+            // a debug-signed APK cannot be uploaded to an app store and would
+            // block future upgrades. When keystore.properties is absent the
+            // build produces an unsigned release APK instead.
+            if (hasReleaseKeystore) {
+                signingConfig = signingConfigs.getByName("release")
             }
         }
     }
@@ -81,6 +80,10 @@ android {
         }
     }
 }
+
+fun required(name: String): String = keystoreProperties.getProperty(name)
+    ?.takeIf { it.isNotBlank() }
+    ?: error("keystore.properties is missing required property: $name")
 
 kotlin {
     compilerOptions {

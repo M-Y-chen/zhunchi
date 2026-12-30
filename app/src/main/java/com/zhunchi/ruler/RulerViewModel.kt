@@ -6,6 +6,7 @@ import com.zhunchi.ruler.core.CalibrationMath
 import com.zhunchi.ruler.core.RulerUnit
 import com.zhunchi.ruler.data.Calibration
 import com.zhunchi.ruler.data.CalibrationStore
+import com.zhunchi.ruler.data.PrivacyPolicy
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -14,6 +15,7 @@ import kotlinx.coroutines.flow.update
 data class RulerUiState(
     val unit: RulerUnit = RulerUnit.DEFAULT,
     val calibration: Calibration? = null,
+    val privacyConsentVersion: String? = null,
 )
 
 class RulerViewModel(application: Application) : AndroidViewModel(application) {
@@ -23,6 +25,7 @@ class RulerViewModel(application: Application) : AndroidViewModel(application) {
         RulerUiState(
             unit = store.loadUnit(),
             calibration = store.loadCalibration(),
+            privacyConsentVersion = store.loadPrivacyConsentVersion(),
         ),
     )
     val uiState: StateFlow<RulerUiState> = _uiState.asStateFlow()
@@ -55,5 +58,15 @@ class RulerViewModel(application: Application) : AndroidViewModel(application) {
     fun clearCalibration() {
         store.clearCalibration()
         _uiState.update { it.copy(calibration = null) }
+    }
+
+    /**
+     * Record an explicit opt-in to the current policy version. The gate compares
+     * this value with [PrivacyPolicy.VERSION], so a future policy change asks
+     * again instead of silently inheriting the old consent.
+     */
+    fun acceptPrivacyPolicy() {
+        store.savePrivacyConsentVersion(PrivacyPolicy.VERSION)
+        _uiState.update { it.copy(privacyConsentVersion = PrivacyPolicy.VERSION) }
     }
 }

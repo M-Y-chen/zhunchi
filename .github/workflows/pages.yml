@@ -33,7 +33,7 @@ jobs:
       - name: Assemble the static site
         run: |
           mkdir -p _site
-          cp site/index.html site/site.webmanifest _site/
+          cp site/index.html site/privacy.html site/site.webmanifest _site/
           cp -R site/assets site/download _site/
 
       - name: Upload Pages artifact

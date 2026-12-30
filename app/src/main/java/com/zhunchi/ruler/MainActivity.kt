@@ -23,7 +23,7 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             ZhunchiTheme {
-                RulerApp()
+                RulerApp(onExitApp = { finishAndRemoveTask() })
             }
         }
     }

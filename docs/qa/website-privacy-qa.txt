@@ -1,0 +1,10 @@
+HTTP 200 {"title":"准尺隐私政策 · Zhunchi Privacy Policy","h1":1,"zh":true,"en":true,"zhSections":10,"enSections":10,"email":true,"dev":true,"version":true,"scripts":0,"remote":["https://m-y-chen.github.io/zhunchi/privacy.html"],"overflow":true,"backHome":true}
+axe privacy desktop: 0 
+privacy width 320: {"sw":320,"iw":320} OK
+privacy width 390: {"sw":390,"iw":390} OK
+privacy width 768: {"sw":768,"iw":768} OK
+privacy width 1024: {"sw":1024,"iw":1024} OK
+privacy width 1440: {"sw":1440,"iw":1440} OK
+axe privacy mobile: 0 
+homepage privacy link -> http://127.0.0.1:4173/privacy.html
+errors []

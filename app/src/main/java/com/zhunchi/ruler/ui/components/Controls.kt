@@ -20,6 +20,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -107,6 +108,13 @@ fun ZhButton(
             .background(background.copy(alpha = background.alpha * alpha))
             .border(1.dp, borderColor.copy(alpha = borderColor.alpha * alpha), shape)
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+            .then(
+                if (enabled) {
+                    Modifier
+                } else {
+                    Modifier.semantics { disabled() }
+                },
+            )
             .then(
                 if (contentDescription != null) {
                     Modifier.semantics { this.contentDescription = contentDescription }

@@ -51,6 +51,7 @@ fun AboutSheet(
     currentUnit: RulerUnit,
     onDismiss: () -> Unit,
     onOpenCalibration: () -> Unit,
+    onOpenPrivacy: () -> Unit,
     onClearCalibration: () -> Unit,
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
@@ -95,7 +96,7 @@ fun AboutSheet(
                         ),
                     )
                     Text(
-                        text = "屏幕直尺 · 版本 1.1.1",
+                        text = "屏幕直尺 · 版本 1.2.0",
                         color = Zh.InkSoft,
                         style = TextStyle(
                             fontFamily = Zh.Sans,
@@ -252,9 +253,9 @@ fun AboutSheet(
             }
 
             Spacer(Modifier.height(18.dp))
-            AboutSection(number = "05", title = "隐私") {
+            AboutSection(number = "05", title = "隐私与开发者") {
                 Text(
-                    text = "不申请任何用户权限，也不声明联网权限；没有统计、崩溃上报或推送 SDK，也没有账号系统。应用不收集、不上传任何数据；校准与单位偏好只保存在本机应用私有目录。",
+                    text = "不申请任何用户权限，也不声明联网权限；没有统计、崩溃上报或推送 SDK，也没有账号系统。应用不收集、不上传任何数据；校准、单位偏好与隐私同意版本只保存在本机应用私有目录。",
                     color = Zh.InkSoft,
                     style = bodyStyle(),
                 )
@@ -264,6 +265,69 @@ fun AboutSheet(
                     color = Zh.InkSoft,
                     style = bodyStyle(),
                 )
+                Spacer(Modifier.height(10.dp))
+                Surface(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(16.dp),
+                    color = Zh.Paper,
+                    border = BorderStroke(1.dp, Zh.Hairline.copy(alpha = 0.8f)),
+                ) {
+                    Column(Modifier.padding(horizontal = 13.dp, vertical = 11.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(
+                                text = "开发者",
+                                color = Zh.InkFaint,
+                                style = TextStyle(
+                                    fontFamily = Zh.Sans,
+                                    fontSize = 11.sp,
+                                    fontWeight = FontWeight.Medium,
+                                ),
+                            )
+                            Spacer(Modifier.width(10.dp))
+                            Text(
+                                text = "cmy",
+                                color = Zh.Ink,
+                                style = TextStyle(
+                                    fontFamily = Zh.Sans,
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                ),
+                            )
+                        }
+                        Spacer(Modifier.height(3.dp))
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(
+                                text = "联系邮箱",
+                                color = Zh.InkFaint,
+                                style = TextStyle(
+                                    fontFamily = Zh.Sans,
+                                    fontSize = 11.sp,
+                                    fontWeight = FontWeight.Medium,
+                                ),
+                            )
+                            Spacer(Modifier.width(10.dp))
+                            Text(
+                                text = "myaiwa@outlook.com",
+                                color = Zh.Ink,
+                                style = TextStyle(
+                                    fontFamily = Zh.Sans,
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                ),
+                            )
+                        }
+                        Spacer(Modifier.height(3.dp))
+                        ZhTextButton(
+                            text = "查看完整隐私政策 →",
+                            onClick = {
+                                onDismiss()
+                                onOpenPrivacy()
+                            },
+                            color = Zh.AccentDeep,
+                            fontSize = 12,
+                        )
+                    }
+                }
             }
 
             Spacer(Modifier.height(20.dp))

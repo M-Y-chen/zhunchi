@@ -4,7 +4,7 @@
 > **路线**：华为应用市场的 **Android 应用** 区，通过 APK 覆盖仍兼容安卓的华为设备（鸿蒙 4.x / 4.3 及以下、EMUI 等）。**不覆盖纯血鸿蒙 5 及以上（HarmonyOS NEXT）**；后者需要另行开发鸿蒙原生应用，不在本包范围内。  
 > **App 无需再为鸿蒙改造**：v1.2.1 已把 App 内 About、隐私政策、官网与商店素材统一为实名「陈名洋」，沿用现有 Android 工程、包名与签名；本次不需要再改 Kotlin 代码或移植鸿蒙。
 
-> 华为之后的个人渠道顺序（vivo / 荣耀 / OPPO / 酷安等）与个人软著前置见 [`../README.md`](../README.md)。
+> 华为之后的个人渠道顺序（vivo / 荣耀 / OPPO 等）与个人软著前置见 [`../README.md`](../README.md)。
 
 应用名称：**准尺** · 开发者：**陈名洋**（个人开发者） · 联系邮箱：**myaiwa@outlook.com**  
 包名：`com.zhunchi.ruler` · 版本：`1.2.1`（versionCode `5`） · 公开隐私政策：<https://m-y-chen.github.io/zhunchi/privacy.html>（版本 `2026-12-30.1`）

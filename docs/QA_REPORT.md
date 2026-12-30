@@ -1,17 +1,47 @@
 # 准尺 · QA 与验证报告
 
+- 更新日期：2026-12-30（Asia/Shanghai）
+- 当前发布：**v1.2.0**（versionCode 4，1,060,594 字节，SHA-256 `718B4C194E5DE70B4861AB6DDB7320BB3C16B7E451C93295CEDBA7CE336169D4`，个人正式发布密钥 `CN=cmy` 签名）
+- 当前版本专项记录：[`docs/QA_MARKERS.md`](QA_MARKERS.md)（隐私合规 50 项、A/B 标线 57 项、签名与权限）；[`docs/WEBSITE_QA.md`](WEBSITE_QA.md)（官网与隐私政策页）；[`store/xiaomi/`](../store/xiaomi/README.md)（商店素材与软著素材，尚未提交/获证）
+- 安装包与校验值：[README](../README.md#立即安装)；发布密钥备份：[`keystore/README.md`](../keystore/README.md)；小米提审清单：[`store/xiaomi/SUBMISSION_CHECKLIST.md`](../store/xiaomi/SUBMISSION_CHECKLIST.md)
+
+## 当前版本 v1.2.0（2026-12-30）
+
+| 检查 | 结果 |
+|---|---|
+| Android JUnit（刻度/校准/参照物 52 + A/B 标线 16 + 隐私政策 4） | **72 / 72** 通过 |
+| release 端到端 · 隐私同意/政策/About/开发者（`tools/qa/compliance.mjs`） | **50 / 50** 通过 |
+| release 端到端 · A/B 标线，含首启同意（`tools/qa/markers.mjs`） | **57 / 57** 通过 |
+| Android Lint / 构建 | 0 errors、16 warnings（非阻断）；`assembleDebug`、`assembleRelease`、`testDebugUnitTest` 成功 |
+| 签名 / 权限 | 正式发布证书 `CN=cmy`（非 debug）；仅 1 条 AndroidX 签名级内部权限，无 `INTERNET` 或用户权限 |
+| 官网站点测试 | **46 / 46** 通过（ruler-core 19 + site-content 13 + privacy-policy 14） |
+| 官网浏览器自动化 | **230 / 230** 通过；隐私政策页 320–1440 px 检查通过 |
+| axe-core | **14 个状态 0 violations**（含隐私页桌面/移动） |
+| GitHub Pages | run #5 成功，部署提交 `846e032`；主页、隐私页与 APK 1,060,594 B/SHA-256 线上复核通过 |
+| 小米商店 | 图标、5 张 1080×1920 截图、文案、提审清单、软著素材已就绪；**未提交审核，尚无软著证书/备案号** |
+
+**结论：通过（本地自动化与模拟器范围）。** v1.2.0 在正式签名 release 上完成了首启隐私同意、拒绝退出、同意持久化、App 内完整政策、About 开发者信息、A/B 标线回归与官网部署复核；无崩溃、无 ANR。
+
+> 本轮仍在**模拟器**（Android 16 / API 36）上验证，真实小米手机 + 实物的物理精度与安装体验未覆盖；商店提交、个人实名、软著与可能的备案需开发者本人完成。详见 [QA_MARKERS.md](QA_MARKERS.md) 与 [README 的已知限制](../README.md#已知限制与后续可做)。
+
+---
+
+## v1.0.0 历史基线（2026-12-29）
+
 - 验证日期：2026-12-29
-- 历史交付包：v1.0.0（1,027,826 字节，SHA-256 `0FD3504CD77E71E74405D5BC2D006533F28F5C21C77D27FB3E507B42AE4EA675`；已由 v1.1.0 取代并从 `dist/` 移除，本报告保留为刻度/校准基线）
-- v1.1.1（当前版本；v1.1.0 加入 A/B 标线，v1.1.1 为文案整理）：[`docs/QA_MARKERS.md`](QA_MARKERS.md)（A/B 标线测距）；APK 与最新校验值见 [README](../README.md#立即安装)
+- 历史交付包：v1.0.0（1,027,826 字节，SHA-256 `0FD3504CD77E71E74405D5BC2D006533F28F5C21C77D27FB3E507B42AE4EA675`；已由后续版本取代并从 `dist/` 移除）
+- 后续版本记录：v1.1.0 加入 A/B 标线、v1.1.1 做文案整理（两者均为调试证书签名，已被 v1.2.0 取代）；当前说明见 [QA_MARKERS.md](QA_MARKERS.md)
 - 测试环境：AVD `lh_android`（Android 16 / API 36，x86_64，1080 × 2400，420 dpi，headless），Windows 10 主机
 - 被测包：
-  - release `com.zhunchi.ruler`（R8 压缩，最终包 SHA 见上）
+  - release `com.zhunchi.ruler`（R8 压缩，v1.0.0 包 SHA 见上）
   - debug `com.zhunchi.ruler.debug`（仅用于 `run-as` 验证 SharedPreferences 落盘）
 - 原始证据：`tools/qa/artifacts/round1/`、`round2/`、`round3/`、`round4/`（截图、uiautomator XML、logcat、像素测量 JSON）
 - QA 工程师完整原始报告（含逐项坐标、截图索引与修复追踪）：[`docs/qa/QA_ROUND4_REPORT.md`](qa/QA_ROUND4_REPORT.md)
-- 复现脚本：[`tools/qa/qa.ps1`](../tools/qa/qa.ps1)、[`tools/qa/measure_ticks.py`](../tools/qa/measure_ticks.py)、[`tools/qa/README.md`](../tools/qa/README.md)
+- 复现脚本（历史基线）：[`tools/qa/qa.ps1`](../tools/qa/qa.ps1)、[`tools/qa/measure_ticks.py`](../tools/qa/measure_ticks.py)、[`tools/qa/README.md`](../tools/qa/README.md)
 
-## 结论
+> 以下第 1–6 节保留 v1.0.0 的原始验收记录（当时使用调试签名，后由 v1.2.0 正式签名取代）；其中“当前版本”“上架前需更换签名”等表述均指 v1.0.0 当时状态，不代表 v1.2.0。
+
+### v1.0.0 结论
 
 **通过。** 在最终 release 包上完成了从首次启动、实物校准、保存、冷启动持久化、旋转、翻转零点、五种单位切换、About 信息、清除校准到引导卡分支的端到端验证；无崩溃、无 ANR、无阻断问题。52 个单元测试全部通过，Android Lint 0 errors；校准后的刻度间距与理论值在全部检查点上误差均小于 0.5 px（容差 ±2 px）。
 
@@ -175,7 +205,7 @@ TEST-com.zhunchi.ruler.data.CalibrationReferenceTest.xml tests=6   failures=0  e
 - 未覆盖多品牌真机、折叠屏内外屏切换、外接显示器、分屏/小窗、超大字体/极小屏幕、触控笔等场景；相关逻辑按屏幕签名与安全区设计，但未经真机矩阵验证。
 - 16.735 px/mm 竖屏时 10 cm 超出可视范围；不同校准值和屏幕尺寸的可读量程不同。
 - 未实现双轴独立校准（假设方形像素）、1/32 与 1/64 英寸、英尺-英寸分数记法、角度/水平仪。
-- release 包使用本机调试证书签名，仅适合侧载体验；上架前请更换自己的发布签名（见 README）。
+- v1.0.0 的 release 包使用本机调试证书签名，仅适合侧载体验；该历史签名已由 v1.2.0 的个人正式发布密钥取代（见 README）。
 - 极端字体缩放下底部控件可能拥挤，标尺数字可能因防重叠而减少标注，但刻度位置不变。
 - 已校准后重新进入校准页时，参照物默认回到当前屏幕放得下的首选（通常为银行卡长边），已保存的 px/mm 仍会代入；About 中「参照」反映最近一次保存，若重新保存则更新为本次参照。
 - 未校准状态下「先用估算」的关闭状态在旋转与页面往返中保持，但冷启动后会重新显示完整引导卡；这是有意的提醒。

@@ -68,9 +68,9 @@ npm test
 - `site-content.test.mjs`（13）：中英字典键集一致；HTML 和 JS 引用的全部 `data-i18n` 键存在；本地资源链接存在；无内联脚本、无远程第三方资源、无内联事件；外部绝对 URL 只允许指向本站与 GitHub 仓库；canonical / Open Graph / Twitter 图片指向线上 HTTPS 地址；图片都有 alt；ID 唯一；参照物与单位按钮齐全；标线读数、添加/删除按钮与 aria 结构齐全；标线不进入校准存储；标线播报复用既有 polite live region。
 - `privacy-policy.test.mjs`（14）：`privacy.html` 存在且为独立可索引静态文档；开发者 cmy、邮箱、版本、生效/更新日期、包名与公开 URL；中英文各 10 个条款标题与目录、关键数据实践披露；无脚本、内联样式或远程资源；本地链接可解析、外链仅限本站与 `mailto:`；语义结构、唯一 ID 与页内锚点；返回官网与下载区；首页 `#privacy` 保留且新增 `privacy.html` 链接与新增 i18n 键；与原生 `PrivacyPolicy.kt` 的条款、摘要、版本、日期和身份字段同步；GitHub Pages 工作流复制 `privacy.html`；不虚构备案号/公司名/地址/电话；标签闭合。
 
-浏览器端 QA（需本机 Chrome + Puppeteer，见 `docs/WEBSITE_QA.md`）：既有 78 项回归（桌面 / 移动布局、中英文、在线试尺单位/翻转/校准/持久化/清除、DPR 变化后校准失效/恢复、画廊筛选/灯箱/键盘/翻译、复制 SHA、APK 下载完整性与哈希、移动菜单、320–1440 px 无横向溢出）全部通过；A/B 标线专项再覆盖 desktop 66、校准/键盘 29、边缘/标签 17、合成指针 6、移动/320 px 34 项，合计 **230 项全部通过**。axe-core 在桌面中文/英文/校准/标线状态与 390/320 px 移动端共 **12 个状态 0 violations**（同时修复了 320 px 下公式与命令代码块不可聚焦的既有问题）。原始输出见 `docs/qa/website-markers-browser-qa.txt`、`docs/qa/website-axe.txt`。
+浏览器端 QA（需本机 Chrome + Puppeteer，见 `docs/WEBSITE_QA.md`）：既有 78 项回归（桌面 / 移动布局、中英文、在线试尺单位/翻转/校准/持久化/清除、DPR 变化后校准失效/恢复、画廊筛选/灯箱/键盘/翻译、复制 SHA、APK 下载完整性与哈希、移动菜单、320–1440 px 无横向溢出）全部通过；A/B 标线专项再覆盖 desktop 66、校准/键盘 29、边缘/标签 17、合成指针 6、移动/320 px 34 项，合计 **230 项全部通过**。axe-core 在桌面中文/英文/校准/标线/已校准状态、390/320 px 移动端与隐私政策页桌面/移动共 **14 个状态 0 violations**（同时修复了 320 px 下公式与命令代码块不可聚焦的既有问题）。隐私政策页另以 headless Chrome 在 320–1440 px 检查无横向溢出、首页入口跳转、无脚本/无远程资源与 200 响应。原始输出见 `docs/qa/website-browser-qa.txt`、`docs/qa/website-markers-browser-qa.txt`、`docs/qa/website-privacy-qa.txt`、`docs/qa/website-axe.txt`。
 
-隐私政策页不加载 JavaScript，不在上述 JS 交互回归范围内；本次已用 headless Chrome 做 320 / 390 / 768 / 1024 / 1440 px 冒烟核对（无横向溢出、锚点不被吸顶头遮挡、长权限名与 URL 可换行、首页中英文入口正常），完整浏览器回归仍以发布前 QA 为准。
+隐私政策页不加载 JavaScript，不在上述 JS 交互回归范围内；本次已用 headless Chrome 做 320 / 390 / 768 / 1024 / 1440 px 核对（无横向溢出、锚点不被吸顶头遮挡、长权限名与 URL 可换行、首页中英文入口正常），完整浏览器回归仍以发布前 QA 为准。
 
 ## 更新 APK 版本时
 

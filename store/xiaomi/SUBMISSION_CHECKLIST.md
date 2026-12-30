@@ -57,7 +57,7 @@ certutil -hashfile dist\zhunchi-1.2.0.apk SHA256
 - [x] 权限：只有 `com.zhunchi.ruler.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`（签名级内部权限），无 INTERNET / 无用户权限。
 - [x] 单元测试：72 / 72；Android Lint：0 errors；`assembleRelease` 成功。
 - [x] 模拟器合规回归：`tools/qa/compliance.mjs`（release）50 / 50；`tools/qa/markers.mjs`（release）57 / 57。
-- [x] 官网：46 项站点测试；230 项浏览器检查；12 个 axe 状态 0 违规；隐私页 axe 0 违规。
+- [x] 官网：46 项站点测试；230 项浏览器检查；14 个 axe 状态 0 违规（含隐私页桌面/移动）。
 - [x] 隐私政策 URL 已在公网可访问（部署后复核）；并随 `site/privacy.html` 进入 Pages 产物。
 
 ## 3. 小米后台创建应用（按顺序）

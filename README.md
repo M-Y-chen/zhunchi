@@ -16,17 +16,17 @@
 - **A/B 双标线，自动读距离**：拖动橙色 A 起点对齐物体一端，点底部「添加 B」加上深色终点标线并拖到另一端，读数会按当前单位实时显示（同时给出 `≈ mm`）；「删除 B」收起终点标线。两条标线始终 A ≤ B，重叠时标签会向两侧错开，仍可分别拖动。翻转刻度方向时 A/B 随刻度一起镜像，读数不变。
 - **全屏、无打扰**：没有弹窗、账号、登录、积分或推荐；测量时屏幕保持常亮。
 - **校准只属于这台屏幕**：切换屏幕、分辨率或折叠屏内外屏后，旧校准会自动失效并提示重新校准，不会悄悄沿用旧数值。
-- **隐私优先**：无网络权限、无统计或推送 SDK；不申请任何用户权限。校准和偏好只写入应用私有目录，并关闭了系统备份。
+- **隐私优先，先同意再使用**：首次启动先展示隐私同意页，必须主动勾选才能继续，不同意可直接退出；同意版本只保存在本机，政策更新后需重新确认。完整十节隐私政策可在 App 内（同意页、About）与官网公开查看。应用无网络权限、无统计或推送 SDK，不申请任何用户权限；校准和偏好只写入应用私有目录，并关闭了系统备份。
 - **原生 Kotlin + Jetpack Compose**：release APK 约 1 MB，最低支持 Android 8.0（API 26）。
 
 ## 立即安装
 
-可安装的 release APK：[`dist/zhunchi-1.1.1.apk`](dist/zhunchi-1.1.1.apk)（1,044,206 字节）
-SHA-256：`5E6F9F7B67A41D5A21272E5777523A5E10CCA49F74316C1C0CC2A1FDDC1186A1`
+**当前版本：v1.2.0**（versionCode 4），个人正式发布密钥签名。可安装的 release APK：[`dist/zhunchi-1.2.0.apk`](dist/zhunchi-1.2.0.apk)（1,060,594 字节）
+SHA-256：`718B4C194E5DE70B4861AB6DDB7320BB3C16B7E451C93295CEDBA7CE336169D4`
 
 ```powershell
 # 手机开启 USB 调试后（或直接把 APK 传到手机点击安装）
-adb install -r dist/zhunchi-1.1.1.apk
+adb install -r dist/zhunchi-1.2.0.apk
 ```
 
 ```powershell
@@ -37,11 +37,27 @@ adb install -r dist/zhunchi-1.1.1.apk
 
 **系统要求**：Android 8.0（API 26）及以上；自适应图标在 Android 8+ 均可显示。APK 内含 `arm64-v8a`、`armeabi-v7a`、`x86`、`x86_64` 四种 ABI，覆盖真机与模拟器。
 
-> **签名说明**：`dist/` 中的 APK 用本机 Android 调试证书签名，适合直接侧载体验与自用，不是应用商店发布签名。要发布到应用商店或长期维护升级，请按[配置自己的发布签名](#配置自己的发布签名)生成并保管自己的 keystore。应用商店上架时还需自行创建开发者账号、隐私政策与商品资料。
+> **签名说明**：v1.2.0 起，`dist/` 中的 APK 使用开发者 cmy 的个人正式发布密钥（证书 `CN=cmy`，SHA-256 `8DEFCDDA…D7D118`）签名，后续升级沿用同一签名；私钥与密码只保存在本机（均已被 `.gitignore` 排除），**请按 [`keystore/README.md`](keystore/README.md) 离线备份**。缺少 `keystore.properties` 时 release 构建不会回退到 debug 签名，而是产出未签名包。v1.1.1 及更早的 APK 为调试证书签名，与 v1.2.0 签名不一致，手机上如装过旧版必须先卸载再装 v1.2.0。商店上架仍需开发者本人完成账号实名、资质与后台提交，详见[小米应用商店上架包](store/xiaomi/README.md)。
+
+## 小米应用商店上架包
+
+面向个人开发者 cmy 的 v1.2.0 上架材料已整理在 [`store/xiaomi/`](store/xiaomi/README.md)，**目前是“材料就绪、尚未提交审核”的状态，并未上架或取得软著/备案**。
+
+| 材料 | 位置 |
+|---|---|
+| 正式签名 APK（1,060,594 B） | [`dist/zhunchi-1.2.0.apk`](dist/zhunchi-1.2.0.apk) |
+| 512×512 应用图标 | [`store/xiaomi/icon-512.png`](store/xiaomi/icon-512.png) |
+| 5 张 1080×1920 商店截图（cm、mil、校准、翻转、隐私与开发者） | [`store/xiaomi/screenshots/`](store/xiaomi/screenshots/) |
+| 应用名称、一句话简介、534 字介绍、8 个关键词、更新说明 | [`store/xiaomi/LISTING.md`](store/xiaomi/LISTING.md) |
+| 提审步骤、资质说明、后台填写与常见驳回 | [`store/xiaomi/SUBMISSION_CHECKLIST.md`](store/xiaomi/SUBMISSION_CHECKLIST.md) |
+| 软著申请素材：申请信息草稿、60 页源代码 PDF、10 页说明书 PDF、截图 | [`store/xiaomi/copyright/`](store/xiaomi/copyright/README.md) |
+| 公网隐私政策（商店后台填写） | <https://m-y-chen.github.io/zhunchi/privacy.html> |
+
+**只能由开发者本人完成的部分**：小米开发者账号注册与个人实名认证；软件著作权登记（或小米认可的电子版权认证）并取得证书；按后台校验结果确认是否需要 APP 备案（本应用纯离线、无网络权限，可能符合无需备案情形，但须以官方审核为准，不要填写虚假备案号）；最后在小米后台提交 APK、截图、文案和隐私政策链接。真实小米手机上的校准精度与安装体验也建议提交前亲自复核。
 
 ## 产品网页（官网）
 
-**已上线：<https://m-y-chen.github.io/zhunchi/>**  
+**已上线：<https://m-y-chen.github.io/zhunchi/>** · 公开隐私政策：<https://m-y-chen.github.io/zhunchi/privacy.html>  
 源码仓库：<https://github.com/M-Y-chen/zhunchi>
 
 官网位于 [`site/`](site/)，已通过 GitHub Actions 发布到独立项目路径（不影响 LearnHarness 的 `m-y-chen.github.io` 主页）。它参考了 [m-y-chen.github.io](https://m-y-chen.github.io/) 的产品主页结构（固定导航、Hero、数据条、功能、实拍截图、下载与校验、隐私、FAQ），但使用准尺自己的深墨 + 朱砂橙 + 暖纸视觉，并额外加入了一个**可以真正校准和切换单位的网页版直尺**。
@@ -50,8 +66,9 @@ adb install -r dist/zhunchi-1.1.1.apk
 
 - **中 / EN 双语**：默认中文，右上角切换英文；`?lang=en` 可直接分享英文页面。
 - **在线试尺**：Canvas 绘制；cm / mm / in / ft / mil；支持银行卡长边/短边与直尺 3 / 5 / 10 cm 参照，可拖动橙色端点、滑块、±1 px 微调，保存到浏览器 `localStorage`，并能在缩放或 DPR 变化后提示重新校准。网页版同样支持可拖动 A 起点、添加/删除 B 终点与实时距离读数；支持鼠标、触摸和键盘方向键，翻转时 A/B 随刻度镜像。
-- **真实截图与灯箱**：8 张测试构建实拍；筛选、灯箱放大、键盘操作、切换语言时同步翻译。
-- **下载与校验**：站内自带同一份 `zhunchi-1.1.1.apk`，SHA-256 复制、Windows / macOS / Linux 校验方法、调试签名与未知来源说明。
+- **真实截图与灯箱**：8 张真实 App 实拍，其中首启隐私同意页与 About 的隐私/开发者信息已更新为 v1.2.0；筛选、灯箱放大、键盘操作、切换语言时同步翻译。
+- **下载与校验**：站内自带同一份 `zhunchi-1.2.0.apk`，SHA-256 复制、Windows / macOS / Linux 校验方法、个人正式发布密钥签名说明与旧版调试签名卸载提示。
+- **隐私政策独立页**：`privacy.html` 为无脚本、无远程资源的中英双语全文（10 个条款），包含版本 2026-12-30、开发者 cmy、联系邮箱、包名与公开 URL；首页隐私区与页脚均有入口。
 - **隐私承诺一致**：本站不加载分析、第三方字体或 CDN；文案明确区分「无网络权限 / 无用户权限」与唯一一条 AndroidX 签名级内部权限。
 - **自动部署**：自带 [`.github/workflows/pages.yml`](.github/workflows/pages.yml)；每次推送 `site/**` 到 `main` 都会自动重新发布 Pages。也支持本地预览或复制到个人站根目录。
 
@@ -60,18 +77,29 @@ adb install -r dist/zhunchi-1.1.1.apk
 ```powershell
 cd site
 node serve.mjs          # http://127.0.0.1:4173/
-npm test                # 32 个站点测试
+npm test                # 46 个站点测试（ruler-core 19 + site-content 13 + privacy-policy 14）
 ```
 
 截图与说明：[官网桌面端](docs/screenshots/website-desktop.png) · [在线试尺](docs/screenshots/website-demo.png) · [手机端](docs/screenshots/website-mobile.png) · 详细说明见 [`site/README.md`](site/README.md) 与 [`docs/WEBSITE_QA.md`](docs/WEBSITE_QA.md)。
 
-> v1.1.1 官网已部署成功（Actions run #4，提交 `9d65964`），线上页面、资源、APK 大小与 SHA-256 均复核通过；页面通过浏览器自动化 **230 项**检查（78 项既有回归 + 152 项 A/B 标线与移动端专项）、axe-core 在 12 个桌面/移动/校准态下 **0 违规**。官网公开文案不展示单元测试数量、测试构建或 QA 报告；发布步骤、OG/canonical 与 APK 版本更新方法见 [`site/README.md`](site/README.md)，线上与本地验收细节见 [`docs/WEBSITE_QA.md`](docs/WEBSITE_QA.md)。
+> v1.2.0 官网已部署成功（Actions run #5，提交 `846e032`），线上主页、隐私政策页、资源与 APK 大小/SHA-256 均复核通过；页面通过浏览器自动化 **230 项**检查（78 项既有回归 + 152 项 A/B 标线与移动端专项），隐私政策页另做 320–1440 px 检查与桌面/移动 axe 扫描；axe-core 在 **14 个状态**下 **0 违规**。官网公开文案仍不展示单元测试数量、测试构建或 QA 报告；发布步骤、OG/canonical 与 APK 版本更新方法见 [`site/README.md`](site/README.md)，线上与本地验收细节见 [`docs/WEBSITE_QA.md`](docs/WEBSITE_QA.md)。
 
 ## 怎么用
 
+### 0. 首次打开：先同意隐私政策
+
+首次安装或清除应用数据后打开，会先看到「先了解隐私，再开始测量」页，直尺功能此时不可用。
+
+1. 阅读摘要，可点「查看完整隐私政策」阅读十节全文；返回后仍停留在同意页。
+2. 主动勾选「我已阅读并同意《准尺隐私政策》」后，「同意并继续」才会生效；未勾选时点击不会进入直尺。
+3. 同意后只在本机保存政策版本 `2026-12-30`，之后冷启动不再重复询问；若未来政策版本更新，会再次展示同意页。
+4. 点「不同意并退出」会直接退出应用，不写入同意版本；下次启动仍会看到同意页。
+
+同意后随时可在右上角 ⓘ →「隐私与开发者」查看完整政策、开发者 cmy 与联系邮箱 `myaiwa@outlook.com`。公网版本：<https://m-y-chen.github.io/zhunchi/privacy.html>。
+
 ### 1. 先校准
 
-首次打开会看到「先校准，再测量」卡片；也可随时点顶部的「未校准 / 已校准」胶囊或底部「校准刻度」。
+同意隐私政策后首次进入直尺页，会看到「先校准，再测量」卡片；也可随时点顶部的「未校准 / 已校准」胶囊或底部「校准刻度」。
 
 1. 选一个参照物（页面上方标签）：默认优先用**银行卡/身份证长边 85.60 mm**。竖屏放不下更长参照时，会自动提供放得下的选项，并提示「横屏可用更长参照」；旋转到横屏即可看到全部四种参照。
 2. 把实物贴齐屏幕上的两条标线：深色线是起点，橙色线是可拖动的终点。例如选「银行卡长边」时，让卡片长边两端分别落在两条标线上。
@@ -128,7 +156,7 @@ npm test                # 32 个站点测试
 
 ### 已做的校验
 
-- **纯函数单元测试**：68 个 JUnit 测试覆盖各单位刻度数量/层级/标签、边界容差、`pxPerMm` 换算与非法输入、参照物适配，以及 A/B 标线的增删、钳制、距离与五种单位读数格式，全部通过。其中刻度/校准/参照物 52 个，A/B 标线 16 个（详见[验证结果](#验证结果)）。
+- **纯函数单元测试**：72 个 JUnit 测试覆盖各单位刻度数量/层级/标签、边界容差、`pxPerMm` 换算与非法输入、参照物适配、A/B 标线的增删/钳制/距离与五种单位读数格式，以及隐私政策的版本、日期、开发者、公开 URL 与条款完整性，全部通过。其中刻度/校准/参照物 52 个，A/B 标线 16 个，隐私政策 4 个（详见[验证结果](#验证结果)）。
 - **校准闭环**：在 Android 16 / API 36 模拟器（1080×2400、420 dpi）上实测了拖动、1 px 微调、切换参照、保存、旋转、冷启动后持久化、清除校准。
 - **像素测量**：对校准后的截图做暗像素峰值检测，测量主刻度线间距，与 `px/mm × 10` 的理论值对照（见[验证结果](#验证结果)）。
 
@@ -143,12 +171,16 @@ npm test                # 32 个站点测试
 
 ## 隐私与离线
 
+- **先同意再使用**：首次启动由隐私同意门禁拦截；必须主动勾选并确认才能进入直尺，「不同意并退出」不会授予同意。
+- **同意版本本地保存**：只记录 `privacy_consent_version`（当前 `2026-12-30`）；政策版本升级后需重新同意。
+- **完整政策两处可达**：同意页与 About →「隐私与开发者」均可打开 App 内十节全文；官网提供无脚本双语全文 <https://m-y-chen.github.io/zhunchi/privacy.html>。
+- **开发者信息**：开发者 cmy，联系邮箱 `myaiwa@outlook.com`；无账号系统，也不收集账号或联系方式。
 - 没有统计 SDK、崩溃上报 SDK、推送 SDK、账号系统或网络请求代码。
 - Manifest 未声明 `INTERNET` 或任何用户权限。唯一一条自动合并的权限是 AndroidX 的签名级内部权限 `com.zhunchi.ruler.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`（仅用于系统动态接收器的安全隔离，不向用户申请，也不涉及网络或数据收集）。
-- 所有校准和偏好只保存在应用私有 `SharedPreferences`（`zhunchi_prefs`）。
+- 校准值、单位偏好与隐私同意版本只保存在应用私有 `SharedPreferences`（`zhunchi_prefs`）；A/B 标线位置不落盘。
 - `android:allowBackup="false"`：不参与系统自动备份/恢复。
 - 应用可完全离线使用；首次启动后不再需要任何网络。
-- 可在 About 中一键「清除校准数据」。
+- 可在 About 中一键「清除校准数据」；校准、单位偏好与同意版本各自独立，清除校准不会撤销已给的隐私同意。
 
 ## 截图
 
@@ -162,15 +194,17 @@ npm test                # 32 个站点测试
 
 重叠时标签错开、翻转镜像与校准后保留标线的实拍见 [`android-markers-fanned-tags.png`](docs/screenshots/android-markers-fanned-tags.png)、[`android-markers-flipped.png`](docs/screenshots/android-markers-flipped.png) 与 [`android-markers-qa-calibrated.png`](docs/screenshots/android-markers-qa-calibrated.png)。
 
+首启隐私同意、App 内完整政策与 About 开发者信息：[`android-consent-gate.png`](docs/screenshots/android-consent-gate.png)、[`android-privacy-policy.png`](docs/screenshots/android-privacy-policy.png)、[`android-about-developer.png`](docs/screenshots/android-about-developer.png)；官网页面的桌面/移动实拍见 [`privacy-policy.png`](docs/screenshots/privacy-policy.png)、[`privacy-policy-mobile.png`](docs/screenshots/privacy-policy-mobile.png)。
+
 ## 验证结果
 
-> 详细报告：[docs/QA_MARKERS.md](docs/QA_MARKERS.md)（v1.1.x A/B 标线测距：55 项 release 端到端、单元测试、截图与边界）；[docs/QA_REPORT.md](docs/QA_REPORT.md)（v1.0.0 刻度/校准基线：逐步坐标、截图清单、异常排查与原始产物路径）。
+> 详细报告：[docs/QA_MARKERS.md](docs/QA_MARKERS.md)（v1.2.0：隐私合规 50 项 + A/B 标线 57 项 release 端到端、签名权限、截图与边界）；[docs/WEBSITE_QA.md](docs/WEBSITE_QA.md)（官网 46 个站点测试、230 项浏览器检查、14 个 axe 状态与线上复核）；[docs/QA_REPORT.md](docs/QA_REPORT.md)（包含 v1.2.0 当前交付摘要与 v1.0.0 刻度/校准历史基线：逐步坐标、截图清单、异常排查与原始产物路径）。
 
 ### 自动化单元测试
 
 ```text
 > Task :app:testDebugUnitTest
-68 tests, 0 failures, 0 errors, 0 skipped
+72 tests, 0 failures, 0 errors, 0 skipped
 ```
 
 | 测试类 | 用例数 | 内容 |
@@ -181,28 +215,31 @@ npm test                # 32 个站点测试
 | `RulerUnitTest` | 5 | 单位枚举与 `fromKey` |
 | `CalibrationReferenceTest` | 6 | 参照物尺寸、适配判断、偏好顺序 |
 | `MarkerMathTest` | 16 | A/B 增删默认值、A≤B 与量程钳制、非法输入、距离、五种单位读数格式与 Locale 无关性 |
+| `PrivacyPolicyTest` | 4 | 隐私政策版本/日期、开发者与联系邮箱、公开 URL、十条条款与摘要完整性 |
 
 ### 模拟器端到端（release APK）
 
-#### v1.1.1 · A/B 标线测距（当前 release；v1.1.0 起加入该功能）
+#### v1.2.0 · 隐私合规、正式签名与 A/B 标线（当前 release）
 
 ```text
 设备：Android 16 / API 36，x86_64，1080×2400，420 dpi（AVD lh_android）
-包名：com.zhunchi.ruler；版本：1.1.1（versionCode 3）
-APK：1,044,206 字节；SHA-256 5E6F9F7B…1186A1；仍为调试证书签名
+包名：com.zhunchi.ruler；版本：1.2.0（versionCode 4）；minSdk 26 / targetSdk 36
+APK：1,060,594 字节；SHA-256 718B4C194E5DE70B4861AB6DDB7320BB3C16B7E451C93295CEDBA7CE336169D4
+签名：个人正式发布密钥 CN=cmy, OU=Zhunchi, O=cmy, C=CN；证书 SHA-256 8DEFCDDA…D7D118
 ```
 
-**结论：通过。** 新增的 A/B 标线测距在 **release APK 上 55/55 项通过**（debug 构建 55/55 项通过）；独立复跑脚本见 [`tools/qa/markers.mjs`](tools/qa/markers.mjs)，原始输出见 [`docs/qa/android-markers-release.txt`](docs/qa/android-markers-release.txt)，完整说明见 [`docs/QA_MARKERS.md`](docs/QA_MARKERS.md)。
+**结论：通过。** 正式签名 release 上，隐私与开发者合规脚本 **50/50** 通过，A/B 标线脚本（含首启同意引导）**57/57** 通过；无崩溃、无 ANR。复跑脚本：[`tools/qa/compliance.mjs`](tools/qa/compliance.mjs)、[`tools/qa/markers.mjs`](tools/qa/markers.mjs)；原始输出：[`docs/qa/android-compliance-release.txt`](docs/qa/android-compliance-release.txt)、[`docs/qa/android-markers-release.txt`](docs/qa/android-markers-release.txt)；完整说明见 [`docs/QA_MARKERS.md`](docs/QA_MARKERS.md)。
 
-- **增删 B 与默认值**：未添加时读数为安静的「点 ＋ 添加终点 B」；点「添加 B」得到 `3.00 cm / ≈ 30.0 mm`，按钮切为「删除 B」；删除后读数和画布语义同步清空，再添加仍从当前 A 生成 30 mm 跨度。
-- **双向拖动**：在竖屏分别拖动 B、A，读数随手指实时更新；实际读数 `4.78 cm / 47.8 mm`、`3.79 cm / 37.9 mm`（adb 注入手势的落点存在几个像素误差，脚本以毫米容差和读数自洽校验）。横屏拖动同样生效，实测 `4.14 cm / 41.4 mm`。
-- **A ≤ B 与重叠**：把 A 拖过 B 时被钳制在同一位置，读数归零为 `0.00 cm / 0.0 mm`；此时 A/B 标签向两侧扇形错开，抓取 A 标签仍能单独拖动 A（实测 `0.29 cm / 2.9 mm`），截图见 [`android-markers-fanned-tags.png`](docs/screenshots/android-markers-fanned-tags.png)。
-- **单位**：`mm / in / mil / ft / cm` 下读数依次为 `30.0 mm`、`1.181 in`、`1181 mil`、`0.098 ft`、`3.00 cm`；非 mm 单位都保留 `≈ mm` 换算。
-- **翻转**：翻转后 A/B 随刻度镜像，读数保持 `3.00 cm` 不变；在翻转态向上拖 B 100 px，读数增至 `3.58 cm / 35.8 mm`（镜像方向正确）；翻回后仍为 `3.58 cm`。
-- **旋转**：竖屏 → 横屏保持跨度；横屏 A→B 行与「删除 B」均正常，拖动后 `4.14 cm / 41.4 mm`；转回竖屏读数不变。
-- **校准往返**：带 A/B 进入校准，选「直尺 5 cm」并 +1 px，保存后 `px/mm` 从 `16.535` 变为 `16.555`；标线位置与跨度（`4.14 cm`）保留，读数和画布语义都从「系统估算」切到「已校准」。
-- **About / 冷启动**：About 显示「版本 1.1.1」并包含新的标线说明；冷启动后校准保持「已校准」，A/B 按设计复位（A = 0、无 B）。
-- **无障碍**：画布语义包含「标记 A 到 B 距离 …」；读屏可通过自定义操作让 A/B 以 1 mm 步长靠近/远离对方；添加/删除按钮和读数文本均可聚焦朗读。脚本另验证了 320–1440 px 的网页版，见 [官网验证记录](docs/WEBSITE_QA.md)。
+- **首启同意门禁**：清空数据后先显示「先了解隐私，再开始测量」，直尺不可用；必须主动勾选同意项，「同意并继续」才生效；未勾选点击不会进入直尺。系统 BACK 与点击页外都不会授予同意。
+- **完整政策与返回**：同意页和 About →「隐私与开发者」都能打开十节全文，含开发者 cmy、邮箱 `myaiwa@outlook.com`、版本 `2026-12-30`、公开 URL；返回后分别回到同意页或直尺。
+- **同意持久化**：同意后本机仅写入 `privacy_consent_version=2026-12-30`，冷启动跳过同意页；政策版本变化会重新要求同意。
+- **拒绝并退出**：未同意时点「不同意并退出」直接退出，不进入直尺；再次启动仍显示同意页。
+- **About**：显示版本 `1.2.0`、「隐私与开发者」、开发者 `cmy`、邮箱与「查看完整隐私政策 →」入口。
+- **A/B 标线回归**：首启同意后添加 B 得 `3.00 cm / ≈ 30.0 mm`；拖动 B 实测 `4.73 cm`、拖动 A 实测 `3.53 cm`；A 拖过 B 被钳制到 `0.00 cm`，标签扇形错开后仍可单独抓取 A（`0.30 cm`）；删除 B 后语义清空，重新添加恢复 30 mm 跨度；mm/in/mil/ft/cm 读数与翻转、旋转、校准往返、冷启动复位均通过。
+- **签名与权限**：`apksigner verify --print-certs` 为非调试证书 `CN=cmy`；`aapt2 dump permissions` 仅有 AndroidX 签名级内部权限，无 `INTERNET` 或任何用户权限。
+- **构建**：`assembleDebug`、`assembleRelease`、`testDebugUnitTest`、`lintDebug` 均成功；release 经 R8 压缩与资源裁剪；`lintDebug` 为 0 errors、16 warnings（非阻断）。
+
+> 历史说明：v1.1.1 的 A/B 标线首次验收为 release 55/55 通过，但该版本使用调试证书签名，已被 v1.2.0 取代；v1.1.1 及更早 APK 无法覆盖安装到 v1.2.0，需先卸载。当前验收以 v1.2.0 的 50 + 57 项、JUnit 72 项和官网记录为准。
 
 #### v1.0.0 基线：校准、持久化、像素间距
 
@@ -227,8 +264,8 @@ APK：1,044,206 字节；SHA-256 5E6F9F7B…1186A1；仍为调试证书签名
 ### 构建与静态检查
 
 - `assembleDebug`、`assembleRelease`、`testDebugUnitTest` 均成功。
-- `lintDebug`：0 errors（15 条 warning 为版本提示、图标密度、资源精简、`allowBackup` 弃用提示等非阻断项）。
-- Release 经过 R8 压缩与资源裁剪，未启用 `debuggable`。
+- `lintDebug`：0 errors（16 条 warning 为版本提示、图标密度、资源精简、`allowBackup` 弃用提示等非阻断项）。
+- Release 经过 R8 压缩与资源裁剪，未启用 `debuggable`；v1.2.0 交付包已用个人正式发布密钥签名并通过 `apksigner verify`，不是调试证书。
 
 ## 开发与构建
 
@@ -250,7 +287,7 @@ APK：1,044,206 字节；SHA-256 5E6F9F7B…1186A1；仍为调试证书签名
 > 为适配国内网络，`gradle/wrapper/gradle-wrapper.properties` 默认从腾讯云镜像下载 Gradle 8.14.3，并使用官方 SHA-256 校验（`bd7110…3531`）。如果想改用官方源，把 `distributionUrl` 改回 `https\://services.gradle.org/distributions/gradle-8.14.3-bin.zip` 即可；也可以直接使用本机已安装的 Gradle 8.14.3。
 
 ```powershell
-.\gradlew.bat testDebugUnitTest      # 68 个单元测试
+.\gradlew.bat testDebugUnitTest      # 72 个单元测试
 .\gradlew.bat assembleDebug          # debug APK（包名带 .debug 后缀）
 .\gradlew.bat assembleRelease        # release APK
 .\gradlew.bat lintDebug              # Android Lint
@@ -261,9 +298,11 @@ APK：1,044,206 字节；SHA-256 5E6F9F7B…1186A1；仍为调试证书签名
 - Debug：`app/build/outputs/apk/debug/app-debug.apk`，包名 `com.zhunchi.ruler.debug`
 - Release：`app/build/outputs/apk/release/app-release.apk`，包名 `com.zhunchi.ruler`
 
-### 配置自己的发布签名
+### 发布签名
 
-仓库里带有 [`keystore.properties.example`](keystore.properties.example)。复制为 `keystore.properties`，生成并填写自己的 keystore：
+v1.2.0 使用开发者 cmy 的个人正式发布密钥签名；证书信息、密钥备份与轮换注意事项见 [`keystore/README.md`](keystore/README.md)。发布密钥与签名配置**不在仓库中**：`keystore/zhunchi-release.jks` 与根目录 `keystore.properties` 均已被 `.gitignore` 排除，请离线备份，不要提交、上传网盘或外发。
+
+如需在另一台构建机上重建，可使用仓库里的 [`keystore.properties.example`](keystore.properties.example) 作为模板（**已有发布密钥时必须继续使用原密钥**；只有全新生成时才用下面的命令）：
 
 ```powershell
 keytool -genkeypair -v -keystore keystore/zhunchi-release.jks -alias zhunchi `
@@ -273,7 +312,9 @@ Copy-Item keystore.properties.example keystore.properties
 .\gradlew.bat assembleRelease
 ```
 
-`keystore.properties` 与 `*.jks` 已在 `.gitignore` 中，不会被提交。存在 `keystore.properties` 时，release 构建自动使用其中的签名；不存在时回退到本机 debug 签名（方便直接侧载，不适合上架）。更换签名后，已安装的旧签名版本需要先卸载再装新包。
+`assembleRelease` 会读取 `keystore.properties` 中的 `storeFile`、`storePassword`、`keyAlias`、`keyPassword` 并使用其中指定的 keystore；**任何一项缺失都会报错，且不会再回退到 debug 签名**。若整个 `keystore.properties` 不存在，release 构建产出未签名包，避免把调试签名的包误当正式包上传。
+
+> v1.1.1 及更早的 APK 用调试证书签名，与 v1.2.0 正式签名不一致：手机上如装过旧版，必须先卸载再安装 v1.2.0；这也意味着旧版调试包无法通过覆盖安装升级。发布密钥一旦丢失，已上架应用将无法以同一签名更新，请务必按 [`keystore/README.md`](keystore/README.md) 完成至少两份离线备份。
 
 ### 项目结构
 
@@ -287,24 +328,31 @@ app/src/main/java/com/zhunchi/ruler/
 │   └── MarkerMath.kt            # A/B 标线钳制、增删默认值、距离与单位读数（纯 Kotlin）
 ├── data/
 │   ├── DisplayInfo.kt           # 物理分辨率/DPI 与屏幕签名
-│   ├── CalibrationStore.kt      # SharedPreferences 存储
+│   ├── CalibrationStore.kt      # SharedPreferences 存储（校准、单位、隐私同意版本）
+│   ├── PrivacyPolicy.kt         # 隐私政策单一来源：版本、日期、开发者、十条条款
 │   └── CalibrationReference.kt  # 银行卡/直尺参照物及适配判断
 └── ui/
-    ├── RulerApp.kt              # 页面切换、A/B 状态、保存提示、About
+    ├── RulerApp.kt              # 首启隐私门禁、页面切换、A/B 状态、保存提示、About
     ├── RulerScreen.kt           # 直尺页（顶栏、标线状态与钳制、工作区、单位坞）
     ├── RulerCanvas.kt           # 标尺与 A/B 标线绘制、手势命中、无障碍自定义操作
     ├── MarkerControls.kt        # A→B 读数条与添加/删除 B 按钮
     ├── CalibrationScreen.kt     # 校准页（拖动把手、微调、参照选择）
-    ├── AboutSheet.kt            # 关于、单位说明、当前校准、隐私
+    ├── PrivacyScreens.kt        # 首次隐私同意页 + App 内十节隐私政策页
+    ├── AboutSheet.kt            # 关于、单位说明、当前校准、隐私与开发者信息
     ├── UnitCopy.kt              # 单位中文说明
     ├── components/              # 自绘图标、按钮、品牌标
     └── theme/                   # 配色与纸张背景
-app/src/test/java/...            # 68 个 JUnit 测试
-tools/qa/markers.mjs             # A/B 标线端到端脚本（debug / release 均可）
+app/src/test/java/...            # 72 个 JUnit 测试（含 PrivacyPolicyTest）
+tools/qa/compliance.mjs          # 隐私同意、政策、About、开发者与签名合规端到端
+tools/qa/markers.mjs             # A/B 标线端到端（含首启同意引导）
 tools/qa/                        # 模拟器 + adb QA 脚本、报告、截图/XML 产物
-site/                            # 可部署的产品官网（静态 HTML/CSS/JS + 网页版直尺 + 内置 APK）
+tools/make_copyright_pack.py     # 生成软著源代码/说明书 PDF（需 reportlab 与本机中文字体）
+tools/make_store_icon.py         # 生成 512×512 商店图标
+site/                            # 可部署的产品官网（含 privacy.html、网页版直尺、内置 APK 与测试）
+store/xiaomi/                    # 小米上架包：图标、5 张 1080×1920 截图、文案、提审清单、软著素材
+keystore/README.md               # 发布密钥证书信息、备份与构建说明（私钥不在仓库）
 .github/workflows/pages.yml      # GitHub Pages 自动部署工作流
-dist/zhunchi-1.1.1.apk           # 可安装的 release APK
+dist/zhunchi-1.2.0.apk           # 当前正式签名 release APK
 docs/                            # 截图与 QA 报告
 ```
 
@@ -326,6 +374,8 @@ docs/                            # 截图与 QA 报告
 - 若未来需要：1/32 与 1/64 英寸、双轴独立校准、校准历史记录、量角器/水平仪、真实 AR 标定等。
 - 已校准后重新进入校准页时，参照物会重新从当前屏幕放得下的首选开始（通常为银行卡长边），已保存的 px/mm 会代入；About 中「参照」描述的是最近一次保存的校准。若想更新参照记录，重新选择并保存即可。
 - 未校准状态下选择的「先用估算」会在旋转和页面往返中保持，但冷启动后会再次显示校准引导（有意提醒尚未校准）。
+- **上架状态**：小米应用商店尚未提交，软著证书与 APP 备案号（如适用）尚未取得；项目中的商店包与软著素材仅用于准备申请，不代替官方证书或平台审核结果。商店规则和后台字段可能变化，提交时请以官方页面为准。
+- **真实设备**：v1.2.0 自动化验收仍在 Android 16 模拟器完成（物理精度基线见 v1.0.0 报告）；没有在真实小米手机 + 实物的组合上验证，首次提交前建议实机复核首启同意、隐私页、校准与 A/B 标线。
 
 ## 许可与使用
 

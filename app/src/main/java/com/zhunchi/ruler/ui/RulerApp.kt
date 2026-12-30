@@ -39,6 +39,11 @@ fun RulerApp(viewModel: RulerViewModel = viewModel()) {
     var showAbout by rememberSaveable { mutableStateOf(false) }
     var setupDismissed by rememberSaveable { mutableStateOf(false) }
     var savedNotice by remember { mutableStateOf<String?>(null) }
+    // Marker positions are physical mm offsets from the scale zero, so they
+    // survive calibration trips and configuration changes; RulerScreen clamps
+    // them to the workspace whenever the orientation or calibration changes.
+    var markerA by rememberSaveable { mutableStateOf(0f) }
+    var markerB by rememberSaveable { mutableStateOf<Float?>(null) }
 
     // A calibration belongs to the physical display it was made on. Rotating the
     // phone keeps the signature, while switching panels or resolutions invalidates it.
@@ -68,7 +73,11 @@ fun RulerApp(viewModel: RulerViewModel = viewModel()) {
                 calibrated = validCalibration != null,
                 savedNotice = savedNotice,
                 setupDismissed = setupDismissed,
+                markerA = markerA,
+                markerB = markerB,
                 onDismissSetup = { setupDismissed = true },
+                onMarkerAChange = { markerA = it },
+                onMarkerBChange = { markerB = it },
                 onSelectUnit = viewModel::selectUnit,
                 onCalibrate = { screen = AppScreen.CALIBRATION },
                 onAbout = { showAbout = true },

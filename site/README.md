@@ -19,12 +19,12 @@ node serve.mjs
 ## 页面里有什么
 
 - **Hero**：中文主标语「每一格，都算数。」、真实 App 截图与下载 / 在线试尺入口；中英文切换。
-- **功能 Bento**：实物校准示意、绘制公式、五种单位、横竖屏、零点翻转、离线无广告。
+- **功能 Bento**：实物校准示意、绘制公式、五种单位、横竖屏、A/B 双标线自动读数（含翻转镜像）、离线无广告。
 - **三步校准**：三步卡片 + 横屏实拍截图。
-- **在线试尺（网页版）**：Canvas 绘制，cm / mm / in / ft / mil 五种单位；用银行卡长边、短边或真实直尺 3 / 5 / 10 cm 校准；支持拖动橙色端点、滑块、±1 px 微调、翻转零点、保存到 `localStorage`、清除校准。浏览器缩放或 DPR 变化会让旧校准失效并提示重新校准。
+- **在线试尺（网页版）**：Canvas 绘制，cm / mm / in / ft / mil 五种单位；用银行卡长边、短边或真实直尺 3 / 5 / 10 cm 校准；支持拖动橙色端点、滑块、±1 px 微调、翻转零点、保存到 `localStorage`、清除校准。直尺上的橙色 A 线是可拖动的起点，点「添加 B」加入青色终点 B 后，控制区实时读出 A→B 距离（当前单位 + 非 mm 时的 `≈ mm` 换算；未校准时标注「系统估算」，校准后由下方状态行显示「已校准」）。A/B 可用鼠标、触摸或键盘方向键（Shift + 方向键调 A）微调，始终 A ≤ B；翻转零点时 A/B 随刻度一起镜像，距离不变。A/B 位置不写入 `localStorage`，刷新后回到 A = 0、B 未添加。浏览器缩放或 DPR 变化会让旧校准失效并提示重新校准，但不会丢失 A/B。
 - **界面预览**：8 张真实截图，支持分类筛选、灯箱放大、键盘 ← → / Esc、打开灯箱时切换语言。
-- **下载**：内置 [`download/zhunchi-1.0.0.apk`](download/zhunchi-1.0.0.apk)，SHA-256 复制按钮、安装/签名/校验说明。
-- **隐私与 FAQ**：0 广告、无网络权限、本地存储、唯一一条 AndroidX 签名级内部权限的说明；9 个常见问题，包括「真的准吗」「为什么英尺是十进制」。
+- **下载**：内置 [`download/zhunchi-1.1.0.apk`](download/zhunchi-1.1.0.apk)，SHA-256 复制按钮、安装/签名/校验说明。
+- **隐私与 FAQ**：0 广告、无网络权限、本地存储、唯一一条 AndroidX 签名级内部权限的说明；10 个常见问题，包括「真的准吗」「为什么英尺是十进制」「A/B 标线怎么用」。
 - **双语**：默认中文，右上角切换 EN；`?lang=en` 可直接分享英文页面，选择会记在 `localStorage`。
 
 ## 文件结构
@@ -35,7 +35,7 @@ site/
 ├── serve.mjs                # 零依赖本地预览服务器（正确 MIME）
 ├── site.webmanifest
 ├── download/
-│   └── zhunchi-1.0.0.apk    # 与 dist/ 同一文件（1,027,826 B）
+│   └── zhunchi-1.1.0.apk    # 与 dist/ 同一文件（1,044,210 B）
 ├── assets/
 │   ├── css/styles.css       # 全部样式（含响应式与 reduced-motion）
 │   ├── img/
@@ -45,10 +45,10 @@ site/
 │   └── js/
 │       ├── strings.js       # 中英文字典（纯数据）
 │       ├── i18n.js          # 语言状态、data-i18n 应用、meta 更新
-│       ├── ruler-core.js    # 纯函数：单位、刻度、校准数学（Node 可测）
-│       ├── ruler-demo.js    # Canvas 直尺 / 校准面板 / 持久化
+│       ├── ruler-core.js    # 纯函数：单位、刻度、校准数学、A/B 标线几何与读数格式（Node 可测）
+│       ├── ruler-demo.js    # Canvas 直尺 / A/B 标线绘制与拖动 / 校准面板 / 持久化
 │       └── app.js           # 导航、画廊灯箱、复制按钮、初始化
-├── tests/                   # node:test 测试：刻度数学 + 文案/资源/安全约束
+├── tests/                   # node:test 测试：刻度/标线数学 + 文案/资源/安全约束
 ├── package.json
 └── README.md
 ```
@@ -60,18 +60,18 @@ cd site
 npm test
 ```
 
-共 20 个测试：
+共 32 个测试：
 
-- `ruler-core.test.mjs`：刻度规则、标签、边界、长量程、校准互逆/钳制、参照物适配。
-- `site-content.test.mjs`：中英字典键集一致；HTML 和 JS 引用的全部 `data-i18n` 键存在；本地资源链接存在；无内联脚本、无远程第三方资源、无内联事件；外部绝对 URL 只允许指向本站与 GitHub 仓库；canonical / Open Graph / Twitter 图片指向线上 HTTPS 地址；图片都有 alt；ID 唯一；参照物与单位按钮齐全。
+- `ruler-core.test.mjs`（19）：刻度规则、标签、边界、长量程、校准互逆/钳制、参照物适配；A/B 标线默认值、可见范围换算、拖动钳制（0 ≤ A ≤ B ≤ 可见范围）、添加 B 的 30 mm / 右边缘规则、移除 B、翻转镜像与拖动反算；cm / mm / in / ft / mil 距离格式与单小数 mm 换算。
+- `site-content.test.mjs`（13）：中英字典键集一致；HTML 和 JS 引用的全部 `data-i18n` 键存在；本地资源链接存在；无内联脚本、无远程第三方资源、无内联事件；外部绝对 URL 只允许指向本站与 GitHub 仓库；canonical / Open Graph / Twitter 图片指向线上 HTTPS 地址；图片都有 alt；ID 唯一；参照物与单位按钮齐全；标线读数、添加/删除按钮与 aria 结构齐全；标线不进入校准存储；标线播报复用既有 polite live region。
 
-浏览器端 QA（需本机 Chrome + Puppeteer，见 `docs/WEBSITE_QA.md`）：78 项检查覆盖桌面 / 移动布局、中英文、在线试尺单位/翻转/校准/持久化/清除、DPR 变化后校准失效/恢复、画廊筛选/灯箱/键盘/翻译、复制 SHA、APK 下载完整性与哈希、移动菜单、320–1440 px 无横向溢出；axe-core 在桌面中文/英文/校准态与移动端均为 **0 violations**。
+浏览器端 QA（需本机 Chrome + Puppeteer，见 `docs/WEBSITE_QA.md`）：既有 78 项回归（桌面 / 移动布局、中英文、在线试尺单位/翻转/校准/持久化/清除、DPR 变化后校准失效/恢复、画廊筛选/灯箱/键盘/翻译、复制 SHA、APK 下载完整性与哈希、移动菜单、320–1440 px 无横向溢出）全部通过；A/B 标线专项再覆盖 desktop 66、校准/键盘 29、边缘/标签 17、合成指针 6、移动/320 px 34 项，合计 **230 项全部通过**。axe-core 在桌面中文/英文/校准/标线状态与 390/320 px 移动端共 **12 个状态 0 violations**（同时修复了 320 px 下公式与命令代码块不可聚焦的既有问题）。原始输出见 `docs/qa/website-markers-browser-qa.txt`、`docs/qa/website-axe.txt`。
 
 ## 更新 APK 版本时
 
 1. 把新的 APK 复制到 `download/`，同时更新 `dist/`。
 2. 修改 `index.html` 中所有 SHA-256 出现处（`sha__value` 文本、`data-copy` 属性）和大小文案（`download.size` 的中英文字典键）。
-3. 更新版本号文案：`v1.0.0`、`download.version`、`hero.versionNote` 等；中英文都要改。
+3. 更新版本号文案：`v1.1.0`、`download.version`、`hero.versionNote` 等；中英文都要改。
 4. 运行 `npm test`；本地预览核对下载按钮与校验值。
 
 `site/assets/js/strings.js` 是全部文案的唯一来源；页面默认中文写在 HTML 里（为了无 JS 时也能读），修改文案时请同步 `index.html` 与字典。
@@ -98,3 +98,5 @@ npm test
 - 网页版提供直尺 3 / 5 / 10 cm 参照；窄屏会自动选放得下的最短可用参照，并禁用「放不下」的选项（带提示）。
 - 网页版刻度位置同样由 `offsetMm × pxPerMm` 计算，精度校验见 `docs/WEBSITE_QA.md`；但受浏览器缩放与屏幕 DPI 映射影响，**只适合体验与粗略测量**，精密测量请用 Android App 并实物复核。
 - 网页版校准存在浏览器 `localStorage` 的 `zhunchi.web.ruler.v1`；清除站点数据或点「清除校准」即可删除；不上传任何地方。
+- A/B 标线以相对刻度零点的物理毫米偏移保存在当前页面内存中，**不写入 `localStorage`**；刷新后恢复 A = 0、B 未添加。未校准或校准因缩放/DPR 变化失效时，A/B 留在原毫米位置，读数标注「系统估算」；校准保存/清除不会移动标线。
+- 键盘微调只在画布本身获得焦点时生效：B 存在时方向键移动 B，Shift + 方向键移动 A；B 不存在时方向键移动 A。校准模式下方向键仍只调整校准端点。

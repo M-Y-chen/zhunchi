@@ -95,7 +95,7 @@ fun AboutSheet(
                         ),
                     )
                     Text(
-                        text = "屏幕直尺 · 版本 1.0.0",
+                        text = "屏幕直尺 · 版本 1.1.0",
                         color = Zh.InkSoft,
                         style = TextStyle(
                             fontFamily = Zh.Sans,
@@ -140,6 +140,12 @@ fun AboutSheet(
                     color = Zh.InkSoft,
                     style = bodyStyle(),
                 )
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    text = "量程内任意两点都能测：拖动橙色 A 起点标线，点底部「添加 B」增加终点标线，两条标线之间的读数会自动显示；再用右下角按钮删除 B。",
+                    color = Zh.InkSoft,
+                    style = bodyStyle(),
+                )
             }
 
             Spacer(Modifier.height(18.dp))
@@ -154,8 +160,9 @@ fun AboutSheet(
             Spacer(Modifier.height(18.dp))
             AboutSection(number = "03", title = "怎么读") {
                 StepRow(number = "1", title = "先校准", body = "在直尺页点「校准刻度」，按提示让两条标线与实物重合。")
-                StepRow(number = "2", title = "对齐 0 线", body = "让物体边缘贴齐橙色 0 标线，物体另一侧紧贴刻度方向。")
-                StepRow(number = "3", title = "读另一端", body = "看物体另一边缘落在哪一格。旋转手机自动切换横/竖；右上角可翻转零点。")
+                StepRow(number = "2", title = "对齐 A 起点", body = "拖动橙色 A 标线，让它对齐物体的一端。A 标线可以放在量程内任意位置。")
+                StepRow(number = "3", title = "添加并拖动 B", body = "点底部「添加 B」，把深色 B 标线拖到物体另一端；底部会实时显示 A→B 的距离。点「删除 B」收起终点标线。")
+                StepRow(number = "4", title = "也可以直接读刻度", body = "刻度本身固定不动。旋转手机自动切换横/竖；右上角可翻转刻度方向，A/B 标线会随刻度一起翻转，读数不变。")
             }
 
             Spacer(Modifier.height(18.dp))

@@ -1,0 +1,190 @@
+===== desktop.mjs — marker interaction, units, flip, i18n, axe =====
+initial canvas {"x":131,"y":357.671875,"w":1178,"h":190,"right":1309,"bottom":547.671875} maxMm 302.6833333333333
+PASS  initial: idle label, quiet placeholder and hidden mm alternative :: 标线测距 · 系统估算 | 点 ＋ 添加终点 B
+PASS  initial: hint asks the user to drag A to the start :: 拖动 A 对齐起点
+PASS  initial: toggle is a clearly labelled add control :: 添加 B / 添加 B 标线
+PASS  initial: readout marks the system estimate and the status row agrees :: 标线测距 · 系统估算 | 系统估算，尚未校准
+PASS  initial: canvas aria keeps the old prefix and adds markers + keyboard help :: 厘米直尺，零点在左侧，尚未校准。 可拖动 A 标线定位起点，添加 B 标线后自动读出距离。按左右方向键微调 A 标线。
+PASS  initial: no storage entry is created by markers
+PASS  layout: readout and toggle sit below the canvas inside the demo card :: {"measure":{"x":157,"y":621.671875,"w":1126,"h":61,"right":1283,"bottom":682.671875,"scrollWidth":1124,"clientWidth":1124},"toggle":{"x":1186.984375,"y":632.671875,"w":83.015625,"h":38,"right":1270,"bottom":670.671875},"card":{"x":130,"right":1310,"w":1180}}
+PASS  layout: toggle is a comfortable touch target :: {"x":1186.984375,"y":632.671875,"w":83.015625,"h":38,"right":1270,"bottom":670.671875}
+PASS  layout: button is not hidden behind the canvas and text fits :: 1124/1124
+PASS  add B: label becomes A → B distance with the estimate suffix :: A → B 距离 · 系统估算
+PASS  add B: primary 3.00 cm and secondary ≈ 30.0 mm :: 3.00 cm ≈ 30.0 mm
+PASS  add B: hint switches to A/B measuring :: 拖动 A/B 标线测距
+PASS  add B: toggle becomes remove with matching visible and accessible names :: 删除 B / 删除 B 标线
+PASS  add B: live region announces A, B and distance politely :: 起点 A 位于 0.0 mm，终点 B 位于 30.0 mm，间距 3.00 cm（系统估算）。
+PASS  add B: canvas aria carries the distance and the B/A keyboard hint :: 厘米直尺，零点在左侧，尚未校准。 标记 A 到 B 距离 3.00 cm（系统估算）。按左右方向键微调 B 标线，按住 Shift 再按方向键微调 A 标线。
+PASS  add B: still nothing persisted
+PASS  plain click inside A's hit band leaves the distance untouched :: 3.00 cm ≈ 30.0 mm
+PASS  plain click on B's handle leaves the distance untouched :: 3.00 cm
+PASS  dragging B updates the readout before the pointer is released :: 4.32 cm ≈ 43.2 mm vs 4.32 cm ≈ 43.2 mm
+PASS  dragging B keeps the estimate label while uncalibrated :: A → B 距离 · 系统估算
+PASS  releasing B updates the aria distance and the live region :: 4.32 cm | 厘米直尺，零点在左侧，尚未校准。 标记 A 到 B 距离 4.32 cm（系统估算）。按左右方向键微调 B 标线，按住 Shift 再按方向键微调 A 标线。
+PASS  dragging B past A clamps it at A, showing 0.00 cm not a negative value :: 0.00 cm ≈ 0.0 mm
+PASS  from a zero-width A=B span, dragging B opens it again :: 1.06 cm vs 1.06 cm
+PASS  dragging A moves the start marker and shrinks the measured span :: 0.53 cm ≈ 5.3 mm vs 0.53 cm ≈ 5.3 mm
+PASS  dragging A still announces on release :: 起点 A 位于 5.3 mm，终点 B 位于 10.6 mm，间距 0.53 cm（系统估算）。
+PASS  dragging A past B clamps it at B :: 0.00 cm ≈ 0.0 mm
+PASS  removing B restores the idle readout and add control :: 标线测距 · 系统估算 | 点 ＋ 添加终点 B | 添加 B
+PASS  removing B announces that only A remains :: 起点 A 位于 10.6 mm（系统估算），尚未添加终点 B。
+PASS  re-adding B spans 30 mm from the kept A and restores the remove control :: 3.00 cm
+PASS  A keeps its position across remove/re-add (dragging it left now grows the span) :: 3.53 cm ≈ 35.3 mm vs 3.53 cm ≈ 35.3 mm
+PASS  unit mm: distance converts with the specified decimals :: 30.0 mm / null
+PASS  unit mm: canvas aria and live region use the new unit :: 毫米直尺，零点在左侧，尚未校准。 标记 A 到 B 距离 30.0 mm（系统估算）。按左右方向键微调 B 标线，按住 Shift 再按方向键微调 A 标线。
+PASS  unit in: distance converts with the specified decimals :: 1.181 in / ≈ 30.0 mm
+PASS  unit in: canvas aria and live region use the new unit :: 英寸直尺，零点在左侧，尚未校准。 标记 A 到 B 距离 1.181 in（系统估算）。按左右方向键微调 B 标线，按住 Shift 再按方向键微调 A 标线。
+PASS  unit ft: distance converts with the specified decimals :: 0.098 ft / ≈ 30.0 mm
+PASS  unit ft: canvas aria and live region use the new unit :: 英尺直尺，零点在左侧，尚未校准。 标记 A 到 B 距离 0.098 ft（系统估算）。按左右方向键微调 B 标线，按住 Shift 再按方向键微调 A 标线。
+PASS  unit mil: distance converts with the specified decimals :: 1181 mil / ≈ 30.0 mm
+PASS  unit mil: canvas aria and live region use the new unit :: 密尔直尺，零点在左侧，尚未校准。 标记 A 到 B 距离 1181 mil（系统估算）。按左右方向键微调 B 标线，按住 Shift 再按方向键微调 A 标线。
+PASS  unit cm: distance converts with the specified decimals :: 3.00 cm / ≈ 30.0 mm
+PASS  unit cm: canvas aria and live region use the new unit :: 厘米直尺，零点在左侧，尚未校准。 标记 A 到 B 距离 3.00 cm（系统估算）。按左右方向键微调 B 标线，按住 Shift 再按方向键微调 A 标线。
+PASS  unit switch does not move markers: a 40px drag in mil matches the physical span :: 1598 mil vs 1598 mil
+PASS  switching back to cm shows the same physical distance :: 4.06 cm ≈ 40.6 mm
+PASS  flip: distance and readout are unchanged :: 3.00 cm ≈ 30.0 mm
+PASS  flip: aria says the zero is on the right and still carries the marker distance :: 厘米直尺，零点在右侧，尚未校准。 标记 A 到 B 距离 3.00 cm（系统估算）。按左右方向键微调 B 标线，按住 Shift 再按方向键微调 A 标线。
+PASS  flip: flip button aria reports the restore action :: 恢复默认零点
+PASS  flipped drag: moving B left increases the offset by 20px worth of mm :: 3.53 cm vs 3.53 cm
+PASS  flipped drag: aria still reports the right-hand zero :: 厘米直尺，零点在右侧，尚未校准。 标记 A 到 B 距离 3.53 cm（系统估算）。按左右方向键微调 B 标线，按住 Shift 再按方向键微调 A 标线。
+PASS  flipped drag: A moves with the pointer and the span returns to 30 mm :: 3.00 cm ≈ 30.0 mm
+PASS  unflip: markers keep their offsets and distance; zero returns to the left :: 3.00 cm | 厘米直尺，零点在左侧，尚未校准。 标记 A 到 B 距离 3.00 cm（系统估算）。按左右方向键微调 B 标线，按住 Shift 再按方向键微调 A 标线。
+PASS  after the flip round-trip, normal dragging maps to the same physical offsets :: 3.53 cm vs 3.53 cm
+PASS  B added with A within 1 mm of the right edge shifts A left for a 30 mm span :: 3.00 cm ≈ 30.0 mm
+PASS  B added with 6.5 mm of room left keeps A in place (only a <1 mm span shifts A) :: 0.65 cm ≈ 6.5 mm vs 0.65 cm ≈ 6.5 mm
+PASS  dragging B to the right edge clamps it at the visible maximum :: 30.27 cm vs 30.27 cm
+PASS  narrowing the canvas clamps B into the new visible range :: 7.51 cm ≈ 75.1 mm vs 7.51 cm ≈ 75.1 mm (max 75.14 mm)
+PASS  narrowing keeps A at the zero and the readout label intact :: A → B 距离 · 系统估算 | 厘米直尺，零点在左侧，尚未校准。 标记 A 到 B 距离 7.51 cm（系统估算）。按左右方向键微调 B 标线，按住 Shift 再按方向键微调 A 标线。
+PASS  no horizontal overflow at 360px (zh, desktop UA)
+PASS  EN initial: idle label and instruction are translated :: Marker distance · system estimate | Tap ＋ to add end B
+PASS  EN initial: hint, toggle and aria are translated :: Drag A to set the start | Add B | Centimetres ruler, zero on the left, not calibrated. Drag marker A to set the start; add marker B to read the distance automatically. Press Left or Right to nudge marker A.
+PASS  EN with B: distance label, hint and remove control are translated :: A → B distance · system estimate | Drag markers A/B to measure | Remove B/Remove B marker
+PASS  EN with B: canvas aria mentions the distance and keyboard controls :: Centimetres ruler, zero on the left, not calibrated. Marker A to B distance 3.00 cm (system estimate). Press Left or Right to nudge marker B; hold Shift to nudge marker A.
+PASS  EN live region announces the committed drag in English :: Start marker A at 0.0 mm, end marker B at 40.6 mm, distance 4.06 cm (system estimate).
+PASS  EN readout still uses the current unit formatting :: 4.06 cm ≈ 40.6 mm
+PASS  switching to zh while B exists re-renders dynamic marker copy :: A → B 距离 · 系统估算 | 拖动 A/B 标线测距 | 删除 B 标线 | 厘米直尺，零点在左侧，尚未校准。 标记 A 到 B 距离 4.06 cm（系统估算）。按左右方向键微调 B 标线，按住 Shift 再按方向键微调 A 标线。
+PASS  switching back to EN re-renders dynamic marker copy :: A → B distance · system estimate | Remove B
+
+=== axe desktop zh idle (A only): 0 violations ===
+
+=== axe desktop zh with A+B: 0 violations ===
+
+=== axe desktop en with A+B: 0 violations ===
+
+=== axe desktop zh calibration mode: 0 violations ===
+PASS  axe: zero violations across the marker states and languages :: total violations: 0
+PASS  no console errors, page errors or failed requests
+
+SUMMARY: 66/66 checks passed; failures=0; errors=0
+
+===== flow.mjs — calibration round-trip, DPR invalidation, keyboard =====
+PASS  before calibration: A→B is 3.00 cm at the system estimate :: A → B 距离 · 系统估算 | 3.00 cm
+PASS  calibration mode opens and hides the normal marker panel :: {"normalHidden":true,"calHidden":false,"aria":"校准标线，可拖动橙色端点调整长度","range":"324"}
+PASS  saving calibration returns to the ruler calibrated :: calibrated | 已校准 · 3.785 px/mm
+PASS  calibrated readout drops the estimate suffix and keeps the 30 mm distance :: A → B 距离 | 3.00 cm ≈ 30.0 mm
+PASS  markers survive the calibration trip and stay interactive :: 厘米直尺，零点在左侧，已校准。 标记 A 到 B 距离 3.00 cm（已校准）。按左右方向键微调 B 标线，按住 Shift 再按方向键微调 A 标线。
+PASS  calibration storage schema is unchanged and contains no marker data :: {"scale":3.7850467289719627,"refId":"card-long","dpr":1,"zoom":1,"savedAt":1798603661797}
+PASS  saved calibration announcement still fires :: 校准已保存
+PASS  after calibration, drag math uses the saved px/mm (20px = 20/savedScale mm) :: 3.53 cm ≈ 35.3 mm vs 3.53 cm ≈ 35.3 mm
+PASS  dragging while calibrated keeps the calibrated readout state :: A → B 距离 | 厘米直尺，零点在左侧，已校准。 标记 A 到 B 距离 3.53 cm（已校准）。按左右方向键微调 B 标线，按住 Shift 再按方向键微调 A 标线。
+PASS  dragging B back restores exactly 3.00 cm :: 3.00 cm ≈ 30.0 mm
+PASS  DPR change: status reports zoomed and the readout falls back to the estimate :: zoomed | 显示缩放已变化，请重新校准 | A → B 距离 · 系统估算
+PASS  DPR change: marker positions, distance and controls survive :: 3.00 cm ≈ 30.0 mm | 厘米直尺，零点在左侧，尚未校准。 标记 A 到 B 距离 3.00 cm（系统估算）。按左右方向键微调 B 标线，按住 Shift 再按方向键微调 A 标线。
+PASS  DPR change: storage still holds the original calibration only
+PASS  restoring DPR restores the calibrated readout without touching markers :: calibrated | A → B 距离 | 3.00 cm
+PASS  clearing calibration restores the estimate suffix and keeps the markers :: A → B 距离 · 系统估算 | 3.00 cm | null
+PASS  clearing calibration leaves no marker data in storage
+PASS  keyboard: focusing the canvas sets focus on it :: ruler-canvas
+PASS  keyboard: ArrowRight nudges B right by 1 mm (3.00 → 3.10 cm) :: 3.10 cm ≈ 31.0 mm | 起点 A 位于 0.0 mm，终点 B 位于 31.0 mm，间距 3.10 cm（系统估算）。
+PASS  keyboard: ArrowLeft nudges B back (3.10 → 3.00 cm) :: 3.00 cm
+PASS  keyboard: Shift+ArrowRight nudges A right by 1 mm (distance 2.90 cm) :: 2.90 cm ≈ 29.0 mm | 起点 A 位于 1.0 mm，终点 B 位于 30.0 mm，间距 2.90 cm（系统估算）。
+PASS  keyboard: Shift+ArrowLeft nudges A back to zero :: 3.00 cm
+PASS  keyboard: arrows on another focused control do not move markers :: 3.00 cm | 起点 A 位于 0.0 mm，终点 B 位于 30.0 mm，间距 3.00 cm（系统估算）。 | active=ruler-flip
+PASS  keyboard: marker nudging is inert during calibration mode :: 3.00 cm ≈ 30.0 mm
+PASS  keyboard without B: ArrowRight moves A and announces the idle state :: 起点 A 位于 1.0 mm（系统估算），尚未添加终点 B。
+PASS  keyboard without B: adding B starts 30 mm from the nudged A (A=1.0 mm, B=31.0 mm) :: 3.00 cm ≈ 30.0 mm | 起点 A 位于 1.0 mm，终点 B 位于 31.0 mm，间距 3.00 cm（系统估算）。
+PASS  keyboard flipped: ArrowRight moves B visually right, decreasing the offset (2.90 cm) :: 2.90 cm ≈ 29.0 mm | 厘米直尺，零点在右侧，尚未校准。 标记 A 到 B 距离 2.90 cm（系统估算）。按左右方向键微调 B 标线，按住 Shift 再按方向键微调 A 标线。
+PASS  keyboard flipped: ArrowLeft restores 3.00 cm :: 3.00 cm
+PASS  keyboard flipped: Shift+ArrowLeft moves A visually left, shrinking the span to 29 mm :: 2.90 cm | 起点 A 位于 1.0 mm，终点 B 位于 30.0 mm，间距 2.90 cm（系统估算）。
+PASS  no console errors, page errors or failed requests in calibration/keyboard flow
+
+SUMMARY: 29/29 checks passed; failures=0; errors=0
+
+===== extra.mjs — tag drags, edge cases, calibrated reload, axe =====
+PASS  dragging A by its pill handle moves A and shrinks the span :: 2.47 cm ≈ 24.7 mm vs 2.47 cm ≈ 24.7 mm
+PASS  prep: B is now 10 mm from A (1.00 cm) :: 1.00 cm
+PASS  staggered tags: dragging the lifted B pill moves B :: 1.53 cm ≈ 15.3 mm vs 1.53 cm ≈ 15.3 mm
+PASS  staggered tags: dragging the lower A pill moves A :: 1.26 cm ≈ 12.6 mm vs 1.26 cm ≈ 12.6 mm
+PASS  releasing the pointer outside the canvas still commits the drag :: 3.79 cm ≈ 37.9 mm
+PASS  releasing outside the canvas clears the dragging/hover state :: ruler-canvas
+PASS  the out-of-canvas release still announces the result :: 起点 A 位于 0.0 mm，终点 B 位于 37.9 mm，间距 3.79 cm（系统估算）。
+PASS  hovering a marker line shows the horizontal resize cursor :: ruler-canvas is-over-marker / ew-resize
+PASS  leaving the marker line restores the default cursor :: default
+PASS  reload with saved calibration: markers reset (A only, B absent, idle copy) :: 标线测距 | 点 ＋ 添加终点 B | 添加 B
+PASS  reload with saved calibration: readout is already calibrated with no estimate suffix :: calibrated | 已校准 · 3.785 px/mm
+PASS  reload with saved calibration: canvas aria says calibrated and explains markers :: 厘米直尺，零点在左侧，已校准。 可拖动 A 标线定位起点，添加 B 标线后自动读出距离。按左右方向键微调 A 标线。
+PASS  reload with saved calibration: storage is calibration-only :: {"scale":3.7850467289719627,"refId":"card-long","dpr":1,"zoom":1,"savedAt":1798603687460}
+PASS  adding B after a calibrated reload: calibrated readout, 3.00 cm :: A → B 距离 | 3.00 cm | 厘米直尺，零点在左侧，已校准。 标记 A 到 B 距离 3.00 cm（已校准）。按左右方向键微调 B 标线，按住 Shift 再按方向键微调 A 标线。
+
+=== axe desktop zh calibrated with A+B: 0 violations ===
+PASS  EN calibrated: group aria, label, toggle and status translate :: Marker distance | A → B distance | Remove B | Calibrated · 3.785 px/mm
+
+=== axe desktop en calibrated with A+B: 0 violations ===
+PASS  axe: zero violations in calibrated marker states :: total violations: 0
+PASS  no console errors, page errors or failed requests in extra flow
+
+SUMMARY: 17/17 checks passed; failures=0; errors=0
+
+===== synthetic.mjs — non-bubbling pointerup / pointercancel =====
+PASS  synthetic non-bubbling pointerup still commits a marker drag :: 3.79 cm vs 3.79 cm
+PASS  synthetic drag announced the result :: 起点 A 位于 0.0 mm，终点 B 位于 37.9 mm，间距 3.79 cm（系统估算）。
+PASS  synthetic drag leaves no dragging class behind :: ruler-canvas
+PASS  synthetic non-bubbling pointercancel ends the drag and keeps the moved position :: 3.53 cm vs 3.53 cm
+PASS  pointercancel announces the final distance :: 起点 A 位于 0.0 mm，终点 B 位于 35.3 mm，间距 3.53 cm（系统估算）。
+PASS  no console or page errors from synthetic pointer events
+SUMMARY: 6/6 passed; failures=0
+
+===== mobile.mjs — touch, 320/360/390 px, long labels, axe =====
+390 canvas {"x":21,"y":329.609375,"w":348,"h":166,"right":369,"bottom":495.609375} maxMm 83.07916666666665 measure {"x":36,"y":620.609375,"w":318,"h":102.4375,"right":354,"bottom":723.046875,"scrollWidth":316,"clientWidth":316}
+PASS  mobile 390: idle copy and controls fit without horizontal overflow :: {"x":0,"y":4666,"innerWidth":390}
+PASS  mobile 390: readout row does not overflow its own box :: 316/316
+PASS  mobile 390: toggle is inside the card and on-screen :: {"toggle":{"x":259.984375,"y":674.046875,"w":83.015625,"h":38,"right":343,"bottom":712.046875},"card":{"x":20,"right":370,"w":350}}
+PASS  mobile 390: readout lives below the canvas, not over it :: 620.609375 >= 495.609375
+PASS  mobile 390: canvas aria explains markers on the narrow canvas :: 厘米直尺，零点在左侧，尚未校准。 可拖动 A 标线定位起点，添加 B 标线后自动读出距离。按左右方向键微调 A 标线。
+PASS  mobile 390: the add button hit-tests as the button itself
+PASS  mobile 390: tapping add B shows 3.00 cm and the mm equivalent :: 3.00 cm ≈ 30.0 mm
+PASS  mobile 390: readout still fits after B is added :: 316/316
+PASS  touch: dragging B updates the readout before lift-off :: 3.79 cm ≈ 37.9 mm vs 3.79 cm ≈ 37.9 mm
+PASS  touch: releasing B commits the new distance and announces it :: 3.79 cm ≈ 37.9 mm | 起点 A 位于 0.0 mm，终点 B 位于 37.9 mm，间距 3.79 cm（系统估算）。
+PASS  touch: a horizontal marker drag does not scroll the page :: 4666 -> 4666
+PASS  touch: canvas touch-action is pan-y outside calibration :: pan-y
+PASS  touch: dragging A changes the start and readout immediately :: 3.26 cm ≈ 32.6 mm vs 3.26 cm ≈ 32.6 mm
+PASS  touch: dragging B by its pill handle works and yields a 30 mm span :: 3.00 cm ≈ 30.0 mm
+PASS  mobile 390 mil: readout fits and converts (≈ 30.0 mm) :: 1181 mil ≈ 30.0 mm | 316/316
+PASS  mobile 390 ft: readout fits (0.098 ft) :: 0.098 ft ≈ 30.0 mm
+PASS  touch: a vertical swipe on empty canvas still scrolls the page :: 4666 -> 4721
+PASS  touch: that scroll gesture did not move the markers :: 3.00 cm
+
+=== axe mobile 390 zh with A+B: 0 violations ===
+320 zh canvas {"x":21,"y":357.796875,"w":278,"h":166,"right":299,"bottom":523.796875} measure {"x":36,"y":648.796875,"w":248,"h":102.4375,"right":284,"bottom":751.234375,"scrollWidth":246,"clientWidth":246} toggle {"x":189.984375,"y":702.234375,"w":83.015625,"h":38,"right":273,"bottom":740.234375}
+PASS  320 zh: no horizontal overflow :: {"sw":320,"iw":320}
+PASS  320 zh: readout/toggle stay inside the card and viewport :: {"measure":{"x":36,"y":648.796875,"w":248,"h":102.4375,"right":284,"bottom":751.234375,"scrollWidth":246,"clientWidth":246},"toggle":{"x":189.984375,"y":702.234375,"w":83.015625,"h":38,"right":273,"bottom":740.234375},"card":{"x":20,"right":300,"w":280}}
+PASS  320 zh: readout does not overflow its box :: 246/246
+PASS  320 zh: copy is not clipped or overlapped (hint, label, value, button) :: {"hint":{"x":47,"y":712.984375,"w":130.984375,"h":16.5,"right":177.984375},"measure":{"x":36,"y":648.796875,"w":248,"h":102.4375,"right":284,"bottom":751.234375,"scrollWidth":246,"clientWidth":246},"toggle":{"x":189.984375,"y":702.234375,"w":83.015625,"h":38,"right":273,"bottom":740.234375}}
+PASS  320 zh with B: 3.00 cm / ≈ 30.0 mm, no overflow :: 3.00 cm ≈ 30.0 mm | 246/246
+PASS  320 zh with B: toggle and hint remain inside the readout box :: {"hint":{"x":47,"y":718.921875,"w":130.984375,"h":16.5,"right":177.984375},"measure":{"x":36,"y":648.796875,"w":248,"h":108.375,"right":284,"bottom":757.171875,"scrollWidth":246,"clientWidth":246},"toggle":{"x":189.984375,"y":708.171875,"w":83.015625,"h":38,"right":273,"bottom":746.171875}}
+PASS  320 zh mil: longest readout still fits :: 1181 mil ≈ 30.0 mm | 246/246
+PASS  320 en: idle copy, hint and add label are English :: Marker distance · system estimate | Tap ＋ to add end B | Drag A to set the start | Add B
+PASS  320 en: no horizontal overflow :: {"sw":320,"iw":320}
+PASS  320 en: idle readout and controls fit inside the card :: {"measure":{"x":36,"y":737.828125,"w":248,"h":102.4375,"right":284,"bottom":840.265625,"scrollWidth":246,"clientWidth":246},"toggle":{"x":190.6875,"y":791.265625,"w":82.3125,"h":38,"right":273,"bottom":829.265625},"hint":{"x":47,"y":802.015625,"w":131.6875,"h":16.5,"right":178.6875}}
+320 en with B {"label":"A → B distance · system estimate","value":"3.00 cm","alt":"≈ 30.0 mm","hint":"Drag markers A/B to measure","button":"Remove B","measure":{"x":36,"y":728.828125,"w":248,"h":108.375,"right":284,"bottom":837.203125,"scrollWidth":246,"clientWidth":246},"toggle":{"x":168.75,"y":788.203125,"w":104.25,"h":38,"right":273,"bottom":826.203125},"hintRect":{"x":47,"y":790.703125,"w":109.75,"h":33,"right":156.75}}
+PASS  320 en with B: labels are English and values correct :: A → B distance · system estimate | 3.00 cm | Remove B
+PASS  320 en with B: no horizontal overflow :: {"sw":320,"iw":320}
+PASS  320 en with B: readout and controls stay inside their boxes :: {"measure":{"x":36,"y":728.828125,"w":248,"h":108.375,"right":284,"bottom":837.203125,"scrollWidth":246,"clientWidth":246},"toggle":{"x":168.75,"y":788.203125,"w":104.25,"h":38,"right":273,"bottom":826.203125},"hint":{"x":47,"y":790.703125,"w":109.75,"h":33,"right":156.75}}
+PASS  320 en with B: the remove button is visible and hit-testable
+
+=== axe mobile 320 en with A+B: 0 violations ===
+PASS  axe: zero violations on mobile marker states :: total violations: 0
+PASS  no mobile console errors, page errors or failed requests
+
+SUMMARY: 34/34 checks passed; failures=0; errors=0

@@ -123,3 +123,73 @@ test("all calibration reference IDs are present in the markup", () => {
     assert.ok(html.includes(`data-unit="${unit}"`), `missing unit button: ${unit}`);
   }
 });
+
+test("the A/B marker readout and its add/remove control are wired in the normal ruler panel", () => {
+  const normalStart = html.indexOf('id="ruler-normal"');
+  const calStart = html.indexOf('id="ruler-cal"');
+  assert.ok(normalStart > 0 && calStart > normalStart);
+  const normalHtml = html.slice(normalStart, calStart);
+  const ids = [
+    "ruler-measure",
+    "ruler-readout",
+    "ruler-distance-label",
+    "ruler-distance",
+    "ruler-distance-alt",
+    "ruler-marker-hint",
+    "ruler-marker-hint-text",
+    "ruler-marker-toggle",
+    "ruler-marker-toggle-label",
+  ];
+  for (const id of ids) assert.ok(normalHtml.includes(`id="${id}"`), `missing marker control: #${id}`);
+  // The readout is a labelled group: label line, primary value, quiet idle text
+  // and a plus button whose accessible name describes adding B.
+  const groupTag = normalHtml.match(/<div[^>]*id="ruler-measure"[^>]*>/)?.[0] || "";
+  assert.ok(groupTag.includes('role="group"'));
+  assert.ok(groupTag.includes("aria-label="));
+  const toggleTag = normalHtml.match(/<button[^>]*id="ruler-marker-toggle"[^>]*>/)?.[0] || "";
+  assert.ok(toggleTag.includes('type="button"'));
+  assert.ok(toggleTag.includes('aria-label="添加 B 标线"'));
+  assert.ok(toggleTag.includes('data-state="add"'));
+  assert.ok(normalHtml.includes("标线测距"));
+  assert.ok(normalHtml.includes("点 ＋ 添加终点 B"), "idle copy should be a quiet instruction, not a fake 0 value");
+  assert.ok(normalHtml.includes("添加 B"), "the toggle should show a visible add label");
+  // Accessible names must contain the visible label (axe label-content-name-mismatch),
+  // e.g. visible "Add B" inside aria-label "Add B marker".
+  for (const lang of ["zh", "en"]) {
+    for (const kind of ["addB", "removeB"]) {
+      assert.ok(
+        STRINGS[lang][`demo.measure.${kind}Aria`].includes(STRINGS[lang][`demo.measure.${kind}`]),
+        `${lang} ${kind}: accessible name must contain the visible label`,
+      );
+    }
+  }
+});
+
+test("marker state is neither persisted nor stored in the calibration schema", () => {
+  const source = jsFiles.find((file) => file.name === "ruler-demo.js").source;
+  // The calibration storage key and schema stay exactly as QA verified them.
+  assert.ok(source.includes('const STORAGE_KEY = "zhunchi.web.ruler.v1";'));
+  const savedBlock = source.match(/state\.saved\s*=\s*\{([\s\S]*?)\};/);
+  assert.ok(savedBlock, "could not find the saved-calibration assignment");
+  for (const key of ["scale", "refId", "dpr", "zoom", "savedAt"]) {
+    assert.ok(savedBlock[1].includes(key), `calibration schema lost ${key}`);
+  }
+  assert.equal(/marker/i.test(savedBlock[1]), false, "marker positions must not join the saved calibration");
+  // persistSaved is only ever handed the calibration object or null.
+  const withoutDefinition = source.replace(/function persistSaved\([^)]*\)/, "");
+  const persistCalls = [...withoutDefinition.matchAll(/persistSaved\(([^)]*)\)/g)]
+    .map((match) => match[1].trim())
+    .sort();
+  assert.deepEqual(persistCalls, ["null", "state.saved"]);
+  // A/B positions start fresh on every load instead of being restored from storage.
+  assert.ok(/markers:\s*initialMarkers\(\)/.test(source), "markers should initialise from the core defaults");
+});
+
+test("marker announcements use the existing polite live region", () => {
+  // The readout itself is plain readable text; updates are announced once per
+  // committed action through #ruler-live so drags do not spam screen readers.
+  assert.match(html, /id="ruler-live"[^>]*aria-live="polite"/);
+  const source = jsFiles.find((file) => file.name === "ruler-demo.js").source;
+  assert.ok(/announceMarkers/.test(source), "marker changes should be announced");
+  assert.ok(/markerAnnouncement/.test(source));
+});

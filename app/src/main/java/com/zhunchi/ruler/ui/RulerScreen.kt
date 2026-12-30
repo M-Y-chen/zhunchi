@@ -30,8 +30,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -39,7 +41,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -49,6 +53,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.unit.IntSize
+import com.zhunchi.ruler.core.MarkerMath
 import com.zhunchi.ruler.core.RulerUnit
 import com.zhunchi.ruler.ui.components.BrandMark
 import com.zhunchi.ruler.ui.components.Glyph
@@ -67,7 +73,11 @@ fun RulerScreen(
     calibrated: Boolean,
     savedNotice: String? = null,
     setupDismissed: Boolean = false,
+    markerA: Float = 0f,
+    markerB: Float? = null,
     onDismissSetup: () -> Unit = {},
+    onMarkerAChange: (Float) -> Unit = {},
+    onMarkerBChange: (Float?) -> Unit = {},
     onSelectUnit: (RulerUnit) -> Unit,
     onCalibrate: () -> Unit,
     onAbout: () -> Unit,
@@ -76,9 +86,39 @@ fun RulerScreen(
     val isLandscape = LocalConfiguration.current.let { it.screenWidthDp > it.screenHeightDp }
     val haptics = LocalHapticFeedback.current
     var flipped by rememberSaveable { mutableStateOf(false) }
+    var canvasSize by remember { mutableStateOf(IntSize.Zero) }
+    val density = LocalDensity.current
+    val maxMm = if (pxPerMm > 0f) {
+        rulerScaleSpanPx(canvasSize, isLandscape, density) / pxPerMm
+    } else {
+        0f
+    }
+
+    // Rotation, calibration changes, and a restored process state can all shrink
+    // the visible scale; keep both markers inside the usable range.
+    LaunchedEffect(maxMm) {
+        if (maxMm <= 0f) return@LaunchedEffect
+        val clampedA = MarkerMath.clampStart(markerA, markerB, maxMm)
+        if (clampedA != markerA) onMarkerAChange(clampedA)
+        if (markerB != null) {
+            val clampedB = MarkerMath.clampEnd(markerB, clampedA, maxMm)
+            if (clampedB != markerB) onMarkerBChange(clampedB)
+        }
+    }
 
     fun tick() {
         haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+    }
+
+    fun toggleEndMarker() {
+        tick()
+        if (markerB != null) {
+            onMarkerBChange(null)
+        } else if (maxMm > 0f) {
+            val (nextA, nextB) = MarkerMath.addEnd(markerA, maxMm)
+            onMarkerAChange(nextA)
+            onMarkerBChange(nextB)
+        }
     }
 
     PaperBackdrop(modifier = modifier.fillMaxSize()) {
@@ -104,7 +144,8 @@ fun RulerScreen(
             Box(
                 modifier = Modifier
                     .weight(1f)
-                    .fillMaxWidth(),
+                    .fillMaxWidth()
+                    .onSizeChanged { canvasSize = it },
             ) {
                 RulerCanvas(
                     unit = unit,
@@ -112,41 +153,63 @@ fun RulerScreen(
                     horizontal = isLandscape,
                     flipped = flipped,
                     calibrated = calibrated,
+                    markerA = markerA,
+                    markerB = markerB,
+                    onMarkerMove = { kind, mm ->
+                        when (kind) {
+                            MarkerKind.START ->
+                                onMarkerAChange(MarkerMath.clampStart(mm, markerB, maxMm))
+                            MarkerKind.END ->
+                                onMarkerBChange(MarkerMath.clampEnd(mm, markerA, maxMm))
+                        }
+                    },
+                    onMarkerDragStart = {
+                        tick()
+                        // Grabbing a marker is an explicit decision to measure;
+                        // clear the onboarding overlay so the whole field is usable.
+                        if (!calibrated && !setupDismissed) onDismissSetup()
+                    },
                     modifier = Modifier.fillMaxSize(),
                 )
 
-                val showSetup = !calibrated && !setupDismissed
-                Box(
-                    modifier = Modifier
-                        .align(Alignment.BottomEnd)
-                        .padding(
-                            start = if (isLandscape) 14.dp else 104.dp,
-                            end = 14.dp,
-                            bottom = 12.dp,
-                        ),
-                    contentAlignment = Alignment.BottomEnd,
-                ) {
-                    if (showSetup) {
-                        SetupCard(
-                            compact = isLandscape,
-                            onCalibrate = onCalibrate,
-                            onDismiss = {
-                                tick()
-                                onDismissSetup()
-                            },
-                        )
-                    } else {
-                        WorkspaceHint(
-                            calibrated = calibrated,
-                            onClick = if (calibrated) {
-                                null
-                            } else {
-                                {
+                // Once B is added the user is actively measuring: clear the setup
+                // and hint overlays so the whole field stays draggable. Calibration
+                // remains one tap away in the top bar and bottom dock.
+                if (markerB == null) {
+                    val showSetup = !calibrated && !setupDismissed
+                    val showHint = !calibrated || (!flipped && markerA <= 0.5f)
+                    Box(
+                        modifier = Modifier
+                            .align(Alignment.BottomEnd)
+                            .padding(
+                                start = if (isLandscape) 14.dp else 104.dp,
+                                end = 14.dp,
+                                bottom = 12.dp,
+                            ),
+                        contentAlignment = Alignment.BottomEnd,
+                    ) {
+                        if (showSetup) {
+                            SetupCard(
+                                compact = isLandscape,
+                                onCalibrate = onCalibrate,
+                                onDismiss = {
+                                    tick()
                                     onDismissSetup()
-                                    onCalibrate()
-                                }
-                            },
-                        )
+                                },
+                            )
+                        } else if (showHint) {
+                            WorkspaceHint(
+                                calibrated = calibrated,
+                                onClick = if (calibrated) {
+                                    null
+                                } else {
+                                    {
+                                        onDismissSetup()
+                                        onCalibrate()
+                                    }
+                                },
+                            )
+                        }
                     }
                 }
             }
@@ -155,6 +218,9 @@ fun RulerScreen(
                 unit = unit,
                 calibrated = calibrated,
                 savedNotice = savedNotice,
+                isLandscape = isLandscape,
+                markerA = markerA,
+                markerB = markerB,
                 onSelectUnit = { next ->
                     if (next != unit) {
                         tick()
@@ -162,6 +228,7 @@ fun RulerScreen(
                     }
                 },
                 onCalibrate = onCalibrate,
+                onToggleEndMarker = ::toggleEndMarker,
             )
         }
     }
@@ -215,7 +282,7 @@ private fun RulerTopBar(
         Spacer(Modifier.width(2.dp))
         IconAction(
             glyph = if (isLandscape) Glyph.FlipHorizontal else Glyph.FlipVertical,
-            contentDescription = if (flipped) "恢复默认零点" else "翻转零点",
+            contentDescription = if (flipped) "恢复默认刻度方向" else "翻转刻度方向",
             onClick = onFlip,
             tint = Zh.Ink,
             glyphSize = 21.dp,
@@ -419,7 +486,7 @@ private fun WorkspaceHint(
     val borderColor = if (calibrated) Zh.Hairline.copy(alpha = 0.8f) else Zh.Warning.copy(alpha = 0.18f)
     val dotColor = if (calibrated) Zh.Accent else Zh.Warning
     val textColor = if (calibrated) Zh.InkSoft else Zh.Warning
-    val label = if (calibrated) "边缘对齐 0 线，读取另一端" else "系统估算中 · 点此校准"
+    val label = if (calibrated) "拖动 A 对齐起点，点 ＋ 添加 B" else "系统估算中 · 点此校准"
     Row(
         modifier = Modifier
             .clip(shape)
@@ -461,9 +528,14 @@ private fun RulerDock(
     unit: RulerUnit,
     calibrated: Boolean,
     savedNotice: String?,
+    isLandscape: Boolean,
+    markerA: Float,
+    markerB: Float?,
     onSelectUnit: (RulerUnit) -> Unit,
     onCalibrate: () -> Unit,
+    onToggleEndMarker: () -> Unit,
 ) {
+    val screenWidthDp = LocalConfiguration.current.screenWidthDp
     Surface(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
@@ -478,66 +550,114 @@ private fun RulerDock(
         ) {
             UnitSelector(selected = unit, onSelect = onSelectUnit)
             Spacer(Modifier.height(9.dp))
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
-                    Text(
-                        text = unit.graduationSummary,
-                        color = Zh.Ink,
-                        style = TextStyle(
-                            fontFamily = Zh.Sans,
-                            fontSize = 12.5.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            letterSpacing = 0.15.sp,
-                        ),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
+            if (isLandscape) {
+                // Landscape keeps the original dock height so the measuring field
+                // does not shrink: readout + add/delete + calibrate share one row.
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    MarkerReadoutText(
+                        unit = unit,
+                        calibrated = calibrated,
+                        markerA = markerA,
+                        markerB = markerB,
+                        showMillimetres = true,
+                        idleLabel = unit.graduationSummary,
+                        notice = savedNotice,
+                        modifier = Modifier.weight(1f),
                     )
-                    Spacer(Modifier.height(3.dp))
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        val statusColor = when {
-                            savedNotice != null -> Zh.Accent
-                            calibrated -> Zh.Success
-                            else -> Zh.InkFaint
-                        }
-                        val statusTextColor = when {
-                            savedNotice != null -> Zh.Ink
-                            calibrated -> Zh.Success
-                            else -> Zh.InkSoft
-                        }
-                        Box(
-                            modifier = Modifier
-                                .size(5.dp)
-                                .clip(CircleShape)
-                                .background(statusColor),
-                        )
-                        Spacer(Modifier.width(5.dp))
+                    Spacer(Modifier.width(8.dp))
+                    MarkerToggleButton(
+                        hasEnd = markerB != null,
+                        onClick = onToggleEndMarker,
+                    )
+                    Spacer(Modifier.width(8.dp))
+                    CalibrationAction(calibrated = calibrated, onCalibrate = onCalibrate)
+                }
+            } else {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    MarkerReadoutText(
+                        unit = unit,
+                        calibrated = calibrated,
+                        markerA = markerA,
+                        markerB = markerB,
+                        showMillimetres = screenWidthDp >= 360,
+                        modifier = Modifier.weight(1f),
+                    )
+                    Spacer(Modifier.width(8.dp))
+                    MarkerToggleButton(
+                        hasEnd = markerB != null,
+                        onClick = onToggleEndMarker,
+                    )
+                }
+                Spacer(Modifier.height(9.dp))
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
                         Text(
-                            text = savedNotice
-                                ?: if (calibrated) "已按实物校准" else "系统估算，建议校准",
-                            color = statusTextColor,
+                            text = unit.graduationSummary,
+                            color = Zh.Ink,
                             style = TextStyle(
                                 fontFamily = Zh.Sans,
-                                fontSize = 10.5.sp,
-                                fontWeight = if (savedNotice != null) FontWeight.SemiBold else FontWeight.Medium,
+                                fontSize = 12.5.sp,
+                                fontWeight = FontWeight.SemiBold,
                                 letterSpacing = 0.15.sp,
                             ),
                             maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
                         )
+                        Spacer(Modifier.height(3.dp))
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            val statusColor = when {
+                                savedNotice != null -> Zh.Accent
+                                calibrated -> Zh.Success
+                                else -> Zh.InkFaint
+                            }
+                            val statusTextColor = when {
+                                savedNotice != null -> Zh.Ink
+                                calibrated -> Zh.Success
+                                else -> Zh.InkSoft
+                            }
+                            Box(
+                                modifier = Modifier
+                                    .size(5.dp)
+                                    .clip(CircleShape)
+                                    .background(statusColor),
+                            )
+                            Spacer(Modifier.width(5.dp))
+                            Text(
+                                text = savedNotice
+                                    ?: if (calibrated) "已按实物校准" else "系统估算，建议校准",
+                                color = statusTextColor,
+                                style = TextStyle(
+                                    fontFamily = Zh.Sans,
+                                    fontSize = 10.5.sp,
+                                    fontWeight = if (savedNotice != null) FontWeight.SemiBold else FontWeight.Medium,
+                                    letterSpacing = 0.15.sp,
+                                ),
+                                maxLines = 1,
+                            )
+                        }
                     }
+                    Spacer(Modifier.width(8.dp))
+                    CalibrationAction(calibrated = calibrated, onCalibrate = onCalibrate)
                 }
-                Spacer(Modifier.width(8.dp))
-                ZhButton(
-                    text = if (calibrated) "重新校准" else "校准刻度",
-                    onClick = onCalibrate,
-                    kind = if (calibrated) ZhButtonKind.Outline else ZhButtonKind.Accent,
-                    leadingGlyph = Glyph.Target,
-                    height = 44.dp,
-                    horizontalPadding = 15.dp,
-                    fontSize = 13,
-                )
             }
         }
     }
+}
+
+@Composable
+private fun CalibrationAction(
+    calibrated: Boolean,
+    onCalibrate: () -> Unit,
+) {
+    ZhButton(
+        text = if (calibrated) "重新校准" else "校准刻度",
+        onClick = onCalibrate,
+        kind = if (calibrated) ZhButtonKind.Outline else ZhButtonKind.Accent,
+        leadingGlyph = Glyph.Target,
+        height = 44.dp,
+        horizontalPadding = 15.dp,
+        fontSize = 13,
+    )
 }
 
 @Composable

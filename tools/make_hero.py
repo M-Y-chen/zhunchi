@@ -1,4 +1,4 @@
-﻿from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import random, math
 
 W, H = 2400, 1500
@@ -55,10 +55,10 @@ d.text((112, 438), "变成一把准尺。", font=font("", 64, True), fill=INK)
 d.rounded_rectangle((112, 550, 206, 558), radius=4, fill=ACCENT)
 
 d.text((112, 596), "用银行卡或真实直尺校准，", font=font("", 28), fill=INK_SOFT)
-d.text((112, 638), "每一格都按屏幕物理像素绘制。", font=font("", 28), fill=INK_SOFT)
+d.text((112, 638), "刻度按物理像素绘制，A/B 距离自动读。", font=font("", 28), fill=INK_SOFT)
 
 # feature pills
-pills = ["实物校准", "5 种单位", "离线无广告"]
+pills = ["实物校准", "5 种单位", "A/B 测距", "离线无广告"]
 px = 112
 py = 730
 for label in pills:
@@ -76,7 +76,7 @@ d.text((112, 1378), "release APK ≈ 1 MB   ·   无网络权限   ·   本地�
 
 # phone screenshots with shadows + rounded corners
 shots = [
-    ("docs/screenshots/ruler-cm-portrait.png", "01", "直尺 · 厘米"),
+    ("docs/screenshots/markers-portrait.png", "01", "直尺 · A/B 测距"),
     ("docs/screenshots/calibration-card-portrait.png", "02", "实物校准"),
     ("docs/screenshots/unit-mil-portrait.png", "03", "密尔 · 10 mil"),
 ]

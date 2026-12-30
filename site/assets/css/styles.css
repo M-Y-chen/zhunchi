@@ -1455,6 +1455,15 @@ button.textlink {
   cursor: grabbing;
 }
 
+.ruler-canvas.is-over-marker {
+  cursor: ew-resize;
+}
+
+.ruler-canvas.is-marker-dragging {
+  cursor: grabbing;
+  touch-action: none;
+}
+
 .ruler-canvas:focus-visible {
   outline: 2px solid var(--accent-deep);
   outline-offset: -5px;
@@ -1618,6 +1627,145 @@ button.textlink {
   width: 14px;
   height: 14px;
   margin-top: 2px;
+}
+
+/* A/B movable markers: readout + add/remove control */
+.ruler-measure {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  padding: 10px 12px 11px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: rgba(244, 239, 227, 0.035);
+}
+
+.ruler-measure__readout {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ruler-measure__label {
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.03em;
+}
+
+/* Amber source hint while the readout is based on the system estimate. */
+.ruler-measure__readout[data-state="estimated"] .ruler-measure__label {
+  color: var(--amber);
+}
+
+.ruler-measure__values {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  min-width: 0;
+}
+
+.ruler-distance {
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.ruler-distance.is-placeholder {
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0;
+  white-space: normal;
+}
+
+.ruler-distance-alt {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.ruler-measure__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-left: auto;
+}
+
+.ruler-measure__hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--faint);
+  font-size: 11px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.ruler-measure__hint .icon {
+  width: 13px;
+  height: 13px;
+}
+
+.marker-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 13px;
+  border: 1px solid rgba(255, 107, 69, 0.4);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-bright);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    background-color 0.2s var(--ease);
+}
+
+.marker-toggle .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.marker-toggle:hover {
+  border-color: rgba(255, 107, 69, 0.62);
+  background: rgba(255, 107, 69, 0.2);
+  color: var(--text);
+}
+
+.marker-toggle[data-state="remove"] {
+  border-color: var(--line-strong);
+  background: rgba(244, 239, 227, 0.035);
+  color: var(--text-soft);
+}
+
+.marker-toggle[data-state="remove"]:hover {
+  border-color: rgba(244, 239, 227, 0.3);
+  background: rgba(244, 239, 227, 0.07);
+  color: var(--text);
 }
 
 .ruler-note {
@@ -2886,6 +3034,10 @@ button.textlink {
     padding: 16px 15px 15px;
   }
 
+  .ruler-measure {
+    padding: 9px 10px 10px;
+  }
+
   .ruler-note {
     padding: 11px 15px;
   }
@@ -3191,6 +3343,27 @@ button.textlink {
     margin: 0;
     font-size: 9px;
     padding: 5px 8px;
+  }
+
+  .ruler-measure {
+    gap: 8px 12px;
+  }
+
+  .ruler-measure__actions {
+    width: 100%;
+    margin-left: 0;
+    justify-content: space-between;
+  }
+
+  .ruler-measure__hint {
+    flex: 1 1 90px;
+    min-width: 0;
+    align-items: flex-start;
+    white-space: normal;
+  }
+
+  .ruler-measure__hint .icon {
+    margin-top: 2px;
   }
 }
 

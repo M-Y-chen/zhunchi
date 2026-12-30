@@ -1,0 +1,61 @@
+=== 准尺 A/B 标线测距 · 模拟器端到端 QA ===
+device=emulator-5554 package=com.zhunchi.ruler
+PASS  emulator is online
+PASS  calibration screen reports a starting scale :: 16.535 px/mm
+PASS  default px/mm is plausible :: 16.535 px/mm
+pxPerMm=16.535 densityDpi=420 densityScale=2.625
+PASS  fresh state has the add-B control
+PASS  fresh state shows the idle readout
+PASS  idle readout explains how to add B
+PASS  canvas semantics mentions draggable A :: 厘米直尺，刻度零点在顶部，当前使用系统估算，尚未校准。可拖动 A 标线定位起点，添加 B 标线后自动读出距离
+PASS  fresh state has no A→B distance
+PASS  fresh state has no delete-B control
+PASS  adding B gives the default 3.00 cm span
+PASS  readout includes the millimetre equivalent :: ≈ 30.0 mm
+PASS  uncalibrated readout is labelled as an estimate
+PASS  canvas semantics carries the live distance :: 厘米直尺，刻度零点在顶部，当前使用系统估算，尚未校准，标记 A 到 B 距离 3.00 cm
+portrait canvas=1080x1609 maxSpan=92.55 mm
+PASS  dragging B updates the readout live :: 4.78 cm / ≈ 47.8 mm (expected ≈ 4.81 cm)
+PASS  primary and millimetre readouts agree :: 4.78 cm vs ≈ 47.8 mm
+PASS  primary cm readout matches the measured span :: 4.78 cm
+PASS  dragging A updates the readout live :: 3.79 cm / ≈ 37.9 mm (expected ≈ 3.57 cm)
+PASS  A drag keeps both readout lines consistent :: 3.79 cm vs ≈ 37.9 mm
+PASS  A cannot cross B; the span bottoms out at zero
+PASS  the fanned A tag is still individually draggable :: 0.29 cm / ≈ 2.9 mm (expected ≈ 0.30 cm)
+PASS  deleting B returns to the idle readout
+PASS  canvas semantics drops the distance after deletion
+PASS  re-adding B restores the default 3.00 cm span
+PASS  unit mm readout uses 30.0 mm :: 30.0 mm
+PASS  unit in readout uses 1.181 in :: 1.181 in
+PASS  unit in keeps the mm equivalent :: 30.0 mm
+PASS  unit mil readout uses 1181 mil :: 1181 mil
+PASS  unit mil keeps the mm equivalent :: 30.0 mm
+PASS  unit ft readout uses 0.098 ft :: 0.098 ft
+PASS  unit ft keeps the mm equivalent :: 30.0 mm
+PASS  unit cm readout uses 3.00 cm :: 3.00 cm
+PASS  unit cm keeps the mm equivalent :: 30.0 mm
+PASS  flip keeps the readout unchanged :: 厘米直尺，刻度零点在底部，当前使用系统估算，尚未校准，标记 A 到 B 距离 3.00 cm
+PASS  dragging B under flip moves in the mirrored direction :: 3.58 cm / ≈ 35.8 mm (expected ≈ 3.60 cm)
+PASS  unflipping preserves the span :: 3.58 cm
+PASS  rotating to landscape preserves the span :: 3.58 cm
+PASS  landscape uses the compact A→B readout label
+PASS  landscape keeps the delete-B control
+PASS  dragging B horizontally in landscape updates the readout :: 4.14 cm / ≈ 41.4 mm (expected ≈ 4.18 cm)
+PASS  rotating back to portrait preserves the span :: 4.14 cm -> 4.14 cm
+PASS  nudging +1 px changes the calibration scale :: 16.535 px/mm -> 16.555 px/mm
+PASS  calibration is saved
+PASS  readout is no longer marked as an estimate
+PASS  calibrated readout uses the clean A→B label
+PASS  canvas semantics reports calibrated
+PASS  markers and span survive the calibration round-trip :: 4.14 cm
+PASS  calibration status row is updated after the saved notice clears
+PASS  About displays version 1.1.0
+PASS  About explains the movable A/B markers
+PASS  About includes the new how-to step
+PASS  cold start keeps the saved calibration
+PASS  cold start starts with no B marker
+PASS  cold start restores the add-B control
+PASS  cold start has no stale A→B measurement
+PASS  A is ready to drag after cold start
+
+SUMMARY: 55/55 checks passed; failures=0

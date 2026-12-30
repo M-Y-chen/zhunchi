@@ -32,6 +32,8 @@ object Zh {
     val Accent = Color(0xFFE4572E)
     val AccentDeep = Color(0xFFC5451F)
     val AccentSoft = Color(0xFFF9E2D8)
+    /** Deep teal reserved for the added B endpoint marker. */
+    val MarkerB = Color(0xFF1E5E64)
     val Success = Color(0xFF24745A)
     val SuccessSoft = Color(0xFFDDEBE3)
     val Warning = Color(0xFFA7661D)

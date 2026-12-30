@@ -10,7 +10,7 @@
   - [`docs/qa/website-browser-qa.txt`](qa/website-browser-qa.txt)（既有 78 项回归）
   - [`docs/qa/website-markers-browser-qa.txt`](qa/website-markers-browser-qa.txt)（A/B 标线与移动端 152 项）
   - [`docs/qa/website-axe.txt`](qa/website-axe.txt)（12 个状态的 axe 结果）
-- 本次发布：v1.1.0 · APK 1,044,210 字节 · SHA-256 `62BC07F0B5354BAFA15D92B8D03CB14BE00104E47C906F4245E6633968D1D157`
+- 本次发布：v1.1.1 · APK 1,044,206 字节 · SHA-256 `5E6F9F7B67A41D5A21272E5777523A5E10CCA49F74316C1C0CC2A1FDDC1186A1`
 
 ## 结论
 
@@ -24,8 +24,9 @@
 | 浏览器端到端合计 | **230 / 230** 通过，0 console error / pageerror / requestfailed |
 | axe-core（WCAG 2 A/AA + 2.1 A/AA + best-practice） | **12 个状态均为 0 violations**（含 320 px 英文移动端） |
 | 页面横向溢出（320–1440 px，中英文） | 无 |
-| APK 下载文件完整性（本地 + 线上） | 1,044,210 字节；ZIP；MIME 正确；SHA-256 与页面展示一致 |
-| GitHub Pages 自动部署 | run #2 全部步骤成功（`deploy` job success），部署提交 `0697421` |
+| APK 下载文件完整性（本地 + 线上） | 1,044,206 字节；ZIP；MIME 正确；SHA-256 与页面展示一致 |
+| 「无广告 / ad-free」文案与截图清理 | 当前 App UI、官网 HTML/文案/翻译/FAQ/隐私/OG 图与新截图中均不再出现；历史 QA 原始记录除外 |
+| GitHub Pages 自动部署 | run #3 全部步骤成功（`deploy` job success），部署提交 `0e0a41c` |
 | 线上地址 HTTPS 访问 | 200；HTTP 自动 301 跳转 HTTPS；页面、CSS/JS/WebP/OG 图与 APK 全部 200 |
 
 > 浏览器 QA 依赖本机 Chrome 与 `puppeteer-core`，脚本放在 `tools/webqa/`（本地工具目录，不随仓库发布；`site/tests/` 中的 32 个测试无需浏览器和第三方依赖，可随时运行）。
@@ -92,37 +93,45 @@ axe mobile 320 en with A+B: 0 violations
 | 画廊按钮内图片 `alt` 与下方 caption 文本重复 | 缩略图改为 `alt=""`，按钮的可访问名称由 caption 提供；灯箱图片打开时动态使用当前 caption 作为 alt |
 | 顶栏/页脚品牌链接 `aria-label="准尺首页"` 未包含可见文字，label in name 不匹配 | 移除覆盖式 `aria-label`，直接用可见品牌文字作为链接名 |
 
-本轮新增修复：
+v1.1.0 修复：
 
 | 问题 | 修复 |
 |---|---|
 | 320 px 下 `.formula__code` 与 `.cmd` 可横向滚动但不可聚焦（`scrollable-region-focusable`） | 为两处代码块加 `tabindex="0"`，键盘可聚焦并横向滚动；320 px 中文/英文移动端复测 0 violations |
 
-## 4. 本轮（v1.1.0）新增与修复
+## 4. 本轮（v1.1.0 → v1.1.1）变更新增
+
+**v1.1.0（功能）**
 
 - 在线试尺新增 A/B 双标线、读数条、添加/删除按钮、键盘操作与 ARIA 播报；详见 [`site/README.md`](../site/README.md)。
-- 新增 `i-markers` 图标与功能卡，Hero 文案、FAQ（新增「A/B 标线怎么用」）、下载说明、统计（68 个 Android 单元测试）已同步。
-- 新增 v1.1.0 APK、大小、SHA-256、文件名与所有下载/校验命令更新。
-- 替换 Hero 与横屏步骤实拍为带 A/B 标线的新截图（`ruler-calibrated.webp`、`ruler-landscape.webp`）。
-- 修复 320 px 下代码块键盘不可聚焦的既有 axe 问题（见上）。
-- 新增 `tabindex="0"` 不改变视觉样式；axe 复测 0。
+- 新增 `i-markers` 图标与功能卡，Hero 文案、FAQ（新增「A/B 标线怎么用」）、下载说明、统计已同步。
+- 新增 v1.1.0 APK、大小、SHA-256、文件名与下载/校验命令。
+
+**v1.1.1（文案整理）**
+
+- App 顶栏副标题由「屏幕直尺 · 无广告」改为「屏幕直尺」；About 隐私段不再出现广告相关措辞；版本 1.1.1（versionCode 3）。
+- 官网移除「无广告 / ad-free / No ads / 0 广告」表述：品牌徽标改为「离线 · 本地存储」，Hero 改为「离线、不追踪」，隐私标题改为「0 追踪，0 账号」，FAQ 改为「离线能用吗？需要联网或登录吗？」；原「0 广告」数据位改为「2 条可拖动标线，自动读出距离」。
+- 中英文 meta title/description、OG/Twitter 文案、CTA、下载说明同步更新。
+- 全部 9 张网站 App 实拍与 README 总览图重新用 v1.1.1 构建拍摄，画面中不再出现「无广告」；`og-cover.jpg` 同步重绘，元数据仍为 1200×630。
+- 新 APK SHA-256 `5E6F…86A1`、大小 1,044,206 字节，所有下载与验证命令已更新。
 
 ## 5. 截图
 
 | 文件 | 内容 |
 |---|---|
-| [`website-desktop.png`](screenshots/website-desktop.png) | 桌面端 1440×1000 首屏（中文，v1.1.0，A/B 实拍） |
+| [`website-desktop.png`](screenshots/website-desktop.png) | 桌面端 1440×1000 首屏（中文，v1.1.1，A/B 实拍） |
 | [`website-demo.png`](screenshots/website-demo.png) | 在线试尺，已校准 + A/B 双标线，`3.00 cm / ≈ 30.0 mm` |
 | [`website-mobile.png`](screenshots/website-mobile.png) | 移动端 390 CSS px 首屏（DPR 2） |
 | [`website-mobile-demo.png`](screenshots/website-mobile-demo.png) | 移动端在线试尺，已校准 + A/B 双标线 |
-| [`markers-portrait.png`](screenshots/markers-portrait.png) / [`markers-landscape.png`](screenshots/markers-landscape.png) | App v1.1.0 的 A/B 标线实拍（竖屏 / 横屏） |
+| [`markers-portrait.png`](screenshots/markers-portrait.png) / [`markers-landscape.png`](screenshots/markers-landscape.png) | App v1.1.1 的 A/B 标线实拍（竖屏 / 横屏） |
+| [`first-run.png`](screenshots/first-run.png) / [`about.png`](screenshots/about.png) | v1.1.1 首次启动 / About（版本 1.1.1） |
 
-## 6. 线上部署验收（v1.1.0）
+## 6. 线上部署验收（v1.1.1）
 
 - **仓库**：`M-Y-chen/zhunchi`（公开，默认分支 `main`），主页字段 `https://m-y-chen.github.io/zhunchi/`。
-- **部署提交**：`0697421`（`feat: add draggable A/B markers with live distance readout`）。
-- **部署工作流**：<https://github.com/M-Y-chen/zhunchi/actions/runs/52678091899>（run #2；`Set up job`、`Checkout`、`Configure Pages`、`Assemble the static site`、`Upload Pages artifact`、`Deploy to GitHub Pages` 全部 success）。Pages 构建类型 `workflow`，`https_enforced=true`。
-- **页面**：`https://m-y-chen.github.io/zhunchi/` → HTTP 200，`text/html; charset=utf-8`，**55,497 字节**，`Last-Modified: Wed, 30 Dec 2026 04:20:34 GMT`；`http://` 自动 `301` 跳转 HTTPS。HTML 包含「每一格」「A/B 双标线」「当前版本 v1.1.0」「A/B 标线怎么用」、canonical、绝对 OG 图、GitHub 链接、`zhunchi-1.1.0.apk` 与完整 SHA-256。
+- **部署提交**：`0e0a41c`（`chore: drop no-ads tagline and ship v1.1.1 copy refresh`）。
+- **部署工作流**：<https://github.com/M-Y-chen/zhunchi/actions/runs/52683082593>（run #3；`Set up job`、`Checkout`、`Configure Pages`、`Assemble the static site`、`Upload Pages artifact`、`Deploy to GitHub Pages` 全部 success）。Pages 构建类型 `workflow`，`https_enforced=true`。
+- **页面**：`https://m-y-chen.github.io/zhunchi/` → HTTP 200，`text/html; charset=utf-8`，**55,545 字节**，`Last-Modified: Wed, 30 Dec 2026 04:59:23 GMT`；`http://` 自动 `301` 跳转 HTTPS。HTML 包含「每一格」「A/B 双标线」「当前版本 v1.1.1」「A/B 标线怎么用」「离线 · 本地存储」「条可拖动标线」「0 追踪，0 账号」、canonical、绝对 OG 图、GitHub 链接、`zhunchi-1.1.1.apk` 与完整 SHA-256；**不包含「无广告」「0 广告」「ad-free」**。
 - **资源**：
 
   | 资源 | 状态 | 类型 / 大小 |
@@ -131,16 +140,18 @@ axe mobile 320 en with A+B: 0 violations
   | `assets/js/app.js` | 200 | `application/javascript` / 7,028 B |
   | `assets/js/ruler-demo.js` | 200 | `application/javascript` / 40,334 B |
   | `assets/js/ruler-core.js` | 200 | `application/javascript` / 11,139 B |
-  | `assets/js/strings.js` | 200 | `application/javascript` / 40,527 B |
-  | `assets/img/og-cover.jpg` | 200 | `image/jpeg` / 87,356 B |
-  | `assets/img/screens/ruler-calibrated.webp` | 200 | `image/webp` / 40,680 B |
-  | `assets/img/screens/ruler-landscape.webp` | 200 | `image/webp` / 37,986 B |
+  | `assets/js/strings.js` | 200 | `application/javascript` / 40,790 B |
+  | `assets/img/og-cover.jpg` | 200 | `image/jpeg` / 90,685 B |
+  | `assets/img/screens/ruler-calibrated.webp` | 200 | `image/webp` / 40,208 B |
+  | `assets/img/screens/ruler-landscape.webp` | 200 | `image/webp` / 37,412 B |
+  | `assets/img/screens/first-run.webp` | 200 | `image/webp` / 62,870 B |
+  | `assets/img/screens/about.webp` | 200 | `image/webp` / 143,952 B |
   | `site.webmanifest` | 200 | `application/manifest+json` / 563 B |
 
-- **APK**：`https://m-y-chen.github.io/zhunchi/download/zhunchi-1.1.0.apk` → 200，`application/vnd.android.package-archive`，**1,044,210 字节**，SHA-256 `62BC07F0B5354BAFA15D92B8D03CB14BE00104E47C906F4245E6633968D1D157`，与下载区展示一致。
-- **旧链接**：`…/download/zhunchi-1.0.0.apk` 已随版本更新返回 404；站内不再有任何 1.0.0 链接。
-- **线上浏览器冒烟**：Chrome 158 打开线上页面，点击「添加 B」后读数为 `3.00 cm` / `≈ 30.0 mm`，按钮切为「删除 B」，版本/文件名正确，console/page/request 错误为 0。
-- **部署后文档**：本次验收记录通过 docs-only 提交补充，不触发 Pages 重新部署；线上页面仍是 `0697421` 的内容。
+- **APK**：`https://m-y-chen.github.io/zhunchi/download/zhunchi-1.1.1.apk` → 200，`application/vnd.android.package-archive`，**1,044,206 字节**，SHA-256 `5E6F9F7B67A41D5A21272E5777523A5E10CCA49F74316C1C0CC2A1FDDC1186A1`，与下载区展示一致。
+- **旧链接**：`…/download/zhunchi-1.1.0.apk` 与 `…/zhunchi-1.0.0.apk` 均返回 404；站内不再有旧版本链接。
+- **线上浏览器冒烟**：Chrome 158 打开线上页面，品牌副标 `离线 · 本地存储`、版本 `v1.1.1`、四条数据（5 / 68 / 2 / 0）、APK 文件名 `zhunchi-1.1.1.apk`、页面正文 `无广告` 检测为 false、隐私标题 `0 追踪，0 账号`；点击「添加 B」后读数 `3.00 cm` / `≈ 30.0 mm`，按钮切为「删除 B」，console/page/request 错误为 0。
+- **部署后文档**：本次验收记录通过 docs-only 提交补充，不触发 Pages 重新部署；线上页面仍是 `0e0a41c` 的内容。
 
 ## 7. 已知限制与未覆盖
 

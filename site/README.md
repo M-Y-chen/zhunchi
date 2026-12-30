@@ -1,5 +1,7 @@
 # 准尺 · 产品网页
 
+**线上地址：<https://m-y-chen.github.io/zhunchi/>** · **仓库：<https://github.com/M-Y-chen/zhunchi>**
+
 `site/` 是准尺的独立静态官网：深墨色「夜里的制图桌」主题、真实 App 截图、一个可校准的网页版直尺，以及下载 / SHA-256 / 隐私 / FAQ。全部内容都是本地 HTML、CSS、JS、图片和字体无关的系统字体，**没有第三方脚本、分析、广告或字体 CDN**。
 
 ## 本地预览
@@ -58,10 +60,10 @@ cd site
 npm test
 ```
 
-共 19 个测试：
+共 20 个测试：
 
 - `ruler-core.test.mjs`：刻度规则、标签、边界、长量程、校准互逆/钳制、参照物适配。
-- `site-content.test.mjs`：中英字典键集一致；HTML 和 JS 引用的全部 `data-i18n` 键存在；本地资源链接存在；无内联脚本、无远程资源、无内联事件；图片都有 alt；ID 唯一；参照物与单位按钮齐全。
+- `site-content.test.mjs`：中英字典键集一致；HTML 和 JS 引用的全部 `data-i18n` 键存在；本地资源链接存在；无内联脚本、无远程第三方资源、无内联事件；外部绝对 URL 只允许指向本站与 GitHub 仓库；canonical / Open Graph / Twitter 图片指向线上 HTTPS 地址；图片都有 alt；ID 唯一；参照物与单位按钮齐全。
 
 浏览器端 QA（需本机 Chrome + Puppeteer，见 `docs/WEBSITE_QA.md`）：78 项检查覆盖桌面 / 移动布局、中英文、在线试尺单位/翻转/校准/持久化/清除、DPR 变化后校准失效/恢复、画廊筛选/灯箱/键盘/翻译、复制 SHA、APK 下载完整性与哈希、移动菜单、320–1440 px 无横向溢出；axe-core 在桌面中文/英文/校准态与移动端均为 **0 violations**。
 
@@ -76,16 +78,18 @@ npm test
 
 ## 部署到 GitHub Pages
 
-仓库自带 [`.github/workflows/pages.yml`](../.github/workflows/pages.yml)：
+官网已通过仓库自带的 [`.github/workflows/pages.yml`](../.github/workflows/pages.yml) 发布在独立项目路径：**<https://m-y-chen.github.io/zhunchi/>**（仓库 `M-Y-chen/zhunchi`，默认分支 `main`）。发布源为 **GitHub Actions**，不要改回 Deploy from a branch。
 
-1. 把仓库推到 GitHub（当前分支为 `master`；workflow 同时监听 `main` 与 `master`）。
-2. 仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。
-3. 推送 `site/**` 的改动，或手动运行 **Deploy 准尺 site to GitHub Pages**。工作流只发布 `index.html + assets + download + site.webmanifest`，不会把测试与 `package.json` 发布出去。
-4. 部署地址形如 `https://<用户名>.github.io/<仓库名>/`。所有链接均为相对路径，放在子路径或根路径都能工作。
+更新流程：
 
-如果想把它放到个人站根路径（例如 `https://m-y-chen.github.io/`），把 `site/` 中 `index.html`、`assets/`、`download/`、`site.webmanifest` 复制到个人站仓库根目录即可；注意这不会自动合并/替换现有站点的其他页面。
+1. 修改 `site/**` 后提交并推送到 `main`；工作流会自动运行并重新部署。也可以在 GitHub **Actions** 里手动运行 **Deploy 准尺 site to GitHub Pages**。
+2. 工作流只发布 `index.html + assets + download + site.webmanifest` 到 `_site/`，不会把测试、`package.json` 或 `serve.mjs` 发布出去。
+3. 等待 Actions 中的 `deploy` job 完成，访问 **<https://m-y-chen.github.io/zhunchi/>** 验证页面与 APK 下载。
 
-发布前建议把 `<head>` 中的 `og:image` 改为部署后的绝对 URL（例如 `https://<用户名>.github.io/<仓库名>/assets/img/og-cover.jpg`），因为多数社交平台抓取相对路径时不可靠；`<link rel="canonical">` 也可按最终域名补上。目前没有写死仓库地址或 GitHub 链接，避免出现不可用的按钮。
+- 当前 `<link rel="canonical">`、`og:url`、`og:image`、`twitter:image` 都已指向 `https://m-y-chen.github.io/zhunchi/` 的绝对地址。
+- 导航、移动菜单、下载区与页脚都已链接到 `https://github.com/M-Y-chen/zhunchi`（仓库名变更时搜索替换即可）。
+- 如果以后迁到个人站根路径（`https://m-y-chen.github.io/`）或自定义域名，需要同步更新 `<head>` 里的 canonical / OG 地址；把 `site/` 的生产文件复制到目标仓库即可，但注意不要覆盖 LearnHarness 主页。
+- 如果未来迁到自己的域名：在本仓库 Settings → Pages → Custom domain 填入域名并保存，GitHub 会创建 `CNAME`；在 DNS 提供商处添加 CNAME 记录指向 `m-y-chen.github.io`（根域名用 A 记录指向 GitHub Pages IP），等待校验后开启 HTTPS。`site/` 不需要改路径，只需更新 canonical / OG。
 
 ## 网页版直尺的边界
 

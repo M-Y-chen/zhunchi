@@ -11,11 +11,13 @@
 
   <title>准尺 — 可校准的离线 Android 屏幕直尺</title>
   <meta name="description" content="准尺是一把离线、无广告的 Android 屏幕直尺：用银行卡或真实直尺校准，按物理像素绘制，可切换厘米、毫米、英寸、英尺、密尔。">
+  <link rel="canonical" href="https://m-y-chen.github.io/zhunchi/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="准尺 Zhunchi">
   <meta property="og:title" content="准尺 — 可校准的离线 Android 屏幕直尺">
   <meta property="og:description" content="准尺是一把离线、无广告的 Android 屏幕直尺：用银行卡或真实直尺校准，按物理像素绘制，可切换厘米、毫米、英寸、英尺、密尔。">
-  <meta property="og:image" content="assets/img/og-cover.jpg">
+  <meta property="og:url" content="https://m-y-chen.github.io/zhunchi/">
+  <meta property="og:image" content="https://m-y-chen.github.io/zhunchi/assets/img/og-cover.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="准尺产品主页：每一格，都算数。">
@@ -24,7 +26,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="准尺 — 可校准的离线 Android 屏幕直尺">
   <meta name="twitter:description" content="用银行卡或真实直尺校准，按物理像素绘制。离线、无广告。">
-  <meta name="twitter:image" content="assets/img/og-cover.jpg">
+  <meta name="twitter:image" content="https://m-y-chen.github.io/zhunchi/assets/img/og-cover.jpg">
 
   <link rel="icon" href="assets/img/mark.svg" type="image/svg+xml">
   <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
@@ -62,6 +64,7 @@
     <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
     <symbol id="i-grip" viewBox="0 0 24 24"><path d="M8 8h8M8 12h8M8 16h8"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M9 5H5v14h14v-4M13 4h7v7M20 4l-9 9"/></symbol>
   </svg>
 
   <header class="site-header" id="site-header">
@@ -80,6 +83,7 @@
         <a href="#download" data-i18n="nav.download">下载</a>
         <a href="#privacy" data-i18n="nav.privacy">隐私</a>
         <a href="#faq" data-i18n="nav.faq">常见问题</a>
+        <a class="nav-external" href="https://github.com/M-Y-chen/zhunchi" target="_blank" rel="noopener noreferrer">GitHub<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
       </nav>
       <div class="site-header__actions">
         <div class="lang-switch" role="group" aria-label="语言" data-i18n-aria-label="nav.langGroup">
@@ -102,6 +106,7 @@
         <a href="#download" data-i18n="nav.download">下载</a>
         <a href="#privacy" data-i18n="nav.privacy">隐私</a>
         <a href="#faq" data-i18n="nav.faq">常见问题</a>
+        <a class="nav-external" href="https://github.com/M-Y-chen/zhunchi" target="_blank" rel="noopener noreferrer">GitHub<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
         <div class="mobile-menu__foot">
           <div class="lang-switch" role="group" aria-label="语言" data-i18n-aria-label="nav.langGroup">
             <button type="button" class="lang-btn is-active" data-lang-btn="zh" aria-pressed="true">中文</button>
@@ -535,7 +540,10 @@
             <h4 data-i18n="download.readyTitle">装好之后</h4>
             <p data-i18n="download.readyBody">第一次打开会引导你用银行卡或直尺校准。之后旋转手机即可在横竖屏之间切换，右上角的 ⓘ 里可以随时清除校准数据。</p>
           </div>
-          <p class="download-source" data-i18n="download.sourceNote">源码、52 个单元测试、QA 报告与构建说明随仓库提供。本站与 App 都不含第三方追踪脚本。</p>
+          <div class="download-source-wrap">
+            <p class="download-source" data-i18n="download.sourceNote">源码、52 个单元测试、QA 报告与构建说明随仓库提供。本站与 App 都不含第三方追踪脚本。</p>
+            <a class="textlink textlink--small" href="https://github.com/M-Y-chen/zhunchi" target="_blank" rel="noopener noreferrer"><span data-i18n="download.repoLink">在 GitHub 查看源码</span><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+          </div>
         </div>
         <span class="sr-only" id="copy-live" aria-live="polite"></span>
       </div>
@@ -679,6 +687,11 @@
             <a href="#privacy" data-i18n="footer.linkPrivacy">隐私</a>
             <a href="#faq" data-i18n="footer.linkAccuracy">精度边界</a>
             <a href="#demo" data-i18n="footer.linkClear">清除校准</a>
+          </div>
+          <div>
+            <h3 data-i18n="footer.sourceCol">开源</h3>
+            <a href="https://github.com/M-Y-chen/zhunchi" target="_blank" rel="noopener noreferrer" data-i18n="footer.linkRepo">GitHub 仓库</a>
+            <a href="https://github.com/M-Y-chen/zhunchi/issues" target="_blank" rel="noopener noreferrer" data-i18n="footer.linkIssues">问题反馈</a>
           </div>
         </nav>
       </div>

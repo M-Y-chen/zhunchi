@@ -193,6 +193,7 @@ export const STRINGS = {
     "download.verifyBodyMac": "macOS 使用 shasum -a 256 zhunchi-1.0.0.apk；Linux 使用 sha256sum zhunchi-1.0.0.apk。",
     "download.sourceNote":
       "源码、52 个单元测试、QA 报告与构建说明随仓库提供。本站与 App 都不含第三方追踪脚本。",
+    "download.repoLink": "在 GitHub 查看源码",
     "download.readyTitle": "装好之后",
     "download.readyBody":
       "第一次打开会引导你用银行卡或直尺校准。之后旋转手机即可在横竖屏之间切换，右上角的 ⓘ 里可以随时清除校准数据。",
@@ -263,6 +264,9 @@ export const STRINGS = {
     "footer.linkInstall": "安装与签名",
     "footer.linkAccuracy": "精度边界",
     "footer.linkClear": "清除校准",
+    "footer.sourceCol": "开源",
+    "footer.linkRepo": "GitHub 仓库",
+    "footer.linkIssues": "问题反馈",
     "footer.linkTop": "回到顶部",
     "footer.note": "这个网站没有分析、没有追踪、没有第三方脚本。",
     "footer.rights": "© 2026 准尺 · Zhunchi",
@@ -476,6 +480,7 @@ export const STRINGS = {
       "On macOS use shasum -a 256 zhunchi-1.0.0.apk; on Linux use sha256sum zhunchi-1.0.0.apk.",
     "download.sourceNote":
       "Source, 52 unit tests, the QA report, and build instructions live in the repository. Neither this site nor the app includes third-party tracking scripts.",
+    "download.repoLink": "View source on GitHub",
     "download.readyTitle": "Once it's installed",
     "download.readyBody":
       "On first launch the app walks you through calibrating with a card or ruler. Rotate the phone to switch between portrait and landscape; tap ⓘ to clear calibration data at any time.",
@@ -547,6 +552,9 @@ export const STRINGS = {
     "footer.linkInstall": "Install & signing",
     "footer.linkAccuracy": "Accuracy limits",
     "footer.linkClear": "Clear calibration",
+    "footer.sourceCol": "Open source",
+    "footer.linkRepo": "GitHub repo",
+    "footer.linkIssues": "Issues",
     "footer.linkTop": "Back to top",
     "footer.note": "This site has no analytics, no tracking, and no third-party scripts.",
     "footer.rights": "© 2026 Zhunchi",

@@ -40,7 +40,10 @@ adb install -r dist/zhunchi-1.0.0.apk
 
 ## 产品网页（官网）
 
-仓库里另附一套可直接部署的产品官网，位于 [`site/`](site/)：参考了 [m-y-chen.github.io](https://m-y-chen.github.io/) 的产品主页结构（固定导航、Hero、数据条、功能、实拍截图、下载与校验、隐私、FAQ），但使用准尺自己的深墨 + 朱砂橙 + 暖纸视觉，并额外加入了一个**可以真正校准和切换单位的网页版直尺**。
+**已上线：<https://m-y-chen.github.io/zhunchi/>**  
+源码仓库：<https://github.com/M-Y-chen/zhunchi>
+
+官网位于 [`site/`](site/)，已通过 GitHub Actions 发布到独立项目路径（不影响 LearnHarness 的 `m-y-chen.github.io` 主页）。它参考了 [m-y-chen.github.io](https://m-y-chen.github.io/) 的产品主页结构（固定导航、Hero、数据条、功能、实拍截图、下载与校验、隐私、FAQ），但使用准尺自己的深墨 + 朱砂橙 + 暖纸视觉，并额外加入了一个**可以真正校准和切换单位的网页版直尺**。
 
 ![准尺官网桌面端](docs/screenshots/website-desktop.png)
 
@@ -49,19 +52,19 @@ adb install -r dist/zhunchi-1.0.0.apk
 - **真实截图与灯箱**：8 张测试构建实拍；筛选、灯箱放大、键盘操作、切换语言时同步翻译。
 - **下载与校验**：站内自带同一份 `zhunchi-1.0.0.apk`，SHA-256 复制、Windows / macOS / Linux 校验方法、调试签名与未知来源说明。
 - **隐私承诺一致**：本站不加载分析、广告、第三方字体或 CDN；文案明确区分「无网络权限 / 无用户权限」与唯一一条 AndroidX 签名级内部权限。
-- **部署就绪**：自带 [`.github/workflows/pages.yml`](.github/workflows/pages.yml)，推送到 GitHub 后在 Pages 选择 GitHub Actions 即可发布；也支持直接预览或复制到个人站根目录。
+- **自动部署**：自带 [`.github/workflows/pages.yml`](.github/workflows/pages.yml)；每次推送 `site/**` 到 `main` 都会自动重新发布 Pages。也支持本地预览或复制到个人站根目录。
 
 本地预览：
 
 ```powershell
 cd site
 node serve.mjs          # http://127.0.0.1:4173/
-npm test                # 19 个站点测试
+npm test                # 20 个站点测试
 ```
 
 截图与说明：[官网桌面端](docs/screenshots/website-desktop.png) · [在线试尺](docs/screenshots/website-demo.png) · [手机端](docs/screenshots/website-mobile.png) · 详细说明见 [`site/README.md`](site/README.md) 与 [`docs/WEBSITE_QA.md`](docs/WEBSITE_QA.md)。
 
-> 官网页面已通过浏览器自动化 78 项检查、axe-core 无障碍扫描 0 违规；发布步骤、OG/canonical 注意事项与 APK 版本更新方法见 [`site/README.md`](site/README.md)。当前仓库没有配置 Git 远程地址，因此没有直接执行 GitHub Pages 发布。
+> 官网页面已通过浏览器自动化 78 项检查、axe-core 无障碍扫描 0 违规；发布步骤、OG/canonical 与 APK 版本更新方法见 [`site/README.md`](site/README.md)。线上地址已配置 canonical、OG 图片与 GitHub 仓库入口，部署后做了 HTTP 与下载校验（见 [`docs/WEBSITE_QA.md`](docs/WEBSITE_QA.md)）。
 
 ## 怎么用
 

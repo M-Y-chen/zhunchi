@@ -13,15 +13,15 @@
 
 | 检查 | 结果 |
 |---|---|
-| `cd site && npm test` | **19 / 19** 通过 |
+| `cd site && npm test` | **20 / 20** 通过 |
 | 浏览器端到端脚本（`tools/webqa/qa.mjs`） | **78 / 78** 通过，0 console error / pageerror / requestfailed |
 | axe-core（WCAG 2 A/AA + 2.1 A/AA + best-practice；桌面中文、英文、校准态、移动中文） | **0 violations** |
 | 页面横向溢出（320–1440 px，中英文） | 无 |
 | APK 下载文件完整性 | HTTP 200；1,027,826 字节；SHA-256 与页面展示一致 |
 
-> 浏览器 QA 脚本依赖本机 Chrome 与 `puppeteer-core`，放在 `tools/webqa/`（本地工具目录，不随仓库发布；`site/tests/` 中的 19 个测试无需浏览器和第三方依赖，可随时运行）。
+> 浏览器 QA 脚本依赖本机 Chrome 与 `puppeteer-core`，放在 `tools/webqa/`（本地工具目录，不随仓库发布；`site/tests/` 中的 20 个测试无需浏览器和第三方依赖，可随时运行）。
 
-## 1. 站点自带测试（19）
+## 1. 站点自带测试（20）
 
 ```text
 cd site
@@ -29,7 +29,7 @@ npm test
 ```
 
 - `ruler-core.test.mjs`（10）：五种单位刻度规则、标签格式、边界与长量程、校准互逆、钳制、参照物偏好与适配。
-- `site-content.test.mjs`（9）：中英字典键完全一致；英文无空值；HTML 与 JS 中引用的所有 `data-i18n` 键都存在；全部本地资源路径存在；无内联脚本、无远程资源、无内联事件；所有图片有 `alt`；ID 唯一；校准参照与单位按钮齐全。
+- `site-content.test.mjs`（10）：中英字典键完全一致；英文无空值；HTML 与 JS 中引用的所有 `data-i18n` 键都存在；全部本地资源路径存在；无内联脚本、无远程第三方资源、无内联事件；绝对 URL 仅允许本站与 GitHub 仓库；canonical / OG / Twitter 图片指向线上 HTTPS 地址；所有图片有 `alt`；ID 唯一；校准参照与单位按钮齐全。
 
 ## 2. 浏览器端到端（78）
 

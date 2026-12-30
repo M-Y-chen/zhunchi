@@ -503,6 +503,9 @@ button.textlink {
 
 .site-nav a {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   padding: 6px 0;
   color: var(--text-soft);
   font-size: 13.5px;
@@ -526,6 +529,12 @@ button.textlink {
   border-radius: 50%;
   background: var(--accent);
   transform: translateY(-50%);
+}
+
+.site-nav .icon {
+  width: 12px;
+  height: 12px;
+  opacity: 0.72;
 }
 
 .site-header__actions {
@@ -603,11 +612,20 @@ button.textlink {
 }
 
 .mobile-menu__inner > a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   padding: 14px 2px;
   border-bottom: 1px solid var(--line);
   color: var(--text-soft);
   font-size: 16px;
   font-weight: 600;
+}
+
+.mobile-menu__inner .icon {
+  width: 13px;
+  height: 13px;
+  opacity: 0.72;
 }
 
 .mobile-menu__inner > a:hover {
@@ -2299,6 +2317,13 @@ button.textlink {
 
 .download-source {
   color: var(--faint) !important;
+}
+
+.download-source-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
 }
 
 /* --------------------------------------------------------------------------

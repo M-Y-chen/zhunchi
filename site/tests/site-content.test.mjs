@@ -76,8 +76,29 @@ test("local href/src links resolve to real files", () => {
 
 test("the page has no inline scripts or remote third-party resources", () => {
   assert.equal(/<script(?![^>]*\bsrc=)[^>]*>/i.test(html), false, "inline script found");
-  assert.equal(/<(?:script|link|img)[^>]+(?:src|href)="https?:\/\//i.test(html), false, "remote resource found");
+  assert.equal(/<(?:script|img)[^>]+src="https?:\/\//i.test(html), false, "remote script or image found");
+  assert.equal(/<link[^>]+rel="stylesheet"[^>]+href="https?:\/\//i.test(html), false, "remote stylesheet found");
   assert.equal(/\son[a-z]+\s*=/i.test(html), false, "inline event handler found");
+  // Absolute URLs are allowed only for metadata / links back to our own
+  // canonical site and GitHub repository (never third-party assets).
+  const absolute = [...html.matchAll(/(?:src|href)="(https?:\/\/[^"]+)"/g)].map((match) => match[1]);
+  assert.ok(absolute.length >= 5);
+  assert.ok(
+    absolute.every(
+      (url) =>
+        url.startsWith("https://m-y-chen.github.io/zhunchi/") ||
+        url.startsWith("https://github.com/M-Y-chen/zhunchi"),
+    ),
+    `unexpected external URL: ${absolute.filter((url) => !url.startsWith("https://m-y-chen.github.io/zhunchi/") && !url.startsWith("https://github.com/M-Y-chen/zhunchi"))}`,
+  );
+});
+
+test("canonical, Open Graph and Twitter image point at the live HTTPS site", () => {
+  assert.ok(html.includes('<link rel="canonical" href="https://m-y-chen.github.io/zhunchi/">'));
+  assert.ok(html.includes('<meta property="og:url" content="https://m-y-chen.github.io/zhunchi/">'));
+  assert.match(html, /<meta property="og:image" content="https:\/\/m-y-chen\.github\.io\/zhunchi\/assets\/img\/og-cover\.jpg">/);
+  assert.match(html, /<meta name="twitter:image" content="https:\/\/m-y-chen\.github\.io\/zhunchi\/assets\/img\/og-cover\.jpg">/);
+  assert.ok(html.includes('https://github.com/M-Y-chen/zhunchi'));
 });
 
 test("all images declare alt text", () => {

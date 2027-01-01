@@ -58,14 +58,14 @@ v1.3.0 的对应改动：
 - **传感器**：磁场计与水平仪分别读取磁力计、加速度计，不需要额外权限；无对应传感器时页面会降级并说明。
 - **本地数据**：直尺校准、单位偏好、分贝校准偏移、水平归零值、隐私同意版本与最多 100 条测量记录保存在应用私有 `SharedPreferences`（`zhunchi_prefs`）；`android:allowBackup="false"`，不参与系统备份/恢复；卸载或清除应用数据会删除全部记录与设置。
 - **先同意再使用**：首次启动显示隐私同意页，必须主动勾选并同意才能进入；政策版本升级后需重新确认。完整十节政策可在 App 内与官网查看。
-- **当前隐私政策版本**：`2027-01-01.1`，生效与更新日期 2027年1月1日；公开地址：<https://m-y-chen.github.io/zhunchi/privacy.html>（中英双语、无脚本，需等本次提交后的 Pages 部署完成才在线上生效）。
+- **当前隐私政策版本**：`2027-01-01.1`，生效与更新日期 2027年1月1日；公开地址：<https://m-y-chen.github.io/zhunchi/privacy.html>（中英双语、无脚本；2027-01-01 已部署并核对线上版本）。
 - 除 `RECORD_AUDIO` 外，APK 只有一条 AndroidX 自动合并的签名级内部权限 `com.zhunchi.ruler.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`（系统动态接收器安全隔离，不向用户申请）；没有存储、相机、位置、通讯录、电话等权限。
 - 官网无分析、无第三方脚本、无远程字体/图片；页面与 APK 仅加载本站静态资源。
 
 ## 产品网页（官网）
 
 - 线上地址：<https://m-y-chen.github.io/zhunchi/> · 隐私政策：<https://m-y-chen.github.io/zhunchi/privacy.html>
-- 本版已更新：首页标题/描述、工具箱与 4 个新工具功能卡片、5 张新实拍截图（`toolbox` / `sound-meter` / `magnetic-field` / `level` / `measurement-log.webp`）、下载区 v1.3.0 与校验值、权限/隐私/FAQ/页脚文案、隐私政策 2027-01-01.1 中英全文。
+- 本版已更新并部署（2027-01-01，Actions run `53110728821` 成功）：首页标题/描述、工具箱与 4 个新工具功能卡片、5 张新实拍截图（`toolbox` / `sound-meter` / `magnetic-field` / `level` / `measurement-log.webp`）、下载区 v1.3.0 与校验值、权限/隐私/FAQ/页脚文案、隐私政策 2027-01-01.1 中英全文；线上主页、隐私页与 APK 哈希均已复核。
 - 本地预览：`cd site; npm run serve` → <http://127.0.0.1:4173/>；站点测试：`cd site; npm test`（当前 **46/46 通过**）。
 - 主页仍保留可校准的网页版直尺（体验用），其校准只写入浏览器 `localStorage`；网页版不包含分贝、磁场、水平与 App 内记录功能。
 - 详细站点说明与更新步骤见 [`site/README.md`](site/README.md)。v1.2.1 的浏览器 230 项、axe 14 状态与线上核对见 [`docs/WEBSITE_QA.md`](docs/WEBSITE_QA.md)（**历史记录，v1.3.0 未重跑这些浏览器自动化**）。

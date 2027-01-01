@@ -23,7 +23,7 @@
 | 应用名 / 包名 | 准尺 / `com.zhunchi.ruler`；minSdk 26 / targetSdk 36 |
 | 权限 | `RECORD_AUDIO`（仅分贝计按需申请）；无 `INTERNET`、无存储/相机/位置/通讯录权限；另有 AndroidX 内部签名权限一条。详见下方 |
 | 首启隐私同意 / App 内政策 | 已更新：隐私政策版本 **2027-01-01.1**，新增麦克风/传感器/本地记录说明；同意版本变化会让老用户重新确认 |
-| 公网隐私政策 | <https://m-y-chen.github.io/zhunchi/privacy.html>（须为 2027-01-01.1 版本；提交前确认已部署） |
+| 公网隐私政策 | <https://m-y-chen.github.io/zhunchi/privacy.html>（2027-01-01.1 版本，**已于 2027-01-01 部署并核对线上**；提审前可再刷新确认） |
 | 图标 | [`icon-216.png`](icon-216.png) 主上传；[`icon-1024.png`](icon-1024.png) 备用 |
 | 截图 | [`screenshots/`](screenshots/) 5 张 450×800；[`screenshots-hires/`](screenshots-hires/) 1080×1920 备用；来源 `screenshots-source/` |
 | 文案 | [`LISTING.md`](LISTING.md)：17 字简介、完整介绍、关键词、更新说明、截图顺序、单机说明、权限/隐私填写参考 |

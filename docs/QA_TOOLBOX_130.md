@@ -61,7 +61,7 @@ UI 文本与坐标通过 `uiautomator dump` 读取，截图通过 `screencap` �
 | 9 | 测量记录 | 列表显示已保存记录（直尺 3.00 cm、分贝 20.7 dB、磁场 51.4 μT、水平 0.0° 等）与时间、补充信息；删除一条后计数减少（5 → 4）；点「清空全部」出现确认弹窗（说明将删除 4 条记录、不影响校准与偏好）→ 确认后显示「还没有测量记录」空状态 | 通过 |
 | 10 | 关于与版本 | About 显示「现场测量工具箱 · 版本 1.3.0」及新工具/隐私章节 | 通过 |
 | 11 | 麦克风拒绝（debug 全新数据） | `pm clear` 后进入分贝计 → 点开始 → 系统弹窗选「Don’t allow」→ 状态「待机」、主读数「暂时无法测量」、提示「未获得麦克风权限，无法开始分贝测量。分贝计只在你点击开始后使用麦克风。」及「重新授权」「打开系统设置」按钮；无崩溃 | 通过（debug） |
-| 12 | 官网 | `cd site; npm test` 46/46；本地构建后截图与文案已更新；**线上部署需提交推送后验证** | 见 §5 |
+| 12 | 官网 | `cd site; npm test` 46/46；截图与文案已更新；push 后 Pages 部署成功，线上主页、隐私页、APK 哈希已核对 | 通过（见 §5） |
 
 说明：
 
@@ -82,13 +82,15 @@ UI 文本与坐标通过 `uiautomator dump` 读取，截图通过 `screencap` �
 
 ## 5. 部署与线上核对
 
-提交并推送 `main` 后由 GitHub Actions「Deploy 准尺 site to GitHub Pages」部署。部署完成后需核对：
+提交 `9f6dffd` 并推送 `main` 后，GitHub Actions「Deploy 准尺 site to GitHub Pages」运行 **run [`53110728821`](https://github.com/M-Y-chen/zhunchi/actions/runs/53110728821)**，`head_sha` 为 `9f6dffd04f938d800a7e049af74220829a2bb7db`，状态 `completed` / `success`（2027-01-01 16:05 Asia/Shanghai 左右完成）。随后在线核对：
 
-- <https://m-y-chen.github.io/zhunchi/> 返回 200，标题/首屏为 v1.3.0 现场测量工具箱，页脚 `v1.3.0 · 页面更新于 2027-01-01`；
-- <https://m-y-chen.github.io/zhunchi/privacy.html> 显示版本 `2027-01-01.1`、日期 2027-01-01，并包含麦克风/磁力计/加速度计/测量记录说明；
-- <https://m-y-chen.github.io/zhunchi/download/zhunchi-1.3.0.apk> 可下载，SHA-256 为 `006487BAE969E3C5F63B7A699C8D83F1679F3639BDF88A62F005944A14D8C3F0`。
+| 检查 | 结果 |
+|---|---|
+| <https://m-y-chen.github.io/zhunchi/> | HTTP **200**，63,342 字节；`<title>` 为「准尺 — 直尺、分贝计、磁场计与水平仪组成的离线现场测量工具箱」；包含「现场测量工具箱」「v1.3.0」「zhunchi-1.3.0.apk」「2027-01-01.1」「分贝计」「磁场计」「水平仪」；**不含** `v1.2.1`、`zhunchi-1.2.1.apk`、`2026-12-30.1` |
+| <https://m-y-chen.github.io/zhunchi/privacy.html> | HTTP **200**，37,941 字节；包含版本 `2027-01-01.1`、日期 `2027年1月1日`、「准尺隐私政策」、`RECORD_AUDIO`、磁力计、加速度计与 100 条记录说明 |
+| <https://m-y-chen.github.io/zhunchi/download/zhunchi-1.3.0.apk> | HTTP **200**；下载 1,129,690 字节；下载文件 SHA-256 = `006487BAE969E3C5F63B7A699C8D83F1679F3639BDF88A62F005944A14D8C3F0`，与本地 release、`dist/`、`site/download/` 一致 |
 
-> 线上核对结果见提交后的部署记录；若 Actions 失败或缓存未更新，以 Actions 的 `deploy` job 日志与 Pages 实际产物为准。
+> 说明：核对时间约为 2027-01-01 16:07 Asia/Shanghai（Actions 完成后数分钟）。本次仅验证了页面内容、HTTP 状态与 APK 哈希，未在 v1.3.0 线上页重跑浏览器布局/可访问性自动化（见 §6）。
 
 ## 6. 未验证项与边界
 

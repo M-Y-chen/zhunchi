@@ -97,7 +97,7 @@ fun AboutSheet(
                         ),
                     )
                     Text(
-                        text = "屏幕直尺 · 版本 1.2.1",
+                        text = "现场测量工具箱 · 版本 1.3.0",
                         color = Zh.InkSoft,
                         style = TextStyle(
                             fontFamily = Zh.Sans,
@@ -117,7 +117,7 @@ fun AboutSheet(
             }
             Spacer(Modifier.height(6.dp))
             Text(
-                text = "把手机屏幕，变成一把准确、克制的直尺。",
+                text = "把手机，变成随身的现场测量工具箱。",
                 color = Zh.InkSoft,
                 style = TextStyle(
                     fontFamily = Zh.Sans,
@@ -168,7 +168,21 @@ fun AboutSheet(
             }
 
             Spacer(Modifier.height(18.dp))
-            AboutSection(number = "04", title = "校准与精度") {
+            AboutSection(number = "04", title = "现场测量工具箱") {
+                Text(
+                    text = "直尺之外，工具箱还包含分贝计、磁场计、水平仪与本地测量记录。每项工具都能从工具箱首页打开，并随时返回切换。",
+                    color = Zh.InkSoft,
+                    style = bodyStyle(),
+                )
+                Spacer(Modifier.height(8.dp))
+                StepRow(number = "1", title = "分贝计", body = "点「开始测量」后按系统提示授权麦克风。显示当前声级、峰值、平均和趋势，可用 ± 调整校准偏移。未计权、为参考读数；音频只在本机实时计算，不录音、不上传。")
+                StepRow(number = "2", title = "磁场计", body = "读取设备磁力计的三轴分量与合成磁感应强度（μT），支持峰值与趋势。霍尔开关通常只能判断磁铁靠近，不能替代磁力计；没有磁力计的机型会提示不支持。")
+                StepRow(number = "3", title = "水平仪", body = "将手机背面平放在被测表面，观察气泡与倾角；可「归零校准」把当前位置设为零点，也可保存读数。")
+                StepRow(number = "4", title = "测量记录", body = "在任一工具点「保存读数」，按时间保存在本机，最多 100 条；在工具箱可查看、逐条删除或清空。")
+            }
+
+            Spacer(Modifier.height(18.dp))
+            AboutSection(number = "05", title = "校准与精度") {
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(16.dp),
@@ -254,9 +268,15 @@ fun AboutSheet(
             }
 
             Spacer(Modifier.height(18.dp))
-            AboutSection(number = "05", title = "隐私与开发者") {
+            AboutSection(number = "06", title = "隐私与开发者") {
                 Text(
-                    text = "不申请任何用户权限，也不声明联网权限；没有统计、崩溃上报或推送 SDK，也没有账号系统。应用不收集、不上传任何数据；校准、单位偏好与隐私同意版本只保存在本机应用私有目录。",
+                    text = "应用不声明联网权限；没有统计、崩溃上报或推送 SDK，也没有账号系统。分贝计只在你第一次点击「开始测量」时申请麦克风权限，音频只在本机实时计算，不录音、不上传。磁场计与水平仪读取本机传感器，不需要额外权限。校准、单位偏好、麦克风校准偏移、水平归零值、隐私同意版本与最多 100 条主动保存的测量记录只保存在本机应用私有目录。",
+                    color = Zh.InkSoft,
+                    style = bodyStyle(),
+                )
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    text = "下方的「清除校准数据」只清除直尺校准；分贝计偏移、水平归零值和测量记录分别在各自工具或「测量记录」中管理。",
                     color = Zh.InkSoft,
                     style = bodyStyle(),
                 )

@@ -27,6 +27,11 @@ enum class Glyph {
     Close,
     ArrowRight,
     Grip,
+    Save,
+    Sound,
+    Magnet,
+    Level,
+    History,
 }
 
 /**
@@ -114,6 +119,60 @@ private fun DrawScope.drawGlyph(glyph: Glyph, tint: Color, sw: Float) {
             line(8f, 8f, 16f, 8f)
             line(8f, 12f, 16f, 12f)
             line(8f, 16f, 16f, 16f)
+        }
+        Glyph.Save -> {
+            val path = Path().apply {
+                moveTo(6.5f * scale, 4f * scale)
+                lineTo(17.5f * scale, 4f * scale)
+                lineTo(17.5f * scale, 20f * scale)
+                lineTo(12f * scale, 16.2f * scale)
+                lineTo(6.5f * scale, 20f * scale)
+                close()
+            }
+            drawPath(
+                path = path,
+                color = tint,
+                style = Stroke(width = sw, cap = StrokeCap.Round, join = StrokeJoin.Round),
+            )
+        }
+        Glyph.Sound -> {
+            line(5.5f, 18f, 5.5f, 13f)
+            line(9.8f, 18f, 9.8f, 8.5f)
+            line(14.2f, 18f, 14.2f, 5.5f)
+            line(18.5f, 18f, 18.5f, 11f)
+        }
+        Glyph.Magnet -> {
+            val path = Path().apply {
+                moveTo(6f * scale, 4f * scale)
+                lineTo(6f * scale, 12f * scale)
+                cubicTo(6f * scale, 19.5f * scale, 18f * scale, 19.5f * scale, 18f * scale, 12f * scale)
+                lineTo(18f * scale, 4f * scale)
+            }
+            drawPath(
+                path = path,
+                color = tint,
+                style = Stroke(width = sw, cap = StrokeCap.Round, join = StrokeJoin.Round),
+            )
+            line(6f, 7.5f, 6f, 8f)
+            line(18f, 7.5f, 18f, 8f)
+            line(6f, 4f, 6f, 5.5f)
+            line(18f, 4f, 18f, 5.5f)
+        }
+        Glyph.Level -> {
+            drawCircle(tint, radius = 8.4f * scale, center = p(12f, 12f), style = Stroke(sw))
+            drawCircle(tint, radius = 2.3f * scale, center = p(12f, 12f))
+            line(12f, 3.2f, 12f, 5f)
+            line(12f, 19f, 12f, 20.8f)
+            line(3.2f, 12f, 5f, 12f)
+            line(19f, 12f, 20.8f, 12f)
+        }
+        Glyph.History -> {
+            drawCircle(tint, radius = 1.2f * scale, center = p(5f, 7f))
+            drawCircle(tint, radius = 1.2f * scale, center = p(5f, 12f))
+            drawCircle(tint, radius = 1.2f * scale, center = p(5f, 17f))
+            line(9f, 7f, 19.5f, 7f)
+            line(9f, 12f, 19.5f, 12f)
+            line(9f, 17f, 19.5f, 17f)
         }
     }
 }

@@ -12,12 +12,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.zhunchi.ruler.RulerViewModel
+import com.zhunchi.ruler.data.MeasurementKind
 import com.zhunchi.ruler.data.PrivacyPolicy
 import com.zhunchi.ruler.data.readDisplayInfo
 import com.zhunchi.ruler.ui.theme.Zh
@@ -25,9 +25,14 @@ import java.util.Locale
 import kotlinx.coroutines.delay
 
 private enum class AppScreen {
+    HUB,
     RULER,
     CALIBRATION,
     PRIVACY,
+    DECIBEL,
+    MAGNETIC,
+    LEVEL,
+    HISTORY,
 }
 
 @Composable
@@ -40,7 +45,8 @@ fun RulerApp(
     val configuration = LocalConfiguration.current
     val displayInfo = remember(context, configuration) { readDisplayInfo(context) }
 
-    var screen by rememberSaveable { mutableStateOf(AppScreen.RULER) }
+    var screen by rememberSaveable { mutableStateOf(AppScreen.HUB) }
+    var privacyReturnScreen by rememberSaveable { mutableStateOf(AppScreen.HUB) }
     var showAbout by rememberSaveable { mutableStateOf(false) }
     var setupDismissed by rememberSaveable { mutableStateOf(false) }
     var savedNotice by remember { mutableStateOf<String?>(null) }
@@ -96,14 +102,32 @@ fun RulerApp(
         screen = AppScreen.RULER
     }
     BackHandler(enabled = screen == AppScreen.PRIVACY) {
-        screen = AppScreen.RULER
+        screen = privacyReturnScreen
+    }
+    BackHandler(
+        enabled = screen == AppScreen.RULER ||
+            screen == AppScreen.DECIBEL ||
+            screen == AppScreen.MAGNETIC ||
+            screen == AppScreen.LEVEL ||
+            screen == AppScreen.HISTORY,
+    ) {
+        screen = AppScreen.HUB
+    }
+    BackHandler(enabled = screen == AppScreen.HUB) {
+        onExitApp()
     }
 
     LaunchedEffect(savedNotice) {
         if (savedNotice != null) {
-            delay(2600)
+            delay(2_600)
             savedNotice = null
         }
+    }
+
+    fun openPrivacyFromAbout() {
+        privacyReturnScreen = screen
+        showAbout = false
+        screen = AppScreen.PRIVACY
     }
 
     Box(
@@ -112,6 +136,18 @@ fun RulerApp(
             .background(Zh.Paper),
     ) {
         when (screen) {
+            AppScreen.HUB -> ToolboxHomeScreen(
+                records = uiState.records,
+                calibrated = validCalibration != null,
+                unit = uiState.unit,
+                onOpenRuler = { screen = AppScreen.RULER },
+                onOpenSound = { screen = AppScreen.DECIBEL },
+                onOpenMagnetic = { screen = AppScreen.MAGNETIC },
+                onOpenLevel = { screen = AppScreen.LEVEL },
+                onOpenHistory = { screen = AppScreen.HISTORY },
+                onAbout = { showAbout = true },
+            )
+
             AppScreen.RULER -> RulerScreen(
                 unit = uiState.unit,
                 pxPerMm = pxPerMm,
@@ -120,11 +156,16 @@ fun RulerApp(
                 setupDismissed = setupDismissed,
                 markerA = markerA,
                 markerB = markerB,
+                onBack = { screen = AppScreen.HUB },
                 onDismissSetup = { setupDismissed = true },
                 onMarkerAChange = { markerA = it },
                 onMarkerBChange = { markerB = it },
                 onSelectUnit = viewModel::selectUnit,
                 onCalibrate = { screen = AppScreen.CALIBRATION },
+                onSaveReading = { value, detail ->
+                    viewModel.addRecord(MeasurementKind.RULER, value, detail)
+                    savedNotice = "已保存读数 · ${value}"
+                },
                 onAbout = { showAbout = true },
             )
 
@@ -147,7 +188,44 @@ fun RulerApp(
             )
 
             AppScreen.PRIVACY -> PrivacyPolicyScreen(
-                onBack = { screen = AppScreen.RULER },
+                onBack = { screen = privacyReturnScreen },
+            )
+
+            AppScreen.DECIBEL -> SoundLevelScreen(
+                offsetDb = uiState.soundOffsetDb,
+                onOffsetChange = viewModel::setSoundOffsetDb,
+                onSave = { value, detail ->
+                    viewModel.addRecord(MeasurementKind.SOUND, value, detail)
+                },
+                onBack = { screen = AppScreen.HUB },
+                onAbout = { showAbout = true },
+            )
+
+            AppScreen.MAGNETIC -> MagneticFieldScreen(
+                onSave = { value, detail ->
+                    viewModel.addRecord(MeasurementKind.MAGNETIC, value, detail)
+                },
+                onBack = { screen = AppScreen.HUB },
+                onAbout = { showAbout = true },
+            )
+
+            AppScreen.LEVEL -> LevelScreen(
+                levelZero = uiState.levelZero,
+                onSaveZero = viewModel::saveLevelZero,
+                onClearZero = viewModel::clearLevelZero,
+                onSave = { value, detail ->
+                    viewModel.addRecord(MeasurementKind.LEVEL, value, detail)
+                },
+                onBack = { screen = AppScreen.HUB },
+                onAbout = { showAbout = true },
+            )
+
+            AppScreen.HISTORY -> MeasurementHistoryScreen(
+                records = uiState.records,
+                onBack = { screen = AppScreen.HUB },
+                onAbout = { showAbout = true },
+                onDelete = viewModel::deleteRecord,
+                onClear = viewModel::clearRecords,
             )
         }
 
@@ -157,15 +235,14 @@ fun RulerApp(
                 calibration = validCalibration,
                 currentUnit = uiState.unit,
                 onDismiss = { showAbout = false },
-                onOpenCalibration = { screen = AppScreen.CALIBRATION },
-                onOpenPrivacy = {
+                onOpenCalibration = {
                     showAbout = false
-                    screen = AppScreen.PRIVACY
+                    screen = AppScreen.CALIBRATION
                 },
+                onOpenPrivacy = ::openPrivacyFromAbout,
                 onClearCalibration = { viewModel.clearCalibration() },
             )
         }
-
     }
 }
 

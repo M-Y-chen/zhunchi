@@ -1,5 +1,7 @@
 # 准尺产品官网 · 验证记录
 
+> **历史版本记录（v1.2.1，2026-12-30）**：本文记录的 230 项浏览器检查、axe 14 状态与线上核对针对 v1.2.1 站点。v1.3.0 官网只运行了 `npm test`（46/46），**未重跑浏览器自动化/axe**；当前状态见 [`QA_TOOLBOX_130.md`](QA_TOOLBOX_130.md) 与 [`../site/README.md`](../site/README.md)。
+
 - 验证日期：2026-12-30（Asia/Shanghai）
 - 站点目录：[`site/`](../site/)
 - 线上地址：<https://m-y-chen.github.io/zhunchi/> · 隐私政策：<https://m-y-chen.github.io/zhunchi/privacy.html> · 仓库：<https://github.com/M-Y-chen/zhunchi>

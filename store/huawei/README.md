@@ -1,89 +1,78 @@
 # 准尺 · 华为应用市场上架包（Android 应用 · 个人开发者 陈名洋）
 
-> **当前状态：v1.2.1 物料已准备；华为个人开发者账号已注册并实名（开发者名称：陈名洋）；应用已提交审核，当前审核中（开发者反馈，2026-12-30），尚无审核结果。**  
-> **路线**：华为应用市场的 **Android 应用** 区，通过 APK 覆盖仍兼容安卓的华为设备（鸿蒙 4.x / 4.3 及以下、EMUI 等）。**不覆盖纯血鸿蒙 5 及以上（HarmonyOS NEXT）**；后者需要另行开发鸿蒙原生应用，不在本包范围内。  
-> **App 无需再为鸿蒙改造**：v1.2.1 已把 App 内 About、隐私政策、官网与商店素材统一为实名「陈名洋」，沿用现有 Android 工程、包名与签名；本次不需要再改 Kotlin 代码或移植鸿蒙。
+> **当前状态：v1.2.1 已被华为以《审核指南》3.5「功能较为简单、使用场景有限」驳回（开发者反馈，2027-01-01）；v1.3.0「现场测量工具箱」已构建并通过本地验证，待你本人上传新版本重新提审。**  
+> **本次修改方向**：围绕「测量」扩展为屏幕直尺 + 分贝计 + 磁场计 + 水平仪 + 本地测量记录，而不是简单增加两个读数页面。  
+> **路线**：华为应用市场的 **Android 应用** 区，通过 APK 覆盖仍兼容安卓的华为设备（鸿蒙 4.x / 4.3 及以下、EMUI 等）。**不覆盖纯血鸿蒙 5 及以上（HarmonyOS NEXT）**；后者需要另行开发鸿蒙原生应用，不在本包范围内。
 
-> 华为之后的个人渠道顺序（vivo / 荣耀 / OPPO 等）与个人软著前置见 [`../README.md`](../README.md)。
+> 多商店顺序（vivo / 荣耀等）与个人软著进度见 [`../README.md`](../README.md)。
 
 应用名称：**准尺** · 开发者：**陈名洋**（个人开发者） · 联系邮箱：**myaiwa@outlook.com**  
-包名：`com.zhunchi.ruler` · 版本：`1.2.1`（versionCode `5`） · 公开隐私政策：<https://m-y-chen.github.io/zhunchi/privacy.html>（版本 `2026-12-30.1`）
+包名：`com.zhunchi.ruler` · 版本：**1.3.0**（versionCode **6**） · 公开隐私政策：<https://m-y-chen.github.io/zhunchi/privacy.html>（版本 **2027-01-01.1**）
 
-## 开发者实名同步（v1.2.0 → v1.2.1）
+## 华为驳回与本版回应
 
-华为个人开发者账号对外展示的是**本人实名**，不能使用 `cmy` 这类昵称；官方[开发者信息维护](https://developer.huawei.com/consumer/cn/doc/app/agc-help-devinfo-modification-0000002765479879)只允许在公安机关正式更名后申请同步更名，[开发者问答](https://developer.huawei.com/consumer/cn/forum/topic/0203219420397546168?fid=0109140870620153026)也明确应用详情页的“开发者/供应商”显示真实姓名，应用展示信息须与账号实名一致。
+华为审核意见（问题1，开发者提供）：
 
-v1.2.0 的 App/隐私政策/官网曾使用 `cmy`；v1.2.1 已统一改为 **陈名洋**：
+> 我们关注到应用功能较为简单，核心功能仅为屏幕直尺测量（含校准、单位切换、添加测量点），从用户实际使用需求与体验来看，目前应用可覆盖的使用场景暂时还比较有限。  
+> 修改建议：我们鼓励您围绕核心创作理念，进一步丰富应用的内容或功能，并持续优化用户体验。您可参考《审核指南》第 3.5 项。
 
-- App 内 About 的开发者、同意页/完整政策中的开发者、App 版本号（1.2.1 / versionCode 5）；
-- 官网 `privacy.html` 中英文、首页隐私卡片与签名/FAQ 文案；
-- 华为版图标、文案与第 5 张 About 截图；个人软著申请（操作指南、PDF 与申请信息）；
-- 隐私政策版本递增为 **2026-12-30.1**（生效与更新日期仍为 2026-12-30），因此老用户升级后需要重新确认一次隐私政策。
+对应处理：
 
-**发布签名证书**：仍沿用 v1.2.0 起的同一把正式发布密钥（证书主题 `CN=cmy`、SHA-256 `8DEFCDDA…D7D118`）。这是历史密钥标识，**不能更换**（否则已安装 v1.2.0 的设备无法覆盖升级）；商店展示和 App 内展示的开发者名称是陈名洋，以账号实名、隐私政策和商店资料为准。Android 应用使用自签名 APK 即可，不需要像 HarmonyOS 应用那样在 AGC 重新生成华为签名证书。
+| 驳回点 | v1.3.0 的改动 |
+|---|---|
+| 核心只有屏幕直尺，场景有限 | 保留直尺，新增 **分贝计、磁场计、水平仪** 三种可实际操作的现场测量工具，统一从「现场测量工具箱」首页进入 |
+| 功能较简单、体验有限 | 分贝计有实时声级、峰值、平均、趋势、校准偏移；磁场计有三轴分量、合成 μT、峰值、趋势、强弱提示；水平仪有气泡、倾角、左右/前后和归零校准 |
+| 缺少持续性/闭环 | 新增 **测量记录**：四种工具的读数可一键保存到本机，最多 100 条，可逐条删除或清空 |
+| 页面/素材与定位 | 定位更新为「现场测量工具箱」，重写商店文案、5 张应用截图、官网首页与隐私政策 |
 
-## 交付物
+**不能保证一定通过**：3.5 属于应用价值与独特性的主观审核；但本次不是「凑功能数」，而是让每个工具都有完整交互、反馈、边界提示与本机记录闭环。若还有其他驳回问题（问题2/3），需一并处理后再提审。
+
+## 核心交付物
 
 | 物料 | 位置 | 说明 |
 |---|---|---|
-| 正式签名 APK | [`../../dist/zhunchi-1.2.1.apk`](../../dist/zhunchi-1.2.1.apk) | 1,060,594 B；SHA-256 `C3908109…121E8A`；APK Signature Scheme v2；无 `INTERNET` / 用户权限 |
-| 手机图标（主上传） | [`icon-216.png`](icon-216.png) | 216×216 PNG，7,932 B；**全方形橙底、无圆角、无透明像素**，由商店自行套用圆角遮罩 |
-| 大尺寸图标（备用） | [`icon-1024.png`](icon-1024.png) | 1024×1024 PNG，40,211 B；如果上传页要求或允许更大图标时使用 |
-| 手机截图（主上传） | [`screenshots/`](screenshots/) | 5 张，均为 **450×800 PNG**；第 5 张 About 已显示陈名洋 |
-| 高分辨率截图（备用） | [`screenshots-hires/`](screenshots-hires/) | 同 5 张的 1080×1920 PNG 原图；用于后台要求更大尺寸时替换，不是首选规格 |
-| 隐私合规实拍（补充材料） | [首启同意](../../docs/screenshots/android-consent-gate.png) · [完整政策](../../docs/screenshots/android-privacy-policy.png) | 可用于审核备注或补交隐私证明；不占商店 5 张截图名额 |
-| 上架文案 | [`LISTING.md`](LISTING.md) | 17 字一句话简介、534 字介绍、关键词、更新说明、5 张截图顺序、可复制的单机说明与隐私填写参考 |
-| 提审清单与常见驳回 | [`SUBMISSION_CHECKLIST.md`](SUBMISSION_CHECKLIST.md) | 华为个人账号、AGC 创建 Android 应用、单机 APP 选择、逐项填写与驳回应对 |
-| 生成脚本 | [`../../tools/make_huawei_store_assets.py`](../../tools/make_huawei_store_assets.py) | 从当前图标设计/截图生成华为 Android 版图标与截图；可复跑 |
-| 个人软著申请 | [`../xiaomi/copyright/`](../xiaomi/copyright/README.md) | 已更新为陈名洋、V1.2.1；含[申请操作指南](../xiaomi/copyright/申请操作指南.md)。华为普通工具应用当前非强制，但建议办理，也便于以后投 vivo/荣耀 |
+| 正式签名 APK | [`../../dist/zhunchi-1.3.0.apk`](../../dist/zhunchi-1.3.0.apk) | **1,129,690 B**；SHA-256 `006487BAE969E3C5F63B7A699C8D83F1679F3639BDF88A62F005944A14D8C3F0`；正式发布密钥签名；APK Signature Scheme v2 |
+| 手机图标（主上传） | [`icon-216.png`](icon-216.png) | 216×216 PNG，全方形橙底、无圆角、无透明像素 |
+| 大尺寸图标（备用） | [`icon-1024.png`](icon-1024.png) | 1024×1024 PNG |
+| 手机截图（主上传） | [`screenshots/`](screenshots/) | **5 张 450×800 PNG**：工具箱、直尺、分贝计、磁场计、水平仪；均为 v1.3.0 release 实拍 |
+| 高分辨率截图（备用） | [`screenshots-hires/`](screenshots-hires/) | 同 5 张 1080×1920 原图，来源在 `screenshots-source/` |
+| 上架文案 | [`LISTING.md`](LISTING.md) | 17 字简介、完整介绍、关键词、更新说明、截图顺序、单机说明、隐私/权限填写参考 |
+| 提审清单 | [`SUBMISSION_CHECKLIST.md`](SUBMISSION_CHECKLIST.md) | 驳回后的重新提审步骤、逐项核对与审核备注 |
+| 生成脚本 | [`../../tools/make_huawei_store_assets.py`](../../tools/make_huawei_store_assets.py) | 从 `screenshots-source/` 的 1080×1920 原图生成 450×800 主上传图与 1024 备用图 |
+| 隐私合规实拍（v1.3.0） | [首启同意 2027-01-01.1](../../docs/screenshots/android-consent-gate-130.png) · [完整政策首屏](../../docs/screenshots/android-privacy-policy-130.png) · [About 版本/隐私与开发者](../../docs/screenshots/android-about-130.png) · [About 隐私段与开发者](../../docs/screenshots/android-about-privacy-130.png) | release v1.3.0 实拍（1080×2400），用于审核备注/补交；不占商店 5 张截图名额，商店 5 张以本包 `screenshots/` 为准 |
 
-## 上架华为 Android 应用 ≠ 移植鸿蒙
+## v1.3.0 关键信息
 
-华为应用市场同时存在两条移动应用链路：
+- **签名**：仍沿用 v1.2.0 起的同一把正式发布密钥（证书主题 `CN=cmy, OU=Zhunchi, O=cmy, C=CN`；SHA-256 `8DEFCDDA…D7D118`）。这是历史密钥标识，**不能更换**；应用和商店展示的开发者仍是陈名洋。
+- **权限**：`RECORD_AUDIO`（麦克风）仅用于分贝计，且只在用户点击「开始测量」时按系统流程申请；拒绝后直尺、磁场计、水平仪和记录仍可用。磁场计、水平仪读取磁力计/加速度计，无需权限。**无 `INTERNET`、无存储/相机/位置/通讯录权限**。
+- **隐私政策**：版本 **2027-01-01.1**（生效与更新日期 2027-01-01），App 内与官网已同步，新增麦克风、磁力计、加速度计与本地测量记录说明；老用户升级后需重新确认。
+- **单机**：仍为纯离线单机 App；麦克风仅采集本机声学输入并实时计算，不上传；断网/飞行模式下核心测量可用。华为备案信息仍按「单机 APP」处理（以后台选项为准）。
+- **软著**：仍未取得（个人软著实名认证审核中）；华为普通工具类目前非必须，若审核要求再按现有素材申请/补交。素材按 V1.2.1 准备，若正式提交软著前需按 V1.3.0 重新生成，告知我即可。
 
-- **Android 应用**：上传 APK/AAB，面向仍兼容安卓的华为/鸿蒙 4.x 及以下设备；
-- **HarmonyOS 应用**：上传 APP/HAP，面向纯血鸿蒙 5 及以上（HarmonyOS NEXT）。
+## 重新提审步骤
 
-我们选的是第一条：在 AppGallery Connect 创建 **Android 应用**，上传 Android APK。因此**不需要移植鸿蒙、不需要改 Kotlin 代码，包名和签名也保持不变**；需要重做的是华为商店侧的图标、简介、截图和提审资料（v1.2.1 中已完成）。 
+1. 登录 AppGallery Connect，确认开发者/供应商仍为 **陈名洋**，应用仍为 **Android 应用**。
+2. 在应用版本管理中选择「升级/新建版本」，上传 **`dist/zhunchi-1.3.0.apk`**；等待解析后核对包名 `com.zhunchi.ruler`、versionCode **6**、versionName **1.3.0**、签名与权限。
+3. 按 [`LISTING.md`](LISTING.md) 更新：
+   - 一句话简介：`可校准直尺、分贝计、磁场计与水平仪`（17 字）；
+   - 完整介绍、关键词、版本更新说明；
+   - 应用截图：按顺序上传 `screenshots/` 的 `01-toolbox.png`、`02-ruler.png`、`03-decibel.png`、`04-magnetic.png`、`05-level.png`；
+   - 隐私政策 URL：`https://m-y-chen.github.io/zhunchi/privacy.html`。
+4. 权限/隐私表单：**是否申请权限选“是”**，说明仅 `RECORD_AUDIO`、仅在分贝计主动开始测量时申请、音频不保存不上传；不收集个人信息、无广告、无账号、无需测试账号。无 `INTERNET`。
+5. 备案信息：仍按「您的APP为单机APP」处理；如有字段询问联网，选择不联网/单机；不编造备案号。
+6. 提交审核时，建议在审核备注中写明本次针对 3.5 的改动（可直接使用下方文案），并附上 5 张新功能截图。
+7. 留意 AGC 消息与邮箱；若再被驳回，按具体意见处理并递增 versionCode 后再提，不要重复提交同一版本。
 
-**要特别避免**：不要把这个 APK 传到“HarmonyOS 应用”入口，也不要期待它在纯血鸿蒙 5 及以上设备上出现或安装。华为[应用审核指南](https://developer.huawei.com/consumer/cn/doc/doccenter-submission/50104)明确列出 APK 属于 Android 应用；[发布应用（APK）](https://developer.huawei.com/consumer/cn/doc/app/agc-help-releaseapkrpk-0000001106463276)面向 HarmonyOS 3.1/4.0 及以下链路；纯血鸿蒙需要单独的鸿蒙工程。
+### 可复制的审核备注
 
-## 华为版与小米版物料的关键差异
+> 本次版本针对此前《审核指南》3.5 的“功能较简单、使用场景有限”意见进行了实质扩展：在保留可校准屏幕直尺的基础上，新增分贝计、磁场计、水平仪和本地测量记录，形成「现场测量工具箱」。分贝计提供实时声级、峰值、平均、趋势与校准偏移；磁场计读取磁力计三轴与合成磁感应强度，提供趋势和强弱提示；水平仪提供气泡、倾角与归零校准；四种工具的读数都可保存到本机记录并管理。应用仍保持纯离线、无账号、无网络权限；仅分贝计在用户主动点击开始测量时按需申请麦克风权限，音频只实时计算，不录音、不上传；拒绝后其他工具仍可使用。隐私政策已同步更新为 2027-01-01.1，并重新取得用户同意。请审核。
 
-华为 Android 应用与小米的素材规范不同，不能直接把小米版整套上传：
+## 参考
 
-- **图标**：华为 Android 要求 **216×216 PNG**（≤2 MB），且要求方形、不要在图片里自己裁圆角。`store/xiaomi/icon-512.png` 带圆角，不适合直接用于华为 Android；请用本目录的全方形 [icon-216.png](icon-216.png)（或后台上传页要求更大时用 [icon-1024.png](icon-1024.png)）。
-- **截图**：官方 Android 文件要求是 **450×800 竖图 3–5 张**（每张 ≤2 MB）；小米版是 1080×1920。本目录已生成 450×800 主上传版，1080×1920 原图放在 `screenshots-hires/` 备用，内容与当前 release 一致、没有裁切。
-- **一句话简介**：压到 **17 字**：`可实物校准、自动读数的离线屏幕直尺`（小米版为 24 字，超出）。
-- **图标/截图实际规格以后台上传页为准**：华为不同入口/更新时间的字段曾出现 216/1024 图标、450×800/1080×1920 截图的差异；本包两套都备有，主上传按当前 Android 文件要求（216 图标、450×800 截图）。若页面只接受更大的尺寸，直接换 `icon-1024.png` / `screenshots-hires/`，无需改图内容。
-
-## 提审关键口径
-
-- **个人主体即可**：不需要公司或营业执照；账号已用本人身份完成华为开发者个人实名，开发者名称为 **陈名洋**。App 内 About、隐私政策、官网、软著与商店文案均已同步为实名。
-- **单机 APP**：华为[应用审核Checklist](https://developer.huawei.com/consumer/cn/doc/doccenter-submission/50170)将“单机应用”列为无需 APP 备案的类型。准尺 Manifest 未声明 `INTERNET` 或任何用户权限，无账号、无联网 SDK；提审时在备案信息处选择/勾选“您的APP为单机APP”（按后台上传页实际选项）。若后台仍要求备案材料，先联系华为客服说明纯单机。
-- **软著**：按华为客服在官方开发者问答中的公开答复，普通应用当前软著为**非必须**，工具类通常不会因此被卡；仍建议后续补办。若审核要求，使用现有软著素材包申请（开发者名称应为陈名洋）。
-- **隐私合规**：首启隐私同意、App 内完整隐私政策、公开隐私政策 URL 都已具备；隐私政策中的“个人开发者 陈名洋”、邮箱和 App 内 About 保持一致。
-- **单机说明**：App 内 About/隐私页显示公开隐私政策 URL 为纯文本，不发起网络请求；Manifest 无 `INTERNET`，断网时全部核心功能可用。完整可复制的审核备注见 [`LISTING.md`](LISTING.md#6-单机应用说明可复制到审核备注)。
-
-## 下一步顺序（已提交，保留作复审 / 更新参考）
-
-1. 确认华为账号已登录且显示开发者名称 **陈名洋**；
-2. 进入 AppGallery Connect，创建 **Android 应用**，上传 `dist/zhunchi-1.2.1.apk`；
-3. 按 [`LISTING.md`](LISTING.md) 填名称、17 字简介、534 字介绍、分类、开发者信息；上传 `icon-216.png` 与 `screenshots/` 的 5 张图；
-4. 填隐私政策 URL，权限/数据/广告/测试账号按实际填写；备案信息选择“单机 APP”；
-5. 按 [`SUBMISSION_CHECKLIST.md`](SUBMISSION_CHECKLIST.md) 检查后提交审核。
-
-开发者反馈已于 **2026-12-30** 提交审核；当前**审核中**，尚无审核结论或软著证书，不要对同一版本重复提交。审核通过后，请在真实且兼容安卓的华为设备上复核安装、首启同意、校准、A/B 标线与隐私页；同时保留官网直装作为不依赖商店的分发入口。若被驳回，按审核意见修改并递增 versionCode 后重新提交。
-
-## 参考（2026-12-30 查询）
-
-- [华为应用文件要求（Android 应用：图标 216×216、截图 3–5 张 450×800/800×450）](https://developer.huawei.com/consumer/cn/doc/AppGallery-connect-References/agcapi-file-requirement-0000001158365071)
+- [华为应用审核指南（含 3.5）](https://developer.huawei.com/consumer/cn/doc/doccenter-submission/50104#section13514749112717)
+- [华为应用文件要求](https://developer.huawei.com/consumer/cn/doc/AppGallery-connect-References/agcapi-file-requirement-0000001158365071)
 - [华为应用审核 Checklist（单机应用无需 APP 备案）](https://developer.huawei.com/consumer/cn/doc/doccenter-submission/50170)
-- [华为应用审核指南（APK 属于 Android 应用）](https://developer.huawei.com/consumer/cn/doc/doccenter-submission/50104)
-- [华为开发者信息维护（个人开发者名称对应本人实名）](https://developer.huawei.com/consumer/cn/doc/app/agc-help-devinfo-modification-0000002765479879)
-- [华为开发者问答：个人开发者显示名称不能用昵称、需与账号实名一致](https://developer.huawei.com/consumer/cn/forum/topic/0203219420397546168?fid=0109140870620153026)
-- [华为开发者问答：个人普通应用上架、17 字简介与 8000 字介绍等整理](https://developer.huawei.com/consumer/cn/forum/topic/0203230677466090518?fid=0101271690375130218)
-- [华为开发者问答：单机应用无需备案、普通应用软著非必须（客服答复，2025-11-21）](https://developer.huawei.com/consumer/cn/forum/topic/0214199080938383376?fid=0109140870620153026)
-- [华为上架检测 FAQ：应用图标不要自行裁圆角、不要透明内边距](https://developer.huawei.com/consumer/cn/forum/topic/0203209383550841435?fid=0102104600515103427)
+- [华为开发者问答：普通应用软著非必须、单机应用无需备案（客服答复，2025-11-21）](https://developer.huawei.com/consumer/cn/forum/topic/0214199080938383376?fid=0109140870620153026)
+- [华为 FAQ：软件著作权证书为非必选资质](https://developer.huawei.com/consumer/cn/doc/harmonyOS-faqs/appgallery-kit-faq-0023)
 
-> 说明：华为字段、素材规格和审核政策可能调整；上述链接是准备时的公开依据，正式提交以 AppGallery Connect 当时的页面、字段提示和审核意见为准。
+> 说明：审核结果由华为决定；本包与测试只证明本地功能和合规准备，不代表已上架或保证通过。素材规格、后台字段和审核口径以提交时为准。

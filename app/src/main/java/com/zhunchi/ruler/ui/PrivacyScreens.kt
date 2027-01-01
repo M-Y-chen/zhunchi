@@ -92,7 +92,7 @@ fun PrivacyConsentScreen(
                             ),
                         )
                         Text(
-                            text = "屏幕直尺",
+                            text = "现场测量工具箱",
                             color = Zh.InkSoft,
                             style = TextStyle(
                                 fontFamily = Zh.Sans,
@@ -129,7 +129,7 @@ fun PrivacyConsentScreen(
                 )
                 Spacer(Modifier.height(10.dp))
                 Text(
-                    text = "准尺不需要账号，也不联网。开始前，请先阅读并同意下面的隐私说明。",
+                    text = "准尺不需要账号，也不联网。开始前，请先阅读并同意下面的隐私说明；分贝计只在你主动开始测量时使用麦克风。",
                     color = Zh.InkSoft,
                     style = TextStyle(
                         fontFamily = Zh.Sans,
@@ -174,7 +174,7 @@ fun PrivacyConsentScreen(
                         }
                         Spacer(Modifier.height(7.dp))
                         Text(
-                            text = "校准值、单位偏好与隐私同意版本。不收集、不上传任何个人信息。",
+                            text = "校准值、单位偏好、隐私同意版本与最多 100 条测量记录。分贝计音频只实时处理，不录音、不上传。",
                             color = Zh.InkSoft,
                             style = TextStyle(
                                 fontFamily = Zh.Sans,
@@ -372,7 +372,7 @@ fun PrivacyPolicyScreen(
                 )
                 Spacer(Modifier.height(6.dp))
                 Text(
-                    text = "本政策适用于 Android 应用「${PrivacyPolicy.APP_NAME}」，由个人开发者 ${PrivacyPolicy.DEVELOPER_NAME} 提供。我们尽量用直白的语言说明：应用不收集你的个人信息，所有设置只留在你的设备上。",
+                    text = "本政策适用于 Android 应用「${PrivacyPolicy.APP_NAME}」，由个人开发者 ${PrivacyPolicy.DEVELOPER_NAME} 提供。我们尽量用直白的语言说明：应用不收集你的个人信息，所有设置与主动保存的测量记录只留在你的设备上。",
                     color = Zh.InkSoft,
                     style = bodyStyle(),
                 )

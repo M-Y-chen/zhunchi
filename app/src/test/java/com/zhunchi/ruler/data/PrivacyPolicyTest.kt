@@ -32,6 +32,11 @@ class PrivacyPolicyTest {
             "不上传",
             "SharedPreferences",
             "INTERNET",
+            "RECORD_AUDIO",
+            "麦克风",
+            "磁力计",
+            "加速度计",
+            "测量记录",
             "第三方 SDK",
             "清除校准数据",
             "未成年人",
@@ -47,9 +52,10 @@ class PrivacyPolicyTest {
     @Test
     fun consentVersionAndSummaryAreReadyForTheGate() {
         assertTrue(PrivacyPolicy.VERSION.matches(Regex("\\d{4}-\\d{2}-\\d{2}(\\.\\d+)?")))
-        assertTrue(PrivacyPolicy.EFFECTIVE_DATE.contains("2026"))
-        assertTrue(PrivacyPolicy.UPDATED_DATE.contains("2026"))
-        assertTrue(PrivacyPolicy.summary.size >= 4)
+        assertTrue(PrivacyPolicy.EFFECTIVE_DATE.contains("2027"))
+        assertTrue(PrivacyPolicy.UPDATED_DATE.contains("2027"))
+        assertTrue(PrivacyPolicy.summary.size >= 5)
         assertTrue(PrivacyPolicy.summary.all { it.isNotBlank() })
+        assertTrue(PrivacyPolicy.summary.any { it.contains("麦克风") })
     }
 }

@@ -1,4 +1,4 @@
-"""Build the Huawei AppGallery Android-track store assets for 准尺 v1.2.0.
+"""Build the Huawei AppGallery Android-track store assets for 准尺 v1.3.0.
 
 Run with the bundled Python (Pillow required):
     python tools/make_huawei_store_assets.py
@@ -11,7 +11,8 @@ Huawei's Android-app requirements (not the HarmonyOS-app track):
       2 MB each. The 1080x1920 originals are kept as a high-resolution fallback.
 
 The icon is a full-bleed version of the launcher artwork (the store applies its
-own mask). Screenshots are downscaled from the release captures, without crops.
+own mask). Screenshots are downscaled from the five 1080x1920 release captures in
+screenshots-source/, without crops: toolbox, ruler, decibel, magnetic, level.
 """
 from __future__ import annotations
 
@@ -24,7 +25,7 @@ ROOT = Path(r"F:\ruler_app")
 OUT = ROOT / "store" / "huawei"
 SHOTS_OUT = OUT / "screenshots"
 HIRES_OUT = OUT / "screenshots-hires"
-SRC_SHOTS = ROOT / "store" / "xiaomi" / "screenshots"
+SRC_SHOTS = OUT / "screenshots-source"
 
 S = 4096
 SCALE = S / 108.0

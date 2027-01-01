@@ -2,9 +2,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <!--
-        准尺 is intentionally permission-free: no INTERNET, no ads, no analytics.
-        Calibration and preferences are stored only in the app's private storage.
+        No INTERNET, ads or analytics. The microphone is requested at runtime and
+        only while the user is actively measuring sound; it is never recorded to a
+        file. Ruler calibration and measurement records stay in private storage.
     -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
 
     <application
         android:allowBackup="false"

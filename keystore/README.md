@@ -16,9 +16,9 @@
 - 证书 SHA-256：`8DEFCDDACF465BF36462157AA3C4179BA4B24006106E17285100F1562DD7D118`
 - 证书 SHA-1：`C21A5EC4B19BF4B73662FAE3F9F26D0AF512FFC6`
 - 证书 MD5：`614C99F7C89F8CD15001C36DF6553CA4`
-- 首次用于：准尺 v1.2.0（versionCode 4，2026-12-30）；当前用于 v1.2.1（versionCode 5，2026-12-30）
+- 首次用于：准尺 v1.2.0（versionCode 4，2026-12-30）；v1.2.1（versionCode 5）与 **v1.3.0（versionCode 6，2027-01-01）**沿用同一密钥
 
-> 以上指纹可用 `apksigner verify --print-certs dist/zhunchi-1.2.1.apk` 复核。
+> 以上指纹可用 `apksigner verify --print-certs dist/zhunchi-1.3.0.apk` 复核。
 
 ## 必须做的备份
 
@@ -30,12 +30,12 @@
 ## 构建方式
 
 - 构建机需存在 `keystore.properties` 与密钥文件，且密码与你备份的一致。`assembleRelease` 会读取它们并使用正式签名；**缺少配置时 release 不再回退到 debug 签名**（会产出未签名包，避免误传）。
-- 本次 APK 的构建与验证：
+- v1.3.0（2027-01-01）的构建与验证：
   ```powershell
   .\gradlew.bat testDebugUnitTest lintDebug assembleRelease
   apksigner verify --print-certs app\build\outputs\apk\release\app-release.apk
   ```
-- v1.1.1 及更早的 APK 是调试证书签名，与 v1.2.x 不兼容升级；旧安装需先卸载。v1.2.0 与 v1.2.1 使用同一正式密钥，可覆盖升级。
+- v1.1.1 及更早的 APK 是调试证书签名，与 v1.2.x/v1.3.0 不兼容升级；旧安装需先卸载。v1.2.0、v1.2.1 与 v1.3.0 使用同一正式密钥，可覆盖升级。
 
 ## 重新生成（仅当灾难恢复且确认要换新密钥时）
 

@@ -33,9 +33,9 @@ const text = privacy
 
 const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
-const VERSION = "2026-12-30.1";
-const EFFECTIVE_ZH = "2026年12月30日";
-const EFFECTIVE_EN = "December 30, 2026";
+const VERSION = "2027-01-01.1";
+const EFFECTIVE_ZH = "2027年1月1日";
+const EFFECTIVE_EN = "January 1, 2027";
 const DEVELOPER = "陈名洋";
 const DEVELOPER_EN = "Chen Mingyang";
 const EMAIL = "myaiwa@outlook.com";
@@ -72,10 +72,17 @@ const EN_TITLES = [
 ];
 
 const ZH_DISCLOSURES = [
-  "纯离线的屏幕直尺工具",
+  "纯离线的现场测量工具箱",
   "不收集、不保存、不上传、不共享任何个人信息",
   "也不要求你注册或登录账号",
-  "设备标识符、位置、通讯录、短信、照片、文件、麦克风或相机",
+  "设备标识符、位置、通讯录、短信、照片、文件或相机",
+  "麦克风权限",
+  "RECORD_AUDIO",
+  "不录音",
+  "磁力计",
+  "加速度计",
+  "测量记录",
+  "最多 100 条",
   "SharedPreferences",
   "zhunchi_prefs",
   "px/mm",
@@ -110,7 +117,7 @@ const ZH_DISCLOSURES = [
   "常规访问日志",
   "IP 地址、请求时间",
   "通常不超过 15 个工作日",
-  "2026-12-30",
+  "2027-01-01",
   EFFECTIVE_ZH,
   DEVELOPER,
   EMAIL,
@@ -119,10 +126,17 @@ const ZH_DISCLOSURES = [
 ];
 
 const EN_DISCLOSURES = [
-  "fully offline screen ruler",
+  "fully offline field-measurement toolbox",
   "do not collect, save, upload, or share any personal information",
   "do not ask you to register or sign in",
-  "device identifiers, location, contacts, SMS, photos, files, microphone, or camera data",
+  "device identifiers, location, contacts, SMS, photos, files, or camera data",
+  "microphone permission",
+  "RECORD_AUDIO",
+  "never recorded",
+  "magnetometer",
+  "accelerometer",
+  "measurement records",
+  "maximum of 100 records",
   "no behavioural analytics, personalised recommendations, or automated decision-making",
   "SharedPreferences",
   "zhunchi_prefs",
@@ -158,7 +172,7 @@ const EN_DISCLOSURES = [
   "standard access logs",
   "IP address and request time",
   "within 15 business days",
-  "2026-12-30",
+  "2027-01-01",
   EFFECTIVE_EN,
   DEVELOPER_EN,
   EMAIL,
@@ -198,7 +212,7 @@ test("the page identifies the app, developer, version, dates, email and public U
   for (const label of ["版本", "生效日期", "更新日期", "Version", "Effective date", "Last updated"]) {
     assert.ok(text.includes(label), `missing date label: ${label}`);
   }
-  assert.ok(privacy.includes('<time datetime="2026-12-30">'), "dates should use machine-readable <time> elements");
+  assert.ok(privacy.includes('<time datetime="2027-01-01">'), "dates should use machine-readable <time> elements");
 
   // Full email as selectable link text plus a mailto: link.
   assert.ok(
@@ -390,7 +404,7 @@ test("index.html exposes the full policy while keeping the #privacy anchor and i
     indexHtml.includes('<a href="privacy.html" data-i18n="footer.linkPolicy">隐私政策</a>'),
     "footer needs a visible link to the full privacy policy",
   );
-  assert.ok(indexHtml.includes('href="download/zhunchi-1.2.1.apk"'), "download link must stay untouched");
+  assert.ok(indexHtml.includes('href="download/zhunchi-1.3.0.apk"'), "download link must stay untouched");
 
   const newKeys = ["privacy.policyTitle", "privacy.policyMeta", "privacy.policyLink", "footer.linkPolicy"];
   for (const lang of ["zh", "en"]) {
@@ -438,7 +452,7 @@ test("the public policy stays in sync with the native PrivacyPolicy.kt source of
   // Every native summary bullet should still be visible in the Chinese page.
   const summaryBlock = native.match(/val summary: List<String> = listOf\(([\s\S]*?)\n    \)/)?.[1] || "";
   const summaryLines = [...summaryBlock.matchAll(/"([^"]+)"/g)].map((m) => m[1]);
-  assert.equal(summaryLines.length, 4);
+  assert.equal(summaryLines.length, 5);
   for (const line of summaryLines) {
     assert.ok(text.includes(line), `native summary bullet missing from the page: ${line}`);
   }

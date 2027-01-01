@@ -75,11 +75,13 @@ fun RulerScreen(
     setupDismissed: Boolean = false,
     markerA: Float = 0f,
     markerB: Float? = null,
+    onBack: () -> Unit = {},
     onDismissSetup: () -> Unit = {},
     onMarkerAChange: (Float) -> Unit = {},
     onMarkerBChange: (Float?) -> Unit = {},
     onSelectUnit: (RulerUnit) -> Unit,
     onCalibrate: () -> Unit,
+    onSaveReading: (String, String) -> Unit = { _, _ -> },
     onAbout: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -121,6 +123,19 @@ fun RulerScreen(
         }
     }
 
+    fun saveCurrentReading() {
+        val distance = MarkerMath.distanceMm(markerA, markerB) ?: return
+        val value = MarkerMath.formatDistance(distance, unit)
+        val millimeters = MarkerMath.secondaryMillimeters(distance, unit)
+        val detail = buildString {
+            append("A→B")
+            if (millimeters != null) append(" · ≈ $millimeters")
+            append(if (calibrated) " · 已校准" else " · 系统估算")
+        }
+        tick()
+        onSaveReading(value, detail)
+    }
+
     PaperBackdrop(modifier = modifier.fillMaxSize()) {
         Column(
             modifier = Modifier
@@ -133,6 +148,7 @@ fun RulerScreen(
                 calibrated = calibrated,
                 flipped = flipped,
                 isLandscape = isLandscape,
+                onBack = onBack,
                 onFlip = {
                     tick()
                     flipped = !flipped
@@ -229,6 +245,7 @@ fun RulerScreen(
                 },
                 onCalibrate = onCalibrate,
                 onToggleEndMarker = ::toggleEndMarker,
+                onSaveReading = ::saveCurrentReading,
             )
         }
     }
@@ -239,6 +256,7 @@ private fun RulerTopBar(
     calibrated: Boolean,
     flipped: Boolean,
     isLandscape: Boolean,
+    onBack: () -> Unit,
     onFlip: () -> Unit,
     onCalibrate: () -> Unit,
     onAbout: () -> Unit,
@@ -250,8 +268,14 @@ private fun RulerTopBar(
             .padding(start = 16.dp, end = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        BrandMark(Modifier.size(34.dp))
-        Spacer(Modifier.width(10.dp))
+        IconAction(
+            glyph = Glyph.Back,
+            contentDescription = "返回测量工具箱",
+            onClick = onBack,
+            tint = Zh.Ink,
+            glyphSize = 21.dp,
+        )
+        Spacer(Modifier.width(4.dp))
         Column(Modifier.weight(1f)) {
             Text(
                 text = "准尺",
@@ -266,7 +290,7 @@ private fun RulerTopBar(
                 maxLines = 1,
             )
             Text(
-                text = "屏幕直尺",
+                text = "现场测量 · 直尺",
                 color = Zh.InkSoft,
                 style = TextStyle(
                     fontFamily = Zh.Sans,
@@ -534,6 +558,7 @@ private fun RulerDock(
     onSelectUnit: (RulerUnit) -> Unit,
     onCalibrate: () -> Unit,
     onToggleEndMarker: () -> Unit,
+    onSaveReading: () -> Unit,
 ) {
     val screenWidthDp = LocalConfiguration.current.screenWidthDp
     Surface(
@@ -570,6 +595,15 @@ private fun RulerDock(
                         onClick = onToggleEndMarker,
                     )
                     Spacer(Modifier.width(8.dp))
+                    IconAction(
+                        glyph = Glyph.Save,
+                        contentDescription = "保存当前读数",
+                        onClick = onSaveReading,
+                        enabled = markerB != null,
+                        tint = Zh.Ink,
+                        glyphSize = 20.dp,
+                    )
+                    Spacer(Modifier.width(2.dp))
                     CalibrationAction(calibrated = calibrated, onCalibrate = onCalibrate)
                 }
             } else {
@@ -586,6 +620,15 @@ private fun RulerDock(
                     MarkerToggleButton(
                         hasEnd = markerB != null,
                         onClick = onToggleEndMarker,
+                    )
+                    Spacer(Modifier.width(2.dp))
+                    IconAction(
+                        glyph = Glyph.Save,
+                        contentDescription = "保存当前读数",
+                        onClick = onSaveReading,
+                        enabled = markerB != null,
+                        tint = Zh.Ink,
+                        glyphSize = 20.dp,
                     )
                 }
                 Spacer(Modifier.height(9.dp))

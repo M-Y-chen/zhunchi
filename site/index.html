@@ -9,23 +9,23 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="robots" content="index, follow">
 
-  <title>准尺 — 可校准、可测距的离线 Android 屏幕直尺</title>
-  <meta name="description" content="准尺是一把离线、可校准的 Android 屏幕直尺：用银行卡或真实直尺校准，按物理像素绘制；拖动 A 起点、添加 B 终点即可自动读出距离，支持厘米、毫米、英寸、英尺、密尔。">
+  <title>准尺 — 直尺、分贝计、磁场计与水平仪组成的离线现场测量工具箱</title>
+  <meta name="description" content="准尺是一套离线现场测量工具箱：可用银行卡或真实直尺校准的屏幕直尺、分贝计、磁场计、水平仪，以及最多 100 条本地测量记录。分贝计按需申请麦克风权限，音频不录音、不上传；无网络权限、无账号。">
   <link rel="canonical" href="https://m-y-chen.github.io/zhunchi/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="准尺 Zhunchi">
-  <meta property="og:title" content="准尺 — 可校准、可测距的离线 Android 屏幕直尺">
-  <meta property="og:description" content="准尺是一把离线、可校准的 Android 屏幕直尺：用银行卡或真实直尺校准，按物理像素绘制；拖动 A 起点、添加 B 终点即可自动读出距离，支持厘米、毫米、英寸、英尺、密尔。">
+  <meta property="og:title" content="准尺 — 直尺、分贝计、磁场计与水平仪组成的离线现场测量工具箱">
+  <meta property="og:description" content="准尺是一套离线现场测量工具箱：可用银行卡或真实直尺校准的屏幕直尺、分贝计、磁场计、水平仪，以及最多 100 条本地测量记录。分贝计按需申请麦克风权限，音频不录音、不上传；无网络权限、无账号。">
   <meta property="og:url" content="https://m-y-chen.github.io/zhunchi/">
   <meta property="og:image" content="https://m-y-chen.github.io/zhunchi/assets/img/og-cover.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="准尺产品主页：每一格，都算数。">
+  <meta property="og:image:alt" content="准尺产品主页：现场测量工具箱。">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="准尺 — 可校准、可测距的离线 Android 屏幕直尺">
-  <meta name="twitter:description" content="用银行卡或真实直尺校准，A/B 双标线自动读数。离线、本地存储。">
+  <meta name="twitter:title" content="准尺 — 直尺、分贝计、磁场计与水平仪组成的离线现场测量工具箱">
+  <meta name="twitter:description" content="可校准直尺、分贝计、磁场计、水平仪与本地测量记录。离线、无账号、无网络权限。">
   <meta name="twitter:image" content="https://m-y-chen.github.io/zhunchi/assets/img/og-cover.jpg">
 
   <link rel="icon" href="assets/img/mark.svg" type="image/svg+xml">
@@ -65,6 +65,10 @@
     <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
     <symbol id="i-grip" viewBox="0 0 24 24"><path d="M8 8h8M8 12h8M8 16h8"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M5.5 18v-5M9.8 18V8.5M14.2 18V5.5M18.5 18v-7"/></symbol>
+    <symbol id="i-magnet" viewBox="0 0 24 24"><path d="M6 4v8a6 6 0 0 0 12 0V4M6 8h3M15 8h3"/></symbol>
+    <symbol id="i-level" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><circle cx="12" cy="12" r="2.3"/><path d="M12 3.2V5M12 19v1.8M3.2 12H5M19 12h1.8"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><circle cx="5" cy="7" r="1.2"/><circle cx="5" cy="12" r="1.2"/><circle cx="5" cy="17" r="1.2"/><path d="M9 7h10.5M9 12h10.5M9 17h10.5"/></symbol>
     <symbol id="i-external" viewBox="0 0 24 24"><path d="M9 5H5v14h14v-4M13 4h7v7M20 4l-9 9"/></symbol>
   </svg>
 
@@ -126,14 +130,14 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero__grid">
         <div class="hero__copy">
-          <p class="eyebrow"><span class="eyebrow__dot"></span><span data-i18n="hero.eyebrow">ANDROID 屏幕直尺 · 实物校准 · A/B 测距</span></p>
+          <p class="eyebrow"><span class="eyebrow__dot"></span><span data-i18n="hero.eyebrow">ANDROID 现场测量工具箱 · 直尺 · 分贝 · 磁场 · 水平仪</span></p>
           <h1 class="hero__title" id="hero-title">
             <span data-i18n="hero.title1">每一格，</span><br>
             <span data-i18n="hero.title2">都</span><span class="hero__accent" data-i18n="hero.titleAccent">算数</span><span data-i18n="hero.titlePunct">。</span>
           </h1>
-          <p class="hero__lead" data-i18n="hero.lead">准尺是一把真正可校准的屏幕直尺。用银行卡或真实直尺，约 20 秒得到这台设备专属的 px/mm；拖动 A 起点、添加 B 终点，两点距离自动读出。离线、不追踪，打开就能测。</p>
+          <p class="hero__lead" data-i18n="hero.lead">准尺是一套真正可校准的现场测量工具箱：屏幕直尺、分贝计、磁场计、水平仪，加上本地测量记录。用银行卡或真实直尺把屏幕变成尺，或按需测量环境声级、磁场强弱与水平倾角；离线运行，不设账号，读数只留在本机。</p>
           <div class="hero__actions">
-                  <a class="btn btn--accent btn--lg" href="download/zhunchi-1.2.1.apk" download>
+                  <a class="btn btn--accent btn--lg" href="download/zhunchi-1.3.0.apk" download>
               <svg class="icon"><use href="#i-download"/></svg><span data-i18n="hero.ctaDownload">下载 Android APK</span>
             </a>
             <a class="btn btn--ghost btn--lg" href="#demo">
@@ -145,10 +149,10 @@
           </a>
           <ul class="hero__meta">
             <li><svg class="icon"><use href="#i-phone"/></svg><span data-i18n="hero.metaAndroid">Android 8.0+</span></li>
-            <li><span data-i18n="hero.metaSize">约 1.06 MB</span></li>
+            <li><span data-i18n="hero.metaSize">约 1.08 MB</span></li>
             <li><svg class="icon"><use href="#i-shield"/></svg><span data-i18n="hero.metaPrivacy">离线 · 无网络权限</span></li>
           </ul>
-                <p class="hero__version" data-i18n="hero.versionNote">当前版本 v1.2.1 · 校验值见下载区</p>
+                <p class="hero__version" data-i18n="hero.versionNote">当前版本 v1.3.0 · 校验值见下载区</p>
         </div>
 
         <div class="hero__visual">
@@ -190,8 +194,8 @@
       <div class="container">
         <header class="section-head">
           <p class="eyebrow"><span class="eyebrow__dot"></span><span data-i18n="features.eyebrow">01 — 功能一览</span></p>
-          <h2 id="features-title" data-i18n="features.title">一把尺，先把「准」做好。</h2>
-          <p class="section-lead" data-i18n="features.lead">没有账号，没有推荐流。准尺把所有注意力，都留给刻度本身。</p>
+          <h2 id="features-title" data-i18n="features.title">一把尺，也是一套现场测量工具箱。</h2>
+          <p class="section-lead" data-i18n="features.lead">没有账号，没有推荐流。直尺是起点，分贝、磁场、水平与本地记录让手机应对更多现场测量。</p>
         </header>
 
         <div class="feature-grid">
@@ -252,7 +256,27 @@
           <article class="feature">
             <span class="feature__icon"><svg class="icon"><use href="#i-shield"/></svg></span>
             <h3 data-i18n="feat.privacy.title">离线、本地存储、不追踪</h3>
-            <p data-i18n="feat.privacy.body">不申请用户权限，不声明网络权限；没有统计、崩溃上报或推送 SDK，也没有账号系统。校准与偏好只留在本机。</p>
+            <p data-i18n="feat.privacy.body">不声明网络权限；分贝计只在你开始测量时申请麦克风权限，音频不录音、不上传；磁场计与水平仪无需额外权限。没有统计、崩溃上报或推送 SDK，也没有账号系统。</p>
+          </article>
+          <article class="feature">
+            <span class="feature__icon"><svg class="icon"><use href="#i-sound"/></svg></span>
+            <h3 data-i18n="feat.sound.title">分贝计：把环境噪声读成数字</h3>
+            <p data-i18n="feat.sound.body">点「开始测量」后按需授权麦克风，实时显示参考声级、峰值、平均与趋势；可用 ± 调整校准偏移，并保存读数。音频只在本机实时计算，不录音、不上传；未计权，不是计量级声级计。</p>
+          </article>
+          <article class="feature">
+            <span class="feature__icon"><svg class="icon"><use href="#i-magnet"/></svg></span>
+            <h3 data-i18n="feat.magnetic.title">磁场计：看见身边的磁感应强度</h3>
+            <p data-i18n="feat.magnetic.body">读取设备磁力计的三轴分量与合成磁感应强度（μT），带峰值保持、趋势与强弱提示；没有磁力计时明确提示不支持。适合比较相对强弱，不是专业高斯计。</p>
+          </article>
+          <article class="feature">
+            <span class="feature__icon"><svg class="icon"><use href="#i-level"/></svg></span>
+            <h3 data-i18n="feat.level.title">水平仪：气泡与倾角，一眼判断</h3>
+            <p data-i18n="feat.level.body">把手机平放在被测表面，气泡与倾角读数帮你调平；可在已知水平面上「归零校准」，并保存本次读数。使用加速度计，不需要额外权限。</p>
+          </article>
+          <article class="feature">
+            <span class="feature__icon"><svg class="icon"><use href="#i-history"/></svg></span>
+            <h3 data-i18n="feat.records.title">测量记录：把读数留在本机</h3>
+            <p data-i18n="feat.records.body">直尺、分贝、磁场与水平仪的读数都可以一键保存；记录带类型、数值、补充信息和时间，最多 100 条，可逐条删除或清空。只保存在本机，不上传、不参与系统备份。</p>
           </article>
         </div>
       </div>
@@ -418,6 +442,7 @@
             <button type="button" class="filter" data-filter="ruler" aria-pressed="false" data-i18n="gallery.filterRuler">直尺</button>
             <button type="button" class="filter" data-filter="calibration" aria-pressed="false" data-i18n="gallery.filterCalibration">校准</button>
             <button type="button" class="filter" data-filter="units" aria-pressed="false" data-i18n="gallery.filterUnits">单位</button>
+            <button type="button" class="filter" data-filter="toolbox" aria-pressed="false" data-i18n="gallery.filterToolbox">工具箱</button>
             <button type="button" class="filter" data-filter="app" aria-pressed="false" data-i18n="gallery.filterApp">关于与隐私</button>
           </div>
         </header>
@@ -479,6 +504,41 @@
               <span class="shot__caption" data-i18n="gallery.cap8">关于 · 隐私与开发者</span>
             </button>
           </article>
+          <article class="shot" data-category="toolbox">
+            <button type="button" class="shot__open">
+              <img src="assets/img/screens/toolbox.webp" width="1080" height="2400" alt="" loading="lazy" decoding="async">
+              <span class="shot__overlay" aria-hidden="true"><svg class="icon"><use href="#i-expand"/></svg></span>
+              <span class="shot__caption" data-i18n="gallery.cap9">工具箱首页 · 四种现场测量</span>
+            </button>
+          </article>
+          <article class="shot" data-category="toolbox">
+            <button type="button" class="shot__open">
+              <img src="assets/img/screens/sound-meter.webp" width="1080" height="2400" alt="" loading="lazy" decoding="async">
+              <span class="shot__overlay" aria-hidden="true"><svg class="icon"><use href="#i-expand"/></svg></span>
+              <span class="shot__caption" data-i18n="gallery.cap10">分贝计 · 参考级声级与趋势</span>
+            </button>
+          </article>
+          <article class="shot" data-category="toolbox">
+            <button type="button" class="shot__open">
+              <img src="assets/img/screens/magnetic-field.webp" width="1080" height="2400" alt="" loading="lazy" decoding="async">
+              <span class="shot__overlay" aria-hidden="true"><svg class="icon"><use href="#i-expand"/></svg></span>
+              <span class="shot__caption" data-i18n="gallery.cap11">磁场计 · 磁感应强度与三轴分量</span>
+            </button>
+          </article>
+          <article class="shot" data-category="toolbox">
+            <button type="button" class="shot__open">
+              <img src="assets/img/screens/level.webp" width="1080" height="2400" alt="" loading="lazy" decoding="async">
+              <span class="shot__overlay" aria-hidden="true"><svg class="icon"><use href="#i-expand"/></svg></span>
+              <span class="shot__caption" data-i18n="gallery.cap12">水平仪 · 气泡与倾角</span>
+            </button>
+          </article>
+          <article class="shot" data-category="toolbox">
+            <button type="button" class="shot__open">
+              <img src="assets/img/screens/measurement-log.webp" width="1080" height="2400" alt="" loading="lazy" decoding="async">
+              <span class="shot__overlay" aria-hidden="true"><svg class="icon"><use href="#i-expand"/></svg></span>
+              <span class="shot__caption" data-i18n="gallery.cap13">测量记录 · 只保存在本机</span>
+            </button>
+          </article>
         </div>
       </div>
     </section>
@@ -488,40 +548,40 @@
       <div class="container">
         <header class="section-head">
           <p class="eyebrow"><span class="eyebrow__dot"></span><span data-i18n="download.eyebrow">05 — 下载</span></p>
-          <h2 id="download-title" data-i18n="download.title">一个 APK，装下所有刻度。</h2>
-          <p class="section-lead" data-i18n="download.lead">约 1 MB，不需要账号，也不会向你推送任何东西。</p>
+          <h2 id="download-title" data-i18n="download.title">一个 APK，装下四种现场测量。</h2>
+          <p class="section-lead" data-i18n="download.lead">约 1.08 MB，不需要账号，也不会向你推送任何东西。</p>
         </header>
 
         <div class="download-grid">
           <article class="download-card">
             <div class="download-card__top">
               <span class="tag tag--accent"><svg class="icon"><use href="#i-phone"/></svg><span data-i18n="download.cardLabel">Android APK</span></span>
-                  <span class="download-card__version">v1.2.1</span>
+                  <span class="download-card__version">v1.3.0</span>
             </div>
             <div class="download-card__main">
               <span class="download-card__icon"><img src="assets/img/mark.svg" width="56" height="56" alt=""></span>
               <div>
-                <h3 data-i18n="download.appName">准尺 · 屏幕直尺</h3>
-                  <p class="download-card__file"><code>zhunchi-1.2.1.apk</code></p>
+                <h3 data-i18n="download.appName">准尺 · 现场测量工具箱</h3>
+                  <p class="download-card__file"><code>zhunchi-1.3.0.apk</code></p>
               </div>
             </div>
             <dl class="download-specs">
-              <div><dt data-i18n="download.versionLabel">版本</dt><dd>1.2.1</dd></div>
-              <div><dt data-i18n="download.sizeLabel">大小</dt><dd data-i18n="download.size">约 1.06 MB（1,060,594 字节）</dd></div>
+              <div><dt data-i18n="download.versionLabel">版本</dt><dd>1.3.0</dd></div>
+              <div><dt data-i18n="download.sizeLabel">大小</dt><dd data-i18n="download.size">约 1.08 MB（1,129,690 字节）</dd></div>
               <div><dt data-i18n="download.requiresLabel">系统要求</dt><dd data-i18n="download.requires">Android 8.0+（minSdk 26）</dd></div>
               <div><dt data-i18n="download.abiLabel">架构</dt><dd>arm64-v8a · armeabi-v7a · x86 · x86_64</dd></div>
             </dl>
-            <a class="btn btn--accent btn--lg download-card__btn" href="download/zhunchi-1.2.1.apk" download>
+            <a class="btn btn--accent btn--lg download-card__btn" href="download/zhunchi-1.3.0.apk" download>
               <svg class="icon"><use href="#i-download"/></svg><span data-i18n="download.button">下载 Android APK</span>
             </a>
             <div class="sha">
               <div class="sha__head">
                 <span data-i18n="download.shaLabel">SHA-256 校验值</span>
-              <button type="button" class="copybtn" data-copy="C3908109C9E262F9B313DA1B3C27700E64F8728FF3E8EC012C89FC18AA121E8A" aria-label="复制 SHA-256 校验值" data-i18n-aria-label="download.copyAria">
+              <button type="button" class="copybtn" data-copy="006487BAE969E3C5F63B7A699C8D83F1679F3639BDF88A62F005944A14D8C3F0" aria-label="复制 SHA-256 校验值" data-i18n-aria-label="download.copyAria">
                   <svg class="icon"><use href="#i-copy"/></svg><span data-copy-label data-i18n="download.copy">复制</span>
                 </button>
               </div>
-            <code class="sha__value">C3908109C9E262F9B313DA1B3C27700E64F8728FF3E8EC012C89FC18AA121E8A</code>
+            <code class="sha__value">006487BAE969E3C5F63B7A699C8D83F1679F3639BDF88A62F005944A14D8C3F0</code>
             </div>
           </article>
 
@@ -545,8 +605,8 @@
             </ul>
             <div class="verify-command">
               <p data-i18n="download.verifyBody">核对下载文件的 SHA-256 是否与上方一致。Windows 可运行：</p>
-            <div class="cmd" tabindex="0"><code>certutil -hashfile zhunchi-1.2.1.apk SHA256</code></div>
-            <p class="cmd-note" data-i18n="download.verifyBodyMac">macOS 使用 shasum -a 256 zhunchi-1.2.1.apk；Linux 使用 sha256sum zhunchi-1.2.1.apk。</p>
+            <div class="cmd" tabindex="0"><code>certutil -hashfile zhunchi-1.3.0.apk SHA256</code></div>
+            <p class="cmd-note" data-i18n="download.verifyBodyMac">macOS 使用 shasum -a 256 zhunchi-1.3.0.apk；Linux 使用 sha256sum zhunchi-1.3.0.apk。</p>
             </div>
           </aside>
         </div>
@@ -554,7 +614,7 @@
         <div class="download-foot">
           <div>
             <h4 data-i18n="download.readyTitle">装好之后</h4>
-            <p data-i18n="download.readyBody">首次打开会先显示隐私同意说明；同意后即可用银行卡或直尺校准。进入直尺后，拖动 A 起点、点「添加 B」添加终点标线，距离自动显示；旋转手机可切换横竖屏，右上角 ⓘ 可随时清除校准数据。</p>
+            <p data-i18n="download.readyBody">首次打开会先显示隐私同意说明；同意后进入现场测量工具箱。直尺支持实物校准与 A/B 测距，分贝计按需申请麦克风，磁场计与水平仪直接读取传感器；在任一工具里可「保存读数」，在「测量记录」中查看或删除。</p>
           </div>
           <div class="download-source-wrap">
             <p class="download-source" data-i18n="download.sourceNote">源码与构建说明随仓库提供。本站与 App 都不含第三方追踪脚本。</p>
@@ -571,7 +631,7 @@
         <header class="section-head">
           <p class="eyebrow"><span class="eyebrow__dot"></span><span data-i18n="privacy.eyebrow">06 — 隐私</span></p>
           <h2 id="privacy-title" data-i18n="privacy.title">不靠承诺，靠没有东西可收集。</h2>
-          <p class="section-lead" data-i18n="privacy.lead">准尺没有账号系统，没有埋点，也不依赖第三方服务。这个网页同样不加载分析脚本或第三方资源。</p>
+          <p class="section-lead" data-i18n="privacy.lead">准尺没有账号系统，没有埋点，也不依赖第三方服务。分贝计只在你主动开始测量时申请麦克风权限，音频只在本机实时处理；这个网页同样不加载分析脚本或第三方资源。</p>
         </header>
         <div class="privacy-grid">
           <article class="privacy-card">
@@ -581,26 +641,26 @@
           </article>
           <article class="privacy-card">
             <span class="feature__icon"><svg class="icon"><use href="#i-lock"/></svg></span>
-            <h3 data-i18n="privacy.netTitle">无网络权限</h3>
-            <p data-i18n="privacy.netBody">App 的 Manifest 未声明 INTERNET，也没有任何用户权限；它不能、也不需要把数据发出去。网页只加载本站的 HTML、CSS、JS、图片和 APK。</p>
+            <h3 data-i18n="privacy.netTitle">无网络，麦克风按需</h3>
+            <p data-i18n="privacy.netBody">App 的 Manifest 未声明 INTERNET；分贝计只在你点击「开始测量」时申请麦克风权限，音频不录音、不上传；磁场计与水平仪读取本机传感器，无需额外权限。网页只加载本站的 HTML、CSS、JS、图片和 APK。</p>
           </article>
           <article class="privacy-card">
             <span class="feature__icon"><svg class="icon"><use href="#i-phone"/></svg></span>
-            <h3 data-i18n="privacy.localTitle">校准只存本机</h3>
-            <p data-i18n="privacy.localBody">App 把校准值和单位偏好存在私有 SharedPreferences 中，并关闭系统备份；网页版的校准只写入你自己的 localStorage。</p>
+            <h3 data-i18n="privacy.localTitle">校准与记录只存本机</h3>
+            <p data-i18n="privacy.localBody">直尺校准、单位偏好、分贝校准偏移、水平归零值、隐私同意版本与最多 100 条测量记录保存在 App 私有 SharedPreferences，并关闭系统备份；网页版校准只写入你自己的 localStorage。</p>
           </article>
           <article class="privacy-card">
             <span class="feature__icon"><svg class="icon"><use href="#i-info"/></svg></span>
-            <h3 data-i18n="privacy.permTitle">唯一一条合并权限</h3>
-            <p data-i18n="privacy.permBody">APK 中会自动合并一条 AndroidX 的签名级内部权限，用于系统动态接收器的安全隔离。它不会向用户申请，也不涉及网络或数据收集。</p>
-            <code class="perm-code">DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</code>
+            <h3 data-i18n="privacy.permTitle">权限与传感器</h3>
+            <p data-i18n="privacy.permBody">APK 仅声明按需使用的 RECORD_AUDIO，以及一条 AndroidX 签名级内部权限；没有存储、相机、位置或通讯录权限。麦克风只在分贝计测量期间使用，离开页面或退到后台即停止。</p>
+            <code class="perm-code">RECORD_AUDIO</code>
           </article>
         </div>
-        <p class="privacy-footnote"><svg class="icon"><use href="#i-info"/></svg><span data-i18n="privacy.footnote">在 App 的右上角 ⓘ →「清除校准数据」可移除校准；清除本站的浏览器站点数据可移除网页版校准。</span></p>
+        <p class="privacy-footnote"><svg class="icon"><use href="#i-info"/></svg><span data-i18n="privacy.footnote">在 App 的「关于 → 清除校准数据」可移除直尺校准；在「测量记录」中可逐条删除或清空；系统设置清除应用数据或卸载应用会删除全部本地数据。</span></p>
         <div class="privacy-policy">
           <div class="privacy-policy__copy">
             <h3 class="privacy-policy__title" data-i18n="privacy.policyTitle">隐私政策全文</h3>
-            <p class="privacy-policy__meta" data-i18n="privacy.policyMeta">版本 2026-12-30.1 · 生效日期与更新日期：2026-12-30 · 开发者 陈名洋</p>
+            <p class="privacy-policy__meta" data-i18n="privacy.policyMeta">版本 2027-01-01.1 · 生效日期与更新日期：2027-01-01 · 开发者 陈名洋</p>
           </div>
           <a class="btn btn--ghost privacy-policy__link" href="privacy.html">
             <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span data-i18n="privacy.policyLink">阅读完整隐私政策</span>
@@ -615,12 +675,12 @@
         <header class="section-head faq__head">
           <p class="eyebrow"><span class="eyebrow__dot"></span><span data-i18n="faq.eyebrow">07 — 常见问题</span></p>
           <h2 id="faq-title" data-i18n="faq.title">你可能想知道的事。</h2>
-          <p class="faq__updated" data-i18n="faq.updated">最后更新：2026-12-30</p>
+          <p class="faq__updated" data-i18n="faq.updated">最后更新：2027-01-01</p>
         </header>
         <div class="faq__list">
           <details class="faq__item" open>
             <summary><span data-i18n="faq.q1">它真的准吗？</span><span class="faq__plus" aria-hidden="true"></span></summary>
-            <div class="faq__answer"><p data-i18n="faq.a1">校准后的刻度按物理像素绘制。但它仍是一把屏幕直尺：真实精度取决于参照物是否准确、手指对位、玻璃厚度与视差。正式用于精密测量前，请先校准，再用已知钢尺或卡片复核。</p></div>
+            <div class="faq__answer"><p data-i18n="faq.a1">校准后的刻度按物理像素绘制。但它仍是一把屏幕直尺：真实精度取决于参照物是否准确、手指对位、玻璃厚度与视差。正式用于精密测量前，请先校准，再用已知钢尺或卡片复核。分贝计为未计权参考读数，磁场计用于相对强弱比较；它们不是专业声级计或高斯计。</p></div>
           </details>
           <details class="faq__item">
             <summary><span data-i18n="faq.q2">为什么要校准？系统 DPI 不准吗？</span><span class="faq__plus" aria-hidden="true"></span></summary>
@@ -636,7 +696,7 @@
           </details>
           <details class="faq__item">
             <summary><span data-i18n="faq.q5">离线能用吗？需要联网或登录吗？</span><span class="faq__plus" aria-hidden="true"></span></summary>
-            <div class="faq__answer"><p data-i18n="faq.a5">完全离线。没有账号、弹窗或推荐，也不申请任何用户权限或网络权限。</p></div>
+            <div class="faq__answer"><p data-i18n="faq.a5">除分贝计在你主动测量时按需使用麦克风外，完全离线。没有账号、弹窗或推荐，不声明网络权限，也不申请存储、相机、位置、通讯录等权限。</p></div>
           </details>
           <details class="faq__item">
             <summary><span data-i18n="faq.q6">校准数据存在哪里？换手机或换屏会怎样？</span><span class="faq__plus" aria-hidden="true"></span></summary>
@@ -648,15 +708,19 @@
           </details>
           <details class="faq__item">
             <summary><span data-i18n="faq.q8">怎么安装？为什么提示未知来源？</span><span class="faq__plus" aria-hidden="true"></span></summary>
-            <div class="faq__answer"><p data-i18n="faq.a8">下载 APK 后点击安装，按系统提示临时允许浏览器或文件管理器「安装未知应用」。当前 v1.2.1 使用开发者 陈名洋 的正式发布密钥签名；若之前装过调试签名版本，请先卸载旧版再安装。安装前请先核对 SHA-256。</p></div>
+            <div class="faq__answer"><p data-i18n="faq.a8">下载 APK 后点击安装，按系统提示临时允许浏览器或文件管理器「安装未知应用」。当前 v1.3.0 使用开发者 陈名洋 的正式发布密钥签名；若之前装过调试签名版本，请先卸载旧版再安装。安装前请先核对 SHA-256。</p></div>
           </details>
           <details class="faq__item">
             <summary><span data-i18n="faq.q9">如何清除校准和偏好？</span><span class="faq__plus" aria-hidden="true"></span></summary>
-            <div class="faq__answer"><p data-i18n="faq.a9">App：右上角 ⓘ →「清除校准数据」。网页版：点击试尺区里的「清除校准」。清除浏览器的站点数据也会删除网页版校准；App 的偏好可以随卸载一起清除。</p></div>
+            <div class="faq__answer"><p data-i18n="faq.a9">App：在「测量记录」中逐条删除或清空记录；在「关于」中清除直尺校准；分贝偏移、水平归零在各自工具内调整。网页版：点击试尺区里的「清除校准」。清除浏览器的站点数据也会删除网页版校准；卸载应用会删除全部本地数据。</p></div>
           </details>
           <details class="faq__item">
             <summary><span data-i18n="faq.q10">A/B 标线怎么用？</span><span class="faq__plus" aria-hidden="true"></span></summary>
             <div class="faq__answer"><p data-i18n="faq.a10">拖动橙色 A 起点标线对齐物体一端，点底部「添加 B」加上深色终点标线并拖到另一端，读数会自动显示；点「删除 B」收起终点标线。A 也可以放在量程内任意位置。翻转刻度方向时，A/B 会随刻度一起镜像，读数不变。</p></div>
+          </details>
+          <details class="faq__item">
+            <summary><span data-i18n="faq.q11">分贝计需要麦克风权限吗？磁场计是霍尔传感器吗？</span><span class="faq__plus" aria-hidden="true"></span></summary>
+            <div class="faq__answer"><p data-i18n="faq.a11">分贝计只在你点击「开始测量」时申请麦克风权限，音频只用于本机实时计算，不录音、不上传；拒绝后仍可使用直尺、磁场计和水平仪。磁场检测读取设备磁力计，霍尔开关通常只能判断磁铁是否靠近，不能替代 μT 读数；没有磁力计的机型会提示不支持。</p></div>
           </details>
         </div>
       </div>
@@ -667,12 +731,12 @@
       <div class="container">
         <div class="cta__inner">
           <div class="cta__copy">
-            <p class="cta__eyebrow"><span class="eyebrow__dot"></span><span data-i18n="cta.eyebrow">现在，把屏幕变成尺</span></p>
+            <p class="cta__eyebrow"><span class="eyebrow__dot"></span><span data-i18n="cta.eyebrow">现在，把手机变成测量工具箱</span></p>
             <h2 id="cta-title" data-i18n="cta.title">下一次测量，不用再翻抽屉。</h2>
-            <p data-i18n="cta.body">下载准尺，或者先在线试一格。约 1 MB，离线、本地存储。</p>
+            <p data-i18n="cta.body">下载准尺，或者先在线试一格。约 1.08 MB，离线、本地存储。</p>
           </div>
           <div class="cta__actions">
-            <a class="btn btn--ink btn--lg" href="download/zhunchi-1.2.1.apk" download>
+            <a class="btn btn--ink btn--lg" href="download/zhunchi-1.3.0.apk" download>
               <svg class="icon"><use href="#i-download"/></svg><span data-i18n="cta.download">下载 Android APK</span>
             </a>
             <a class="btn btn--outline-ink btn--lg" href="#demo">
@@ -693,7 +757,7 @@
             <img class="brand__mark" src="assets/img/mark.svg" width="38" height="38" alt="">
             <span class="brand__text"><span class="brand__name">准尺</span><span class="brand__sub">ZHUNCHI</span></span>
           </a>
-          <p class="footer__tagline" data-i18n="footer.tagline">把手机屏幕，变成一把准确、克制的直尺。</p>
+          <p class="footer__tagline" data-i18n="footer.tagline">把手机，变成随身的现场测量工具箱。</p>
           <p class="footer__note"><span class="status-dot status-dot--green"></span><span data-i18n="footer.note">这个网站没有分析、没有追踪、没有第三方脚本。</span></p>
         </div>
         <nav class="footer__cols" aria-label="页脚导航" data-i18n-aria-label="a11y.footerNav">
@@ -727,7 +791,7 @@
       </div>
       <div class="footer__bottom">
         <p data-i18n="footer.rights">© 2026 准尺 · Zhunchi</p>
-              <p data-i18n="footer.version">v1.2.1 · 页面更新于 2026-12-30</p>
+              <p data-i18n="footer.version">v1.3.0 · 页面更新于 2027-01-01</p>
         <a class="footer__toplink" href="#top"><span data-i18n="footer.linkTop">回到顶部</span><svg class="icon"><use href="#i-arrow-up"/></svg></a>
       </div>
     </div>
